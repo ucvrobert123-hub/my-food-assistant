@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mfa-build-1-0-v1';
+const CACHE_NAME = 'mfa-build-1-1-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
