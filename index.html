@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070A10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My Assistant">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="My Assistant OS — Command Center personal: finanțe (EUR), cumpărături, catalog cu scaner cod de bare și jurnal alimentar.">
+  <link rel="manifest" href="manifest.json">
+  <title>My Assistant OS</title>
+  <style>
+    :root {
+      --bg-void: #070A10;
+      --bg-navy: #0B1220;
+      --surface-glass: rgba(14, 22, 38, 0.76);
+      --surface-solid: #101A2E;
+      --surface-elevated: #16233C;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(34, 211, 238, 0.36);
+      --blue: #3B82F6;
+      --blue-deep: #1D4ED8;
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.12);
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --text: #EEF4FF;
+      --muted: #8FA3BF;
+      --ok: #34D399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --r-xl: 24px;
+      --r-lg: 18px;
+      --r-md: 13px;
+      --r-pill: 999px;
+      --rail-w: 248px;
+      --dock-h: 72px;
+      --shadow-os: 0 18px 42px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(920px 500px at 88% -8%, rgba(59, 130, 246, 0.22), transparent 65%),
+        radial-gradient(640px 420px at -6% 18%, rgba(34, 211, 238, 0.11), transparent 65%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-void) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    /* TOP BAR */
+    header.os-topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      background: rgba(7, 10, 16, 0.78);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .os-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .os-orb {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(34, 211, 238, 0.18));
+      border: 1px solid var(--border-cyan);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.85rem; color: var(--cyan); flex-shrink: 0;
+    }
+    .os-brand-meta h1 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+    .os-brand-meta p { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .os-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); display: inline-block; }
+    .os-top-actions { display: flex; align-items: center; gap: 8px; }
+    .os-currency-pill {
+      padding: 6px 11px; border-radius: var(--r-pill);
+      background: var(--blue-soft); border: 1px solid rgba(59, 130, 246, 0.3);
+      font-size: 0.72rem; font-weight: 700; color: var(--cyan);
+    }
+    .os-icon-btn {
+      width: 42px; height: 42px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--surface-glass);
+      color: var(--text); display: grid; place-items: center; cursor: pointer; font-size: 1rem;
+    }
+
+    /* FLOATING DOCK / DESKTOP RAIL */
+    nav.os-dock {
+      position: fixed; left: 14px; right: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      height: var(--dock-h); z-index: 60;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px;
+      background: rgba(11, 18, 32, 0.86);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-cyan); border-radius: 26px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .dock-btn {
+      border: none; background: transparent; color: var(--muted); border-radius: 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-size: 0.7rem; font-weight: 600; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .dock-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .dock-btn.active {
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(34, 211, 238, 0.18));
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+    }
+    .dock-btn.active svg { stroke: var(--cyan); }
+
+    /* MAIN */
+    main.os-main { padding: 16px 14px; max-width: 900px; margin: 0 auto; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: slideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (min-width: 980px) {
+      body { padding-left: var(--rail-w); padding-bottom: 32px; }
+      header.os-topbar { padding-left: 28px; padding-right: 28px; }
+      main.os-main { max-width: 1180px; padding: 24px 28px; }
+      nav.os-dock {
+        top: 0; left: 0; right: auto; bottom: 0;
+        width: var(--rail-w); height: 100vh;
+        border-radius: 0; border: none; border-right: 1px solid var(--border);
+        display: flex; flex-direction: column; justify-content: flex-start;
+        padding: 96px 14px 24px; gap: 8px; box-shadow: none;
+      }
+      .dock-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 13px 16px; border-radius: 14px; font-size: 0.92rem; width: 100%; }
+      .bento-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+      .bento-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+
+    /* PANELS */
+    .panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--r-xl);
+      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-os);
+    }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .panel-title { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; }
+    .panel-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* HERO */
+    .command-hero {
+      background:
+        radial-gradient(500px 220px at 95% 5%, rgba(34, 211, 238, 0.18), transparent 65%),
+        linear-gradient(145deg, rgba(22, 35, 60, 0.92), rgba(10, 16, 28, 0.96));
+      border-color: var(--border-cyan);
+    }
+    .hero-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cyan); font-weight: 700; }
+    .hero-greeting { font-size: 1.45rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+    .hero-summary { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .hero-metric-row { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    @media (min-width: 560px) { .hero-metric-row { grid-template-columns: 1.4fr 1fr; align-items: end; } }
+    .hero-num { font-size: clamp(2.1rem, 8vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+    .hero-side-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-chip { background: rgba(7, 10, 16, 0.55); border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; }
+    .stat-chip .lbl { font-size: 0.68rem; color: var(--muted); }
+    .stat-chip .val { font-size: 0.98rem; font-weight: 750; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    /* LAUNCHPAD CAROUSEL */
+    .launchpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+    .launch-btn {
+      min-height: 68px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface-glass); color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-size: 0.68rem; font-weight: 600; cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .launch-btn:active { transform: scale(0.95); }
+    .launch-btn:hover { border-color: var(--border-cyan); }
+    .launch-icon {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--cyan-soft); color: var(--cyan);
+      display: grid; place-items: center; font-size: 1rem; font-weight: 700;
+    }
+
+    /* LIFE HUB CAROUSEL */
+    .life-hub {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .hub-tile {
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      background: rgba(11, 18, 32, 0.7); padding: 14px 12px; text-align: left;
+      color: var(--text); cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+    .hub-tile:active { transform: scale(0.97); }
+    .hub-tile.active {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.24), rgba(34, 211, 238, 0.14));
+      border-color: var(--border-cyan);
+    }
+    .hub-tile .h-title { font-size: 0.86rem; font-weight: 700; }
+    .hub-tile .h-count { font-size: 1.25rem; font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .hub-tile .h-sub { font-size: 0.68rem; color: var(--muted); }
+
+    /* KPI / GOALS */
+    .kpi-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box { background: rgba(7, 10, 16, 0.5); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 10px; }
+    .kpi-box.center { text-align: center; }
+    .kpi-lbl { font-size: 0.7rem; color: var(--muted); }
+    .kpi-val { font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .kpi-foot { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+
+    .goals-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .goals-grid { grid-template-columns: repeat(3, 1fr); } }
+    .goal-card { background: rgba(7, 10, 16, 0.48); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 12px; text-align: center; }
+    .goal-ring-wrap { position: relative; width: 124px; height: 124px; margin: 6px auto 10px; }
+    .goal-ring-wrap svg { width: 124px; height: 124px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(148, 163, 184, 0.14); stroke-width: 11; }
+    .ring-fg { fill: none; stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset 0.45s ease; }
+    .goal-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .goal-pct { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .goal-lbl { font-size: 0.67rem; color: var(--muted); }
+    .goal-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .goal-meta { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+    .progress-wrap { margin-top: 10px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
+    .progress-head strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .progress-bar { width: 100%; height: 8px; background: rgba(148, 163, 184, 0.14); border-radius: var(--r-pill); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: var(--r-pill); transition: width 0.25s ease; }
+    .progress-fill.ok { background: linear-gradient(90deg, #10B981, var(--ok)); }
+
+    /* SEGMENTED TABS */
+    .seg-tabs {
+      display: flex; gap: 6px; padding: 5px; margin-bottom: 14px;
+      background: rgba(7, 10, 16, 0.62); border: 1px solid var(--border);
+      border-radius: var(--r-pill); overflow-x: auto; scrollbar-width: none;
+    }
+    .seg-tabs::-webkit-scrollbar { display: none; }
+    .chip {
+      min-height: 38px; padding: 6px 15px; border-radius: var(--r-pill);
+      border: none; background: transparent; color: var(--muted);
+      font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: linear-gradient(120deg, var(--blue), var(--blue-deep)); color: #FFFFFF; }
+
+    /* FORMS */
+    label { display: block; font-size: 0.74rem; color: var(--muted); margin: 10px 0 4px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; background: rgba(7, 10, 16, 0.78); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 10px 12px; font-size: 0.92rem; font-family: inherit;
+    }
+    input, select { min-height: 46px; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-soft); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .barcode-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 46px; width: 100%; padding: 10px 14px;
+      border-radius: var(--r-md); border: 1px solid transparent;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; margin-top: 12px;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(120deg, var(--blue), var(--blue-deep)); color: #FFFFFF; }
+    .btn-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: var(--border-cyan); }
+    .btn-secondary { background: var(--surface-elevated); color: var(--text); border-color: var(--border); }
+    .btn-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(52, 211, 153, 0.35); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+    .btn-sm { min-height: 36px; width: auto; padding: 6px 11px; font-size: 0.78rem; margin-top: 0; border-radius: 10px; }
+
+    /* LIST ITEMS */
+    .list-item {
+      background: rgba(14, 22, 38, 0.7); border: 1px solid var(--border);
+      border-radius: 16px; padding: 13px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .list-item.checked { opacity: 0.74; border-color: rgba(52, 211, 153, 0.35); }
+    .item-row { display: flex; align-items: flex-start; gap: 10px; }
+    .check-box {
+      min-width: 26px; height: 26px; border-radius: 8px;
+      border: 2px solid var(--muted); background: transparent; color: #052e16;
+      font-weight: 900; display: grid; place-items: center; cursor: pointer; margin-top: 2px;
+    }
+    .list-item.checked .check-box { background: var(--ok); border-color: var(--ok); }
+    .item-main { flex: 1; min-width: 0; }
+    .item-name { font-weight: 600; font-size: 0.92rem; word-break: break-word; }
+    .list-item.checked .item-name { text-decoration: line-through; color: var(--muted); }
+    .item-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .item-details {
+      background: rgba(7, 10, 16, 0.55); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.78rem; color: var(--muted);
+      display: grid; gap: 4px;
+    }
+    .item-details strong { color: var(--text); }
+    .item-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px; gap: 8px; flex-wrap: wrap; }
+    .item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .tag { display: inline-block; font-size: 0.66rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; margin-left: 4px; }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-info { background: var(--cyan-soft); color: var(--cyan); }
+
+    .callout { border-radius: var(--r-md); padding: 11px 12px; font-size: 0.82rem; margin-bottom: 10px; background: var(--cyan-soft); border: 1px solid var(--border-cyan); color: #e0f7ff; }
+    .callout.ok { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.35); color: #d1fae5; }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(248, 113, 113, 0.35); color: #fee2e2; }
+
+    .os-link-panel { width: 100%; text-align: left; color: var(--text); font: inherit; cursor: pointer; }
+    .os-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 0.88rem; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
+    .os-row:last-child { border-bottom: none; }
+    .os-row small { color: var(--muted); }
+    .os-check { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-top: 6px; }
+    .os-check input { width: 22px; min-height: 22px; }
+    .empty-box { text-align: center; color: var(--muted); padding: 22px 12px; font-size: 0.85rem; }
+
+    /* BOTTOM SHEET MODAL */
+    .sheet-overlay {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center;
+      padding: 0;
+    }
+    .sheet-overlay.open { display: flex; animation: fadeBg 0.18s ease; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
+    .sheet-modal {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: linear-gradient(180deg, #131F36, #0B1220);
+      border: 1px solid var(--border-cyan);
+      border-bottom: none;
+      border-radius: 26px 26px 0 0;
+      padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.6);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @media (min-width: 720px) {
+      .sheet-overlay { align-items: center; padding: 20px; }
+      .sheet-modal { border-radius: 24px; border-bottom: 1px solid var(--border-cyan); }
+    }
+    .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: rgba(148, 163, 184, 0.35); margin: 0 auto 12px; }
+    .sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .sheet-title { font-size: 1.05rem; font-weight: 700; }
+
+    /* BARCODE SCANNER OVERLAY */
+    .scanner-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      background: #000; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border-cyan); margin: 10px 0;
+    }
+    .scanner-box video { width: 100%; height: 100%; object-fit: cover; }
+    .scanner-reticle {
+      position: absolute; inset: 22% 12%;
+      border: 2px solid var(--cyan); border-radius: 12px;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    #toast {
+      position: fixed; left: 50%;
+      bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 22px);
+      transform: translateX(-50%);
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--cyan); padding: 10px 18px;
+      border-radius: var(--r-pill); font-size: 0.82rem; font-weight: 600;
+      z-index: 95; display: none; max-width: 90%; text-align: center;
+    }
+    .hidden { display: none !important; }
+    .text-ok { color: var(--ok); }
+    .text-cyan { color: var(--cyan); }
+    .text-warn { color: var(--warn); }
+    .text-danger { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <header class="os-topbar">
+    <div class="os-brand">
+      <div class="os-orb">MA</div>
+      <div class="os-brand-meta">
+        <h1>My Assistant OS</h1>
+        <p><span class="os-dot"></span><span id="hdr-date">Local-First</span></p>
+      </div>
+    </div>
+    <div class="os-top-actions">
+      <span class="os-currency-pill">EUR €</span>
+      <button type="button" class="os-icon-btn" id="hdr-settings-btn" aria-label="Setări și backup">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="os-dock" aria-label="Navigație principală">
+    <button type="button" class="dock-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Acasă</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="life">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+      <span>Viața mea</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="finance">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M15 14h3"/></svg>
+      <span>Finanțe</span>
+    </button>
+  </nav>
+
+  <main class="os-main">
+    <!-- 1. COMMAND CENTER -->
+    <section id="screen-home" class="screen active">
+      <div class="panel command-hero">
+        <div class="hero-eyebrow">Command Center</div>
+        <h2 class="hero-greeting" id="os-hi">Bună</h2>
+        <p class="hero-summary" id="os-sum"></p>
+        <div class="hero-metric-row">
+          <div>
+            <div class="kpi-lbl">Buget săptămânal rămas</div>
+            <div class="hero-num" id="h-wk-bud-rem">0,00 €</div>
+            <div class="kpi-foot" id="h-wk-range">—</div>
+          </div>
+          <div class="hero-side-stats">
+            <div class="stat-chip"><div class="lbl">Alimente săpt.</div><div class="val text-cyan" id="h-wk-food">0,00 €</div></div>
+            <div class="stat-chip"><div class="lbl">Sold disponibil</div><div class="val" id="h-avail">0,00 €</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="launchpad" aria-label="Acțiuni rapide">
+        <button type="button" class="launch-btn" data-open-sheet="sheet-inc"><span class="launch-icon">+</span>Venit</button>
+        <button type="button" class="launch-btn" data-open-sheet="sheet-exp"><span class="launch-icon">−</span>Chelt.</button>
+        <button type="button" class="launch-btn" data-open-sheet="sheet-shop"><span class="launch-icon">🛒</span>Listă</button>
+        <button type="button" class="launch-btn" data-open-sheet="sheet-cat"><span class="launch-icon">▦</span>Produs</button>
+        <button type="button" class="launch-btn" data-open-sheet="sheet-diary"><span class="launch-icon">◉</span>Jurnal</button>
+      </div>
+
+      <div class="bento-2">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Telemetrie săptămână</span><span class="panel-sub" id="h-wk-label">Săpt. 1</span></div>
+          <div class="kpi-grid-3">
+            <div class="kpi-box center"><div class="kpi-lbl">Venituri</div><div class="kpi-val text-ok" id="h-wk-inc">0,00 €</div></div>
+            <div class="kpi-box center"><div class="kpi-lbl">Cheltuieli</div><div class="kpi-val text-danger" id="h-wk-exp">0,00 €</div></div>
+            <div class="kpi-box center"><div class="kpi-lbl">Sold săpt.</div><div class="kpi-val" id="h-wk-bal">0,00 €</div></div>
+          </div>
+          <div id="h-wk-alert" class="callout danger hidden" style="margin-top:10px;margin-bottom:0;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Nutriție azi</span><span class="panel-sub" id="h-kcal-rem">Fără date azi</span></div>
+          <div class="progress-wrap"><div class="progress-head"><span>Calorii</span><strong id="h-kcal-txt">0 / 2300 kcal</strong></div><div class="progress-bar"><div class="progress-fill" id="h-kcal-bar" style="width:0%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-head"><span>Proteine</span><strong id="h-prot-txt">0 / 135 g</strong></div><div class="progress-bar"><div class="progress-fill ok" id="h-prot-bar" style="width:0%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Priorități financiare</span><span class="panel-sub">Date reale (EUR)</span></div>
+        <div class="goals-grid" id="h-goals-rings"></div>
+      </div>
+
+      <div class="bento-equal">
+        <button type="button" class="panel os-link-panel" data-go-life="shopping">
+          <div class="panel-header" style="margin-bottom:6px;"><span class="panel-title">Cumpărături</span><span class="panel-sub text-cyan">Deschide →</span></div>
+          <div id="os-shop"></div>
+        </button>
+        <button type="button" class="panel os-link-panel" data-go-life="diary">
+          <div class="panel-header" style="margin-bottom:6px;"><span class="panel-title">Macronutrienți azi</span><span class="panel-sub text-cyan">Deschide →</span></div>
+          <div id="os-macro"></div>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Luna curentă și activitate recentă</span></div>
+        <div id="os-month"></div>
+        <div id="os-feed" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <!-- 2. VIAȚA MEA -->
+    <section id="screen-life" class="screen">
+      <div class="life-hub" id="life-tabs">
+        <button type="button" class="hub-tile active" data-lsub="shopping">
+          <div class="h-title">Cumpărături</div>
+          <div class="h-count" id="hub-shop-cnt">0</div>
+          <div class="h-sub">de cumpărat</div>
+        </button>
+        <button type="button" class="hub-tile" data-lsub="catalog">
+          <div class="h-title">Catalog</div>
+          <div class="h-count" id="hub-cat-cnt">0</div>
+          <div class="h-sub">produse salvate</div>
+        </button>
+        <button type="button" class="hub-tile" data-lsub="diary">
+          <div class="h-title">Jurnal</div>
+          <div class="h-count" id="hub-diary-cnt">0</div>
+          <div class="h-sub">notate azi</div>
+        </button>
+      </div>
+
+      <!-- CUMPĂRĂTURI -->
+      <div id="lpanel-shopping">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Lista mea</span>
+            <button type="button" class="btn btn-primary btn-sm" data-open-sheet="sheet-shop">+ Adaugă</button>
+          </div>
+          <div class="kpi-grid-3">
+            <div class="kpi-box center"><div class="kpi-lbl">Estimat</div><div class="kpi-val" id="s-est-total">0,00 €</div></div>
+            <div class="kpi-box center"><div class="kpi-lbl">Real cumpărat</div><div class="kpi-val text-ok" id="s-real-total">0,00 €</div></div>
+            <div class="kpi-box center"><div class="kpi-lbl">Buget alimentar</div><div class="kpi-val text-cyan" id="s-bud-rem">0,00 €</div></div>
+          </div>
+          <div class="form-row" style="margin-top:8px;">
+            <div><label for="shop-filter-store">Filtru magazin</label><input type="text" id="shop-filter-store" placeholder="Toate magazinele"></div>
+            <div><label for="list-search">Caută</label><input type="text" id="list-search" placeholder="Produs..."></div>
+          </div>
+        </div>
+        <div id="list-container"></div>
+      </div>
+
+      <!-- CATALOG -->
+      <div id="lpanel-catalog" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Catalogul meu (100 g)</span>
+            <button type="button" class="btn btn-primary btn-sm" data-open-sheet="sheet-cat">+ Produs nou</button>
+          </div>
+          <div class="form-row">
+            <input type="text" id="cat-search" placeholder="Caută nume, marcă, EAN...">
+            <select id="cat-filter" aria-label="Categorie"></select>
+          </div>
+        </div>
+        <div id="catalog-container"></div>
+      </div>
+
+      <!-- JURNAL -->
+      <div id="lpanel-diary" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Jurnal alimentar</span>
+            <button type="button" class="btn btn-primary btn-sm" data-open-sheet="sheet-diary">+ Înregistrează</button>
+          </div>
+          <input type="date" id="j-date" style="margin-bottom:8px;">
+          <div class="progress-wrap"><div class="progress-head"><span>Calorii</span><strong id="j-kcal-txt">0 / 2300 kcal</strong></div><div class="progress-bar"><div class="progress-fill" id="j-kcal-bar" style="width:0%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-head"><span>Proteine</span><strong id="j-prot-txt">0 / 135 g</strong></div><div class="progress-bar"><div class="progress-fill ok" id="j-prot-bar" style="width:0%"></div></div></div>
+        </div>
+        <div id="journal-container"></div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Rezumat săptămânal & Istoric</span></div>
+          <div id="os-week" class="callout"></div>
+          <div id="journal-history"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FINANȚE -->
+    <section id="screen-finance" class="screen">
+      <div class="seg-tabs" id="fin-tabs">
+        <button type="button" class="chip active" data-fsub="overview">Obiective & Bilanț</button>
+        <button type="button" class="chip" data-fsub="weeks">Săptămâni</button>
+        <button type="button" class="chip" data-fsub="tx">Tranzacții</button>
+        <button type="button" class="chip" data-fsub="goals">Datorii & Economii</button>
+        <button type="button" class="chip" data-fsub="budget">Buget săpt.</button>
+      </div>
+
+      <div id="fpanel-overview">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Cele trei obiective financiare</span><button type="button" class="btn btn-secondary btn-sm" id="btn-edit-opening">Sold inițial</button></div>
+          <div class="goals-grid" id="f-goals-rings"></div>
+        </div>
+        <div class="bento-equal">
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Luna curentă</span><input type="month" id="fm-month" style="width:auto;min-height:36px;padding:4px 8px;"></div>
+            <div id="fm-summary"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Sumar anual</span><select id="fy-year" style="width:auto;min-height:36px;padding:4px 8px;"></select></div>
+            <div id="fy-summary"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fpanel-weeks" class="hidden">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Săptămâna financiară</span></div>
+          <label for="fw-anchor">Data de început a Săptămânii 1</label>
+          <input type="date" id="fw-anchor">
+          <div class="form-row-3" style="margin-top:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="btn-fw-prev">← Anterioară</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="btn-fw-curr">Curentă</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" id="btn-fw-next">Următoare →</button>
+          </div>
+          <div id="fw-summary" style="margin-top:12px;"></div>
+        </div>
+        <div id="fw-tx-list"></div>
+      </div>
+
+      <div id="fpanel-tx" class="hidden">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Tranzacții</span></div>
+          <div class="form-row">
+            <button type="button" class="btn btn-ok" style="margin-top:0;" data-open-sheet="sheet-inc">+ Venit</button>
+            <button type="button" class="btn btn-primary" style="margin-top:0;" data-open-sheet="sheet-exp">+ Cheltuială</button>
+          </div>
+        </div>
+        <div id="ftx-list"></div>
+      </div>
+
+      <div id="fpanel-goals" class="hidden">
+        <div class="panel"><div class="panel-header"><span class="panel-title">Datorii (țintă inițială: 2.000,00 €)</span></div><div id="debt-list"></div></div>
+        <div class="panel"><div class="panel-header"><span class="panel-title">Fond de urgență & Economii generale</span></div><div id="sav-list"></div></div>
+      </div>
+
+      <div id="fpanel-budget" class="hidden">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Bugetul săptămânii</span><span class="panel-sub" id="wb-label">—</span></div>
+          <form id="wb-form" novalidate>
+            <div class="form-row-3">
+              <div><label for="wb-total">Total (€)</label><input type="number" id="wb-total" min="0" step="1"></div>
+              <div><label for="wb-food">Alimente (€)</label><input type="number" id="wb-food" min="0" step="1"></div>
+              <div><label for="wb-save">Plan economii (€)</label><input type="number" id="wb-save" min="0" step="1"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvează bugetul acestei săptămâni</button>
+          </form>
+        </div>
+        <div id="wb-status"></div>
+      </div>
+    </section>
+
+    <!-- 4. SETĂRI -->
+    <section id="screen-settings" class="screen">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Obiective zilnice & Scară economii</span></div>
+        <form id="settings-form" novalidate>
+          <div class="form-row-3">
+            <div><label for="s-kcal">kcal / zi</label><input type="number" id="s-kcal" min="1000" step="50"></div>
+            <div><label for="s-prot">Proteine (g)</label><input type="number" id="s-prot" min="40" step="5"></div>
+            <div><label for="s-sav-scale">Scară cerc economii (€)</label><input type="number" id="s-sav-scale" min="100" step="100"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvează setările</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Backup JSON (toate datele locale)</span></div>
+        <button type="button" class="btn btn-secondary" id="btn-export">⬇ Exportă backup JSON</button>
+        <input type="file" id="file-import" accept=".json,application/json" class="hidden">
+        <button type="button" class="btn btn-secondary" id="btn-import">⬆ Importă și restaurează JSON</button>
+        <div id="backup-preview" class="hidden" style="margin-top:10px;"></div>
+        <button type="button" class="btn btn-danger" id="btn-reset">Resetează datele locale</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM SHEET MODALS -->
+  <div class="sheet-overlay" id="sheet-overlay" aria-hidden="true">
+    <!-- SHEET: CATALOG PRODUCT -->
+    <div class="sheet-modal hidden" id="sheet-cat" role="dialog" aria-modal="true" aria-labelledby="sheet-cat-title">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title" id="sheet-cat-title">Produs în Catalog</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="cat-form" novalidate>
+        <input type="hidden" id="c-edit-id">
+        <label for="c-name">Denumire produs *</label><input type="text" id="c-name" required>
+        <div class="form-row">
+          <div><label for="c-brand">Marcă</label><input type="text" id="c-brand"></div>
+          <div><label for="c-cat">Categorie</label><input type="text" id="c-cat"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="c-store">Magazin</label><input type="text" id="c-store"></div>
+          <div><label for="c-pack">Ambalaj (ex: 500 g)</label><input type="text" id="c-pack"></div>
+        </div>
+        <label for="c-barcode">Cod de bare / EAN</label>
+        <div class="barcode-row">
+          <input type="text" id="c-barcode" inputmode="numeric" placeholder="EAN-13 / EAN-8 / UPC">
+          <button type="button" class="btn btn-cyan btn-sm" style="min-height:46px;" id="btn-open-scanner">Scanează</button>
+        </div>
+        <div class="form-row">
+          <div><label for="c-price">Preț (€)</label><input type="number" id="c-price" min="0" step="0.01" placeholder="Necunoscut"></div>
+          <div><label for="c-kcal">kcal / 100 g</label><input type="number" id="c-kcal" min="0" step="0.1" placeholder="Necunoscut"></div>
+        </div>
+        <div class="form-row-3">
+          <div><label for="c-prot">Proteine</label><input type="number" id="c-prot" min="0" step="0.1" placeholder="g"></div>
+          <div><label for="c-carb">Carbohidrați</label><input type="number" id="c-carb" min="0" step="0.1" placeholder="g"></div>
+          <div><label for="c-fat">Grăsimi</label><input type="number" id="c-fat" min="0" step="0.1" placeholder="g"></div>
+        </div>
+        <label for="c-note">Note (opțional)</label><input type="text" id="c-note">
+        <button type="submit" class="btn btn-primary" id="c-submit-btn">Salvează produsul</button>
+      </form>
+    </div>
+
+    <!-- SHEET: SHOPPING -->
+    <div class="sheet-modal hidden" id="sheet-shop" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Adaugă la cumpărături</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="list-form" novalidate>
+        <input type="hidden" id="l-edit-id">
+        <label for="l-from-cat">Din catalog (opțional)</label>
+        <select id="l-from-cat"><option value="">— Completează manual —</option></select>
+        <div class="form-row">
+          <div><label for="l-name">Produs *</label><input type="text" id="l-name" required></div>
+          <div><label for="l-store">Magazin</label><input type="text" id="l-store" placeholder="opțional"></div>
+        </div>
+        <div class="form-row-3">
+          <div><label for="l-qty">Cant.</label><input type="number" id="l-qty" min="1" step="1" value="1"></div>
+          <div><label for="l-price">Preț est. (€)</label><input type="number" id="l-price" min="0" step="0.01" placeholder="Necunoscut"></div>
+          <div><label for="l-real">Preț real (€)</label><input type="number" id="l-real" min="0" step="0.01" placeholder="Opțional"></div>
+        </div>
+        <label class="os-check"><input type="checkbox" id="l-tocat"> Salvează și în catalog</label>
+        <button type="submit" class="btn btn-primary" id="l-submit-btn">+ Adaugă în listă</button>
+      </form>
+    </div>
+
+    <!-- SHEET: DIARY ADD -->
+    <div class="sheet-modal hidden" id="sheet-diary" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Înregistrează consum</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="journal-form" novalidate>
+        <label for="j-cat-select">Produs din catalog</label>
+        <select id="j-cat-select"></select>
+        <label for="j-qty">Cantitate consumată (g) *</label>
+        <input type="number" id="j-qty" min="1" step="1" value="100" required>
+        <button type="submit" class="btn btn-primary">Adaugă în jurnal</button>
+      </form>
+      <div id="j-empty-hint" class="callout hidden" style="margin-top:10px;margin-bottom:0;">Catalogul tău este gol. Adaugă mai întâi un produs în Catalog.</div>
+    </div>
+
+    <!-- SHEET: DIARY EDIT -->
+    <div class="sheet-modal hidden" id="sheet-diary-edit" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Editează cantitatea din jurnal</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="journal-edit-form" novalidate>
+        <input type="hidden" id="je-id">
+        <div class="callout" id="je-name">—</div>
+        <label for="je-qty">Cantitate nouă (g) *</label>
+        <input type="number" id="je-qty" min="1" step="0.1" required>
+        <button type="submit" class="btn btn-primary">Salvează cantitatea</button>
+      </form>
+    </div>
+
+    <!-- SHEET: INCOME -->
+    <div class="sheet-modal hidden" id="sheet-inc" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Adaugă venit (€)</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="inc-form" novalidate>
+        <div class="form-row">
+          <div><label for="inc-amt">Sumă (€) *</label><input type="number" id="inc-amt" min="0.01" step="0.01" required></div>
+          <div><label for="inc-date">Dată</label><input type="date" id="inc-date"></div>
+        </div>
+        <label for="inc-title">Descriere *</label><input type="text" id="inc-title" required>
+        <button type="submit" class="btn btn-ok">+ Înregistrează venit</button>
+      </form>
+    </div>
+
+    <!-- SHEET: EXPENSE -->
+    <div class="sheet-modal hidden" id="sheet-exp" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Adaugă cheltuială (€)</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-sheet>✕</button>
+      </div>
+      <form id="exp-form" novalidate>
+        <div class="form-row">
+          <div><label for="exp-amt">Sumă (€) *</label><input type="number" id="exp-amt" min="0.01" step="0.01" required></div>
+          <div><label for="exp-date">Dată</label><input type="date" id="exp-date"></div>
+        </div>
+        <div class="form-row">
+          <div><label for="exp-cat">Categorie</label><select id="exp-cat"></select></div>
+          <div><label for="exp-title">Descriere *</label><input type="text" id="exp-title" required></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Înregistrează cheltuială</button>
+      </form>
+    </div>
+
+    <!-- SHEET: BARCODE SCANNER -->
+    <div class="sheet-modal hidden" id="sheet-scanner" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <span class="sheet-title">Scanare cod de bare</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-close-scanner">Înapoi</button>
+      </div>
+      <p class="panel-sub">Îndreaptă camera către codul EAN-13, EAN-8, UPC-A sau UPC-E.</p>
+      <div class="scanner-box">
+        <video id="scanner-video" autoplay playsinline muted></video>
+        <div class="scanner-reticle"></div>
+      </div>
+      <div id="scanner-status" class="callout">Se pregătește camera...</div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const SCHEMA_VERSION = '7.1';
+      const DB_NAME = 'MyFoodAssistantDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'appState';
+      const LEGACY_LS_KEY = 'mfa_data_v1';
+
+      const EXPENSE_CATS = ['Alimente', 'Transport', 'Locuință', 'Utilități', 'Sănătate', 'Produse personale', 'Divertisment', 'Rate și datorii', 'Altele'];
+      const MACROS = ['kcal', 'protein', 'carbs', 'fat'];
+      const known = v => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
+      const todayISO = () => new Date().toISOString().slice(0, 10);
+      const r1 = v => Math.round((Number(v) || 0) * 10) / 10;
+      const r2 = v => Math.round((Number(v) || 0) * 100) / 100;
+      const fmtEUR = v => (Number.isFinite(Number(v)) ? Number(v) : 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const uid = p => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      const parseISO = s => { const [y, m, d] = (s || todayISO()).split('-').map(Number); return new Date(Date.UTC(y, (m || 1) - 1, d || 1)); };
+      const toISO = dt => dt.toISOString().slice(0, 10);
+      const addDaysISO = (s, n) => { const d = parseISO(s); d.setUTCDate(d.getUTCDate() + n); return toISO(d); };
+      const diffDaysISO = (a, b) => Math.floor((parseISO(a) - parseISO(b)) / 86400000);
+      const macroText = o => MACROS.map((m, i) => (known(o[m]) ? r1(o[m]) : '?') + [' kcal', ' g P', ' g C', ' g G'][i]).join(' • ');
+      const numOrNull = id => { const v = document.getElementById(id).value; return v === '' ? null : Math.max(0, Number(v) || 0); };
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg; el.style.display = 'block';
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+      }
+
+      function defaultState() {
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: new Date().toISOString(),
+          profile: { kcalTarget: 2300, proteinTarget: 135, savingsScale: 1000 },
+          catalog: [],
+          shoppingList: [],
+          journal: {},
+          finance: {
+            currency: 'EUR',
+            openingBalance: 0,
+            weekAnchorDate: todayISO(),
+            weekOffset: 0,
+            defaultWeeklyBudget: { total: 250, food: 70, plannedSavings: 0 },
+            weeklyBudgets: {},
+            transactions: [],
+            debts: [{ id: 'debt-init', creditor: 'Datorie inițială', originalAmount: 2000, remainingAmount: 2000, status: 'active' }],
+            debtPayments: [],
+            savingsGoals: [
+              { id: 'sg-ef', name: 'Fond de urgență', targetAmount: 3000, currentAmount: 0, kind: 'emergency' },
+              { id: 'sg-gen', name: 'Economii generale', targetAmount: null, currentAmount: 0, kind: 'general' }
+            ],
+            savingsTransfers: []
+          }
+        };
+      }
+
+      let state = defaultState();
+      let pendingBackup = null;
+      let scanStream = null;
+      let scanLoopId = null;
+      const expandedShopIds = new Set();
+      const expandedCatIds = new Set();
+
+      function normalizeState(raw) {
+        const base = defaultState();
+        const fRaw = (raw && raw.finance) || {};
+        state = {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: new Date().toISOString(),
+          profile: Object.assign({}, base.profile, (raw && raw.profile) || {}),
+          catalog: Array.isArray(raw && raw.catalog) ? raw.catalog : [],
+          shoppingList: Array.isArray(raw && raw.shoppingList) ? raw.shoppingList : [],
+          journal: raw && raw.journal && typeof raw.journal === 'object' ? raw.journal : {},
+          finance: Object.assign({}, base.finance, fRaw, {
+            currency: 'EUR',
+            openingBalance: r2(fRaw.openingBalance ?? (fRaw.openingBalances && fRaw.openingBalances.EUR) ?? 0),
+            weekAnchorDate: fRaw.weekAnchorDate || todayISO(),
+            weekOffset: Number(fRaw.weekOffset) || 0,
+            weeklyBudgets: fRaw.weeklyBudgets && typeof fRaw.weeklyBudgets === 'object' ? fRaw.weeklyBudgets : {},
+            defaultWeeklyBudget: Object.assign({}, base.finance.defaultWeeklyBudget, fRaw.defaultWeeklyBudget || {}),
+            transactions: Array.isArray(fRaw.transactions)
+              ? fRaw.transactions.filter(t => t && t.currency !== 'RON' && t.status !== 'reversed' && !/^sav-(in|out)-/.test(t.refKey || '')).map(t => Object.assign({}, t, { amount: r2(t.amount), currency: 'EUR' }))
+              : [],
+            debts: Array.isArray(fRaw.debts) && fRaw.debts.length
+              ? fRaw.debts.filter(d => d && d.currency !== 'RON').map(d => Object.assign({}, d, { originalAmount: r2(d.originalAmount), remainingAmount: r2(d.remainingAmount) }))
+              : base.finance.debts.slice(),
+            debtPayments: Array.isArray(fRaw.debtPayments) ? fRaw.debtPayments.map(p => Object.assign({}, p, { amount: r2(p.amount) })) : [],
+            savingsGoals: Array.isArray(fRaw.savingsGoals) && fRaw.savingsGoals.length
+              ? fRaw.savingsGoals.map(g => Object.assign({}, g, { currentAmount: r2(g.currentAmount), kind: g.kind || (g.id === 'sg-ef' ? 'emergency' : g.id === 'sg-gen' ? 'general' : 'personal') }))
+              : base.finance.savingsGoals.slice(),
+            savingsTransfers: Array.isArray(fRaw.savingsTransfers) ? fRaw.savingsTransfers.map(x => Object.assign({}, x, { amount: r2(x.amount) })) : []
+          })
+        };
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = e => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME); };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveState() {
+        state.updatedAt = new Date().toISOString();
+        let lsOk = false;
+        try { localStorage.setItem(LEGACY_LS_KEY, JSON.stringify(state)); lsOk = true; } catch {}
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(state, 'main');
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch {
+          if (!lsOk) toast('Atenție: nu s-a putut salva local.');
+        }
+      }
+
+      async function init() {
+        try {
+          const db = await openDB();
+          const saved = await new Promise((res, rej) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const r = tx.objectStore(STORE_NAME).get('main');
+            r.onsuccess = () => res(r.result || null);
+            r.onerror = () => rej(r.error);
+          });
+          if (saved) normalizeState(saved);
+          else {
+            const leg = localStorage.getItem(LEGACY_LS_KEY);
+            if (leg) normalizeState(JSON.parse(leg));
+          }
+        } catch {}
+        document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('ro-RO', { weekday: 'short', day: 'numeric', month: 'short' }) + ' • Local-First';
+        document.getElementById('j-date').value = todayISO();
+        document.getElementById('inc-date').value = todayISO();
+        document.getElementById('exp-date').value = todayISO();
+        document.getElementById('exp-cat').innerHTML = EXPENSE_CATS.filter(c => c !== 'Rate și datorii').map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        renderAll();
+      }
+
+      /* BOTTOM SHEET CONTROL */
+      const overlay = document.getElementById('sheet-overlay');
+      function openSheet(id) {
+        stopScanner();
+        overlay.querySelectorAll('.sheet-modal').forEach(m => m.classList.toggle('hidden', m.id !== id));
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        if (id === 'sheet-diary') {
+          const hasCat = state.catalog.length > 0;
+          document.getElementById('journal-form').classList.toggle('hidden', !hasCat);
+          document.getElementById('j-empty-hint').classList.toggle('hidden', hasCat);
+        }
+      }
+      function closeSheets() {
+        stopScanner();
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeSheets(); });
+      document.querySelectorAll('[data-close-sheet]').forEach(b => b.addEventListener('click', closeSheets));
+      document.addEventListener('click', e => {
+        const trg = e.target.closest('[data-open-sheet]');
+        if (trg) openSheet(trg.dataset.openSheet);
+      });
+
+      /* BARCODE SCANNER */
+      function stopScanner() {
+        if (scanLoopId) { cancelAnimationFrame(scanLoopId); scanLoopId = null; }
+        if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+        const v = document.getElementById('scanner-video');
+        if (v) v.srcObject = null;
+      }
+
+      async function startBarcodeScanner() {
+        openSheet('sheet-scanner');
+        const status = document.getElementById('scanner-status');
+        if (!('BarcodeDetector' in window)) {
+          status.className = 'callout danger';
+          status.textContent = 'Browserul nu suportă Barcode Detection API. Poți introduce codul EAN manual în formular.';
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.className = 'callout danger';
+          status.textContent = 'Camera nu este disponibilă pe acest dispozitiv.';
+          return;
+        }
+        try {
+          status.className = 'callout';
+          status.textContent = 'Se solicită acces la cameră...';
+          scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          const video = document.getElementById('scanner-video');
+          video.srcObject = scanStream;
+          await video.play();
+          const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+          status.textContent = 'Caut cod de bare...';
+          const scanFrame = async () => {
+            if (!scanStream) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes.length > 0 && codes[0].rawValue) {
+                const value = codes[0].rawValue;
+                stopScanner();
+                document.getElementById('c-barcode').value = value;
+                openSheet('sheet-cat');
+                toast('Cod detectat: ' + value);
+                return;
+              }
+            } catch {}
+            scanLoopId = requestAnimationFrame(scanFrame);
+          };
+          scanLoopId = requestAnimationFrame(scanFrame);
+        } catch (err) {
+          stopScanner();
+          status.className = 'callout danger';
+          status.textContent = err && err.name === 'NotAllowedError'
+            ? 'Permisiunea pentru cameră a fost refuzată. Introdu codul manual.'
+            : 'Nu s-a putut porni camera. Introdu codul manual.';
+        }
+      }
+      document.getElementById('btn-open-scanner').addEventListener('click', startBarcodeScanner);
+      document.getElementById('btn-close-scanner').addEventListener('click', () => { stopScanner(); openSheet('sheet-cat'); });
+
+      /* FINANCE HELPERS */
+      function getWeekBounds(offset) {
+        const anchor = state.finance.weekAnchorDate || todayISO();
+        const baseIdx = Math.floor(diffDaysISO(todayISO(), anchor) / 7);
+        const idx = baseIdx + (offset || 0);
+        const start = addDaysISO(anchor, idx * 7);
+        return { index: idx + 1, key: 'w:' + start, start, end: addDaysISO(start, 6) };
+      }
+      function getWeekBudget(wk) {
+        const stored = state.finance.weeklyBudgets[wk.key];
+        return stored ? Object.assign({}, stored) : Object.assign({}, state.finance.defaultWeeklyBudget);
+      }
+      function computeAvailableBalance() {
+        const f = state.finance;
+        let bal = r2(f.openingBalance);
+        f.transactions.forEach(t => { if (t.date <= todayISO()) bal = r2(bal + (t.type === 'income' ? t.amount : -t.amount)); });
+        f.savingsGoals.forEach(g => { bal = r2(bal - (Number(g.currentAmount) || 0)); });
+        return bal;
+      }
+      function computeRangeStats(testDate) {
+        const f = state.finance;
+        const txs = f.transactions.filter(t => testDate(t.date || ''));
+        const inc = r2(txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0));
+        const exp = r2(txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0));
+        const food = r2(txs.filter(t => t.type === 'expense' && t.category === 'Alimente').reduce((s, t) => s + t.amount, 0));
+        const debtPaid = r2(f.debtPayments.filter(p => testDate(p.date || '')).reduce((s, p) => s + p.amount, 0));
+        const saved = r2(f.savingsTransfers.filter(x => testDate(x.date || '')).reduce((s, x) => s + (x.type === 'withdrawal' ? -x.amount : x.amount), 0));
+        const spend = r2(txs.filter(t => t.type === 'expense' && !(t.refKey || '').startsWith('debt-pay:')).reduce((s, t) => s + t.amount, 0));
+        return { txs, inc, exp, spend, food, debtPaid, saved, net: r2(inc - exp) };
+      }
+      function getDayNutrition(dateStr) {
+        return (state.journal[dateStr] || []).reduce((a, e) => ({ kcal: r1(a.kcal + (Number(e.kcal) || 0)), protein: r1(a.protein + (Number(e.protein) || 0)) }), { kcal: 0, protein: 0 });
+      }
+      function ringSVG(pct, color, centerText, subText) {
+        const C = 2 * Math.PI * 48, clamped = Math.max(0, Math.min(100, pct));
+        return `<div class="goal-ring-wrap"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="48"/><circle class="ring-fg" cx="60" cy="60" r="48" stroke="${color}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C - (clamped / 100) * C).toFixed(2)}"/></svg><div class="goal-ring-center"><span class="goal-pct">${esc(centerText)}</span><span class="goal-lbl">${esc(subText)}</span></div></div>`;
+      }
+      function renderGoalsRings(containerId) {
+        const f = state.finance;
+        const debtOrig = r2(f.debts.reduce((s, d) => s + (Number(d.originalAmount) || 0), 0)) || 2000;
+        const debtRem = r2(f.debts.reduce((s, d) => s + (Number(d.remainingAmount) || 0), 0));
+        const debtPaid = Math.max(0, r2(debtOrig - debtRem));
+        const debtPct = debtOrig > 0 ? Math.min(100, (debtPaid / debtOrig) * 100) : 0;
+
+        const ef = f.savingsGoals.find(g => g.kind === 'emergency') || { currentAmount: 0, targetAmount: 3000 };
+        const efTarget = ef.targetAmount || 3000, efCur = r2(ef.currentAmount), efRem = Math.max(0, r2(efTarget - efCur));
+        const efPct = Math.min(100, (efCur / Math.max(1, efTarget)) * 100);
+
+        const gen = f.savingsGoals.find(g => g.kind === 'general') || { currentAmount: 0 };
+        const genCur = r2(gen.currentAmount), ym = todayISO().slice(0, 7), y = todayISO().slice(0, 4);
+        const dPrev = new Date(); dPrev.setUTCMonth(dPrev.getUTCMonth() - 1);
+        const prevYm = dPrev.toISOString().slice(0, 7);
+        const genDeltaMonth = r2(f.savingsTransfers.filter(x => x.goalId === gen.id && (x.date || '').slice(0, 7) === ym).reduce((s, x) => s + (x.type === 'withdrawal' ? -x.amount : x.amount), 0));
+        const genDeltaYear = r2(f.savingsTransfers.filter(x => x.goalId === gen.id && (x.date || '').slice(0, 4) === y).reduce((s, x) => s + (x.type === 'withdrawal' ? -x.amount : x.amount), 0));
+        const scale = Math.max(100, Number(state.profile.savingsScale) || 1000);
+        const genPct = Math.min(100, (genCur / scale) * 100);
+
+        document.getElementById(containerId).innerHTML = `
+          <div class="goal-card"><div class="goal-title">1. Datorii</div>${ringSVG(debtPct, '#FBBF24', Math.round(debtPct) + '%', 'achitat')}<div class="goal-meta">Achitat: <strong>${fmtEUR(debtPaid)}</strong><br>Rămas: <strong>${fmtEUR(debtRem)}</strong></div></div>
+          <div class="goal-card"><div class="goal-title">2. Fond de urgență</div>${ringSVG(efPct, '#3B82F6', Math.round(efPct) + '%', 'din 3.000 €')}<div class="goal-meta">Acumulat: <strong>${fmtEUR(efCur)}</strong><br>Rămas: <strong>${fmtEUR(efRem)}</strong></div></div>
+          <div class="goal-card"><div class="goal-title">3. Economii generale</div>${ringSVG(genPct, '#22D3EE', fmtEUR(genCur), 'scară ' + scale + ' €')}<div class="goal-meta">Față de ${prevYm}: <strong>${genDeltaMonth >= 0 ? '+' : ''}${fmtEUR(genDeltaMonth)}</strong><br>În ${y}: <strong>${genDeltaYear >= 0 ? '+' : ''}${fmtEUR(genDeltaYear)}</strong></div></div>`;
+      }
+
+      function upsertTx(tx) {
+        const list = state.finance.transactions;
+        const idx = list.findIndex(t => t.refKey && tx.refKey && t.refKey === tx.refKey);
+        const rec = Object.assign({ id: uid('tx'), currency: 'EUR', date: todayISO() }, tx, { amount: r2(tx.amount) });
+        if (idx >= 0) list[idx] = Object.assign({}, list[idx], rec); else list.unshift(rec);
+      }
+      function removeTxByRef(refKey) { state.finance.transactions = state.finance.transactions.filter(t => t.refKey !== refKey); }
+      function syncShoppingToFinance(item) {
+        const refKey = 'shop:' + item.id;
+        const unit = Number(item.actualPrice ?? item.price) || 0;
+        const amount = r2((Number(item.qty) || 1) * unit);
+        if (!item.checked || amount <= 0) { removeTxByRef(refKey); return; }
+        upsertTx({ refKey, type: 'expense', title: `${item.name} (${item.qty}x)`, amount, category: 'Alimente', date: item.purchasedAt || todayISO(), source: 'Shopping', sourceId: item.id });
+      }
+
+      /* RENDERERS */
+      function renderHome() {
+        const now = new Date(), today = todayISO(), h = now.getHours();
+        const wk = getWeekBounds(0), wb = getWeekBudget(wk);
+        const ws = computeRangeStats(d => d >= wk.start && d <= wk.end);
+        const ms = computeRangeStats(d => d.slice(0, 7) === today.slice(0, 7));
+        const open = state.shoppingList.filter(i => !i.checked);
+        const unknown = open.filter(i => i.priceUnknown || !(Number(i.price) > 0));
+        const est = r2(open.filter(i => !unknown.includes(i)).reduce((a, i) => a + i.qty * i.price, 0));
+
+        document.getElementById('os-hi').textContent = h < 12 ? 'Bună dimineața' : h < 18 ? 'Bună ziua' : 'Bună seara';
+        document.getElementById('os-sum').textContent = `${now.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' })} · ${open.length} de cumpărat · ${(state.journal[today] || []).length} notate azi`;
+
+        const rem = r2(wb.total - ws.spend);
+        document.getElementById('h-wk-bud-rem').textContent = fmtEUR(rem);
+        document.getElementById('h-wk-bud-rem').className = 'hero-num ' + (rem < 0 ? 'text-danger' : '');
+        document.getElementById('h-wk-range').textContent = `Săptămâna ${wk.index}: ${wk.start} – ${wk.end}`;
+        document.getElementById('h-wk-food').textContent = fmtEUR(ws.food);
+        document.getElementById('h-avail').textContent = fmtEUR(computeAvailableBalance());
+        document.getElementById('h-wk-label').textContent = `Săpt. ${wk.index}`;
+        document.getElementById('h-wk-inc').textContent = fmtEUR(ws.inc);
+        document.getElementById('h-wk-exp').textContent = fmtEUR(ws.exp);
+        document.getElementById('h-wk-bal').textContent = fmtEUR(ws.net);
+
+        const alertEl = document.getElementById('h-wk-alert');
+        if (rem < 0) { alertEl.classList.remove('hidden'); alertEl.textContent = `Buget săptămânal depășit cu ${fmtEUR(Math.abs(rem))}.`; }
+        else alertEl.classList.add('hidden');
+
+        const p = state.profile, n = getDayNutrition(today);
+        document.getElementById('h-kcal-rem').textContent = (state.journal[today] || []).length ? `Rămase: ${Math.max(0, Math.round(p.kcalTarget - n.kcal))} kcal` : 'Fără date azi';
+        document.getElementById('h-kcal-txt').textContent = `${n.kcal} / ${p.kcalTarget} kcal`;
+        document.getElementById('h-kcal-bar').style.width = Math.min(100, (n.kcal / Math.max(1, p.kcalTarget)) * 100) + '%';
+        document.getElementById('h-prot-txt').textContent = `${n.protein} / ${p.proteinTarget} g`;
+        document.getElementById('h-prot-bar').style.width = Math.min(100, (n.protein / Math.max(1, p.proteinTarget)) * 100) + '%';
+
+        renderGoalsRings('h-goals-rings');
+
+        const row = (a, b) => `<div class="os-row"><span>${a}</span><strong>${b}</strong></div>`;
+        document.getElementById('os-shop').innerHTML = row('De cumpărat', open.length) + row('Cumpărate', state.shoppingList.length - open.length) + row('Estimat', open.length && unknown.length === open.length ? 'necunoscut' : fmtEUR(est));
+        const food = state.journal[today] || [];
+        document.getElementById('os-macro').innerHTML = food.length
+          ? [['protein', 'Proteine'], ['carbs', 'Carbohidrați'], ['fat', 'Grăsimi']].map(([m, lbl]) => row(lbl, r1(food.reduce((a, x) => a + (Number(x[m]) || 0), 0)) + ' g')).join('')
+          : '<span class="panel-sub">Nimic notat azi.</span>';
+        document.getElementById('os-month').innerHTML = row('Cheltuit luna aceasta', fmtEUR(ms.exp)) + row('Economisit săpt. aceasta', fmtEUR(ws.saved));
+        document.getElementById('os-feed').innerHTML = state.finance.transactions.filter(t => t.date <= today).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map(t => row(esc(t.title) + ' <small>' + esc(t.date) + '</small>', (t.type === 'income' ? '+' : '−') + fmtEUR(t.amount))).join('') || '<span class="panel-sub">Nicio tranzacție încă.</span>';
+      }
+
+      function renderHubCounts() {
+        document.getElementById('hub-shop-cnt').textContent = state.shoppingList.filter(i => !i.checked).length;
+        document.getElementById('hub-cat-cnt').textContent = state.catalog.length;
+        document.getElementById('hub-diary-cnt').textContent = (state.journal[todayISO()] || []).length;
+      }
+
+      function renderShopping() {
+        const storeF = (document.getElementById('shop-filter-store').value || '').trim().toLowerCase();
+        const q = (document.getElementById('list-search').value || '').trim().toLowerCase();
+        let est = 0, real = 0, unknownEst = 0;
+        state.shoppingList.forEach(i => {
+          if (i.priceUnknown || !known(i.price)) unknownEst += Number(i.qty) || 1;
+          else est = r2(est + i.qty * Number(i.price));
+          if (i.checked) real = r2(real + i.qty * (Number(i.actualPrice ?? i.price) || 0));
+        });
+        const wk = getWeekBounds(0), wb = getWeekBudget(wk);
+        document.getElementById('s-est-total').textContent = unknownEst ? (est > 0 ? `≥ ${fmtEUR(est)}` : 'necunoscut') : fmtEUR(est);
+        document.getElementById('s-real-total').textContent = fmtEUR(real);
+        document.getElementById('s-bud-rem').textContent = fmtEUR(r2(wb.food - real));
+
+        const items = state.shoppingList.filter(i => (!storeF || (i.store || '').toLowerCase().includes(storeF)) && (!q || i.name.toLowerCase().includes(q)));
+        const box = document.getElementById('list-container');
+        if (!items.length) { box.innerHTML = '<div class="panel empty-box">Lista este goală. Apasă „+ Adaugă” pentru a adăuga un produs.</div>'; return; }
+        box.innerHTML = items.map(i => {
+          const actPrice = Number(i.actualPrice ?? i.price) || 0;
+          const isOpen = expandedShopIds.has(i.id);
+          return `<div class="list-item ${i.checked ? 'checked' : ''}" data-id="${esc(i.id)}">
+            <div class="item-row">
+              <button type="button" class="check-box" data-act="toggle">${i.checked ? '✓' : ''}</button>
+              <div class="item-main">
+                <div class="item-name">${esc(i.name)} ${i.checked ? '<span class="tag tag-ok">Cumpărat</span>' : ''}</div>
+                <div class="item-meta">${esc(i.store || 'Magazin nespecificat')} • ${i.qty}x ${i.priceUnknown || !known(i.price) ? 'Preț necunoscut' : fmtEUR(i.price) + ' est.'} ${known(i.actualPrice) ? '• ' + fmtEUR(i.actualPrice) + ' real' : ''}</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="details" aria-expanded="${isOpen}">⋯</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="edit">✎</button>
+              <button type="button" class="btn btn-danger btn-sm" data-act="del">✕</button>
+            </div>
+            ${isOpen ? `<div class="item-details">
+              <div>Magazin: <strong>${esc(i.store || 'Nespecificat')}</strong></div>
+              <div>Preț estimat: <strong>${known(i.price) ? fmtEUR(i.price) : 'Necunoscut'}</strong> • Preț real: <strong>${known(i.actualPrice) ? fmtEUR(i.actualPrice) : 'Necunoscut'}</strong></div>
+              <div class="item-actions" style="margin-top:4px;">
+                <button type="button" class="btn btn-cyan btn-sm" data-act="dup">Duplică</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-act="move">Mută magazin</button>
+              </div>
+            </div>` : ''}
+            <div class="item-foot">
+              <div style="display:flex;align-items:center;gap:6px;"><button type="button" class="btn btn-secondary btn-sm" data-act="dec">−</button><strong>${i.qty}</strong><button type="button" class="btn btn-secondary btn-sm" data-act="inc">+</button></div>
+              <strong class="text-ok">${(i.priceUnknown || !known(i.price)) && !i.checked ? '—' : fmtEUR(i.qty * (i.checked ? actPrice : Number(i.price || 0)))}</strong>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderCatalog() {
+        const q = (document.getElementById('cat-search').value || '').trim().toLowerCase();
+        const sel = document.getElementById('cat-filter'), cur = sel.value;
+        sel.innerHTML = '<option value="">Toate categoriile</option>' + [...new Set(state.catalog.map(c => c.category).filter(Boolean))].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        sel.value = cur;
+        const items = state.catalog.filter(c => (!sel.value || c.category === sel.value) && [c.name, c.brand, c.store, c.barcode, c.category].join(' ').toLowerCase().includes(q));
+        document.getElementById('catalog-container').innerHTML = items.length
+          ? items.map(c => {
+              const isOpen = expandedCatIds.has(c.id);
+              return `<div class="list-item" data-id="${esc(c.id)}">
+                <div class="item-row">
+                  <div class="item-main">
+                    <div class="item-name">${esc(c.name)} ${c.barcode ? `<span class="tag tag-info">${esc(c.barcode)}</span>` : ''}</div>
+                    <div class="item-meta">${esc([c.brand, c.store, c.pack, c.category].filter(Boolean).join(' • ') || 'Fără detalii suplimentare')}<br>${macroText(c)} (100 g) • ${known(c.price) && Number(c.price) > 0 ? fmtEUR(c.price) : 'preț necunoscut'}</div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm" data-cact="details" aria-expanded="${isOpen}">⋯</button>
+                </div>
+                ${isOpen ? `<div class="item-details">
+                  <div>EAN / Cod de bare: <strong>${esc(c.barcode || 'Nesetat')}</strong></div>
+                  <div>Ambalaj: <strong>${esc(c.pack || 'Nesetat')}</strong> • Magazin: <strong>${esc(c.store || 'Nesetat')}</strong></div>
+                  <div>Note: <strong>${esc(c.note || 'Fără note')}</strong></div>
+                </div>` : ''}
+                <div class="item-foot">
+                  <button type="button" class="btn btn-secondary btn-sm" data-cact="list">+ Listă</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-cact="diary">+ Jurnal</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-cact="edit">✎</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-cact="del">✕</button>
+                </div>
+              </div>`;
+            }).join('')
+          : '<div class="panel empty-box">Catalogul tău este gol. Apasă „+ Produs nou” pentru a adăuga produse manual sau cu scanerul EAN.</div>';
+
+        const catOpts = state.catalog.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        document.getElementById('j-cat-select').innerHTML = catOpts;
+        document.getElementById('l-from-cat').innerHTML = '<option value="">— Completează manual —</option>' + catOpts;
+      }
+
+      function renderDiary() {
+        const dStr = document.getElementById('j-date').value || todayISO();
+        const p = state.profile, n = getDayNutrition(dStr);
+        document.getElementById('j-kcal-txt').textContent = `${n.kcal} / ${p.kcalTarget} kcal`;
+        document.getElementById('j-kcal-bar').style.width = Math.min(100, (n.kcal / Math.max(1, p.kcalTarget)) * 100) + '%';
+        document.getElementById('j-prot-txt').textContent = `${n.protein} / ${p.proteinTarget} g`;
+        document.getElementById('j-prot-bar').style.width = Math.min(100, (n.protein / Math.max(1, p.proteinTarget)) * 100) + '%';
+        const list = state.journal[dStr] || [];
+        const tot = m => r1(list.reduce((a, x) => a + (Number(x[m]) || 0), 0));
+        const partial = list.some(x => MACROS.some(m => !known(x[m])));
+        document.getElementById('journal-container').innerHTML =
+          (list.length ? `<div class="callout">Total: ${tot('carbs')} g carbohidrați • ${tot('fat')} g grăsimi${partial ? ' (valori incomplete)' : ''}</div>` : '') +
+          (list.length ? list.map(e => `<div class="list-item" data-id="${esc(e.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(e.name)}</div><div class="item-meta">${e.grams} g • ${macroText(e)}</div></div><button type="button" class="btn btn-secondary btn-sm" data-jact="edit">✎</button><button type="button" class="btn btn-danger btn-sm" data-jact="del">✕</button></div></div>`).join('') : `<div class="panel empty-box">Niciun aliment înregistrat pe ${esc(dStr)}.</div>`);
+
+        const days = Array.from({ length: 7 }, (_, i) => addDaysISO(todayISO(), -i)).filter(d => (state.journal[d] || []).length);
+        const avg = m => r1(days.reduce((a, d) => a + state.journal[d].reduce((x, e) => x + (Number(e[m]) || 0), 0), 0) / days.length);
+        document.getElementById('os-week').textContent = days.length
+          ? `Ultimele 7 zile: ${days.length} zile notate · medie ${avg('kcal')} kcal, ${avg('protein')} g P`
+          : 'Nicio zi notată în ultimele 7 zile.';
+        const dates = Object.keys(state.journal).filter(d => (state.journal[d] || []).length).sort().reverse().slice(0, 14);
+        document.getElementById('journal-history').innerHTML = dates.length
+          ? dates.map(d => { const t = getDayNutrition(d); return `<div class="os-row"><strong>${esc(d)}</strong><span class="item-meta">${t.kcal} kcal • ${t.protein} g P</span></div>`; }).join('')
+          : '<div class="empty-box">Fără istoric.</div>';
+      }
+
+      function renderFinance() {
+        const f = state.finance;
+        renderGoalsRings('f-goals-rings');
+        const ymDef = todayISO().slice(0, 7), fmInp = document.getElementById('fm-month');
+        if (!fmInp.value) fmInp.value = ymDef;
+        const ym = fmInp.value, ms = computeRangeStats(d => d.slice(0, 7) === ym), priorM = computeRangeStats(d => d.slice(0, 7) < ym);
+        const mClose = r2(r2(f.openingBalance) + priorM.net + ms.net - priorM.saved - ms.saved);
+        document.getElementById('fm-summary').innerHTML = `<div class="kpi-grid-2"><div class="kpi-box"><div class="kpi-lbl">Venituri</div><div class="kpi-val text-ok">${fmtEUR(ms.inc)}</div></div><div class="kpi-box"><div class="kpi-lbl">Cheltuieli</div><div class="kpi-val text-danger">${fmtEUR(ms.exp)}</div></div><div class="kpi-box"><div class="kpi-lbl">Economisit</div><div class="kpi-val text-cyan">${fmtEUR(ms.saved)}</div></div><div class="kpi-box"><div class="kpi-lbl">Plăți datorii</div><div class="kpi-val text-warn">${fmtEUR(ms.debtPaid)}</div></div></div><div class="callout ok" style="margin-top:10px;margin-bottom:0;">Sold final ${esc(ym)}: <strong>${fmtEUR(mClose)}</strong></div>`;
+
+        const curY = todayISO().slice(0, 4), yearsSet = new Set([curY, ...f.transactions.map(t => (t.date || '').slice(0, 4)).filter(Boolean)]);
+        const fySel = document.getElementById('fy-year'), prevY = fySel.value || curY;
+        fySel.innerHTML = [...yearsSet].sort().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+        fySel.value = yearsSet.has(prevY) ? prevY : curY;
+        const ys = computeRangeStats(d => d.slice(0, 4) === fySel.value);
+        document.getElementById('fy-summary').innerHTML = `<div class="kpi-grid-2"><div class="kpi-box"><div class="kpi-lbl">Venituri ${fySel.value}</div><div class="kpi-val text-ok">${fmtEUR(ys.inc)}</div></div><div class="kpi-box"><div class="kpi-lbl">Cheltuieli ${fySel.value}</div><div class="kpi-val text-danger">${fmtEUR(ys.exp)}</div></div><div class="kpi-box"><div class="kpi-lbl">Total economisit</div><div class="kpi-val text-cyan">${fmtEUR(ys.saved)}</div></div><div class="kpi-box"><div class="kpi-lbl">Plătit datorii</div><div class="kpi-val text-warn">${fmtEUR(ys.debtPaid)}</div></div></div>`;
+
+        const wk = getWeekBounds(f.weekOffset || 0);
+        document.getElementById('fw-anchor').value = f.weekAnchorDate;
+        const ws = computeRangeStats(d => d >= wk.start && d <= wk.end), priorW = computeRangeStats(d => d < wk.start);
+        const wClose = r2(r2(f.openingBalance) + priorW.net + ws.net - priorW.saved - ws.saved);
+        document.getElementById('fw-summary').innerHTML = `<div class="callout"><strong>Săptămâna ${wk.index}:</strong> ${wk.start} – ${wk.end}</div><div class="kpi-grid-3"><div class="kpi-box center"><div class="kpi-lbl">Venituri</div><div class="kpi-val text-ok">${fmtEUR(ws.inc)}</div></div><div class="kpi-box center"><div class="kpi-lbl">Cheltuieli</div><div class="kpi-val text-danger">${fmtEUR(ws.exp)}</div></div><div class="kpi-box center"><div class="kpi-lbl">Sold rămas</div><div class="kpi-val">${fmtEUR(wClose)}</div></div></div>`;
+        document.getElementById('fw-tx-list').innerHTML = ws.txs.length ? ws.txs.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-info">${esc(t.category || 'Venit')}</span></div><div class="item-meta">${esc(t.date)}</div></div><strong class="${t.type === 'income' ? 'text-ok' : 'text-danger'}">${t.type === 'income' ? '+' : '−'}${fmtEUR(t.amount)}</strong></div></div>`).join('') : '<div class="panel empty-box">Nicio tranzacție în această săptămână.</div>';
+
+        document.getElementById('ftx-list').innerHTML = f.transactions.length ? f.transactions.map(t => `<div class="list-item" data-txid="${esc(t.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag ${t.type === 'income' ? 'tag-ok' : 'tag-info'}">${esc(t.category || 'Venit')}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.source || 'Manual')}</div></div><strong class="${t.type === 'income' ? 'text-ok' : 'text-danger'}">${t.type === 'income' ? '+' : '−'}${fmtEUR(t.amount)}</strong>${t.source === 'Manual' ? `<button type="button" class="btn btn-secondary btn-sm" data-txedit="${esc(t.id)}" aria-label="Editează">✎</button>` : ''}<button type="button" class="btn btn-danger btn-sm" data-txact="del">✕</button></div></div>`).join('') : '<div class="panel empty-box">Nicio tranzacție înregistrată.</div>';
+
+        document.getElementById('debt-list').innerHTML = f.debts.map(d => `<div class="list-item" data-did="${esc(d.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(d.creditor)} ${d.remainingAmount <= 0 ? '<span class="tag tag-ok">Achitat</span>' : ''}</div><div class="item-meta">Achitat: <strong>${fmtEUR(Math.max(0, r2(d.originalAmount - d.remainingAmount)))}</strong> • Rămas: <strong>${fmtEUR(d.remainingAmount)}</strong></div></div>${d.remainingAmount > 0 ? '<button type="button" class="btn btn-primary btn-sm" data-dact="pay">Plătește</button>' : ''}</div></div>`).join('');
+        document.getElementById('sav-list').innerHTML = f.savingsGoals.map(g => `<div class="list-item" data-gid="${esc(g.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(g.name)}</div><div class="item-meta">Sold: <strong>${fmtEUR(g.currentAmount)}</strong>${g.targetAmount ? ' / ' + fmtEUR(g.targetAmount) : ' (fără țintă fixă)'}</div></div><button type="button" class="btn btn-ok btn-sm" data-gact="add">+ Transfer</button><button type="button" class="btn btn-secondary btn-sm" data-gact="wd">Retrage</button></div></div>`).join('');
+
+        const wb = getWeekBudget(wk), diff = r2(wb.total - ws.spend);
+        document.getElementById('wb-label').textContent = `Săpt. ${wk.index} (${wk.start} – ${wk.end})`;
+        document.getElementById('wb-total').value = wb.total;
+        document.getElementById('wb-food').value = wb.food;
+        document.getElementById('wb-save').value = wb.plannedSavings;
+        document.getElementById('wb-status').innerHTML = `<div class="panel"><div class="kpi-grid-2"><div class="kpi-box"><div class="kpi-lbl">Disponibil</div><div class="kpi-val">${fmtEUR(wb.total)}</div></div><div class="kpi-box"><div class="kpi-lbl">Cheltuit</div><div class="kpi-val text-danger">${fmtEUR(ws.spend)}</div></div><div class="kpi-box"><div class="kpi-lbl">Rămas</div><div class="kpi-val ${diff < 0 ? 'text-danger' : 'text-ok'}">${fmtEUR(diff)}</div></div><div class="kpi-box"><div class="kpi-lbl">Plan economii</div><div class="kpi-val text-cyan">${fmtEUR(wb.plannedSavings)}</div></div></div></div>`;
+      }
+
+      function renderSettings() {
+        document.getElementById('s-kcal').value = state.profile.kcalTarget;
+        document.getElementById('s-prot').value = state.profile.proteinTarget;
+        document.getElementById('s-sav-scale').value = state.profile.savingsScale || 1000;
+      }
+      function renderAll() { renderHome(); renderHubCounts(); renderShopping(); renderCatalog(); renderDiary(); renderFinance(); renderSettings(); }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + tab));
+        renderAll();
+      }
+      function switchLifeSub(sub) {
+        document.querySelectorAll('#life-tabs .hub-tile').forEach(c => c.classList.toggle('active', c.dataset.lsub === sub));
+        ['shopping', 'catalog', 'diary'].forEach(k => document.getElementById('lpanel-' + k).classList.toggle('hidden', k !== sub));
+      }
+      function switchFinSub(sub) {
+        document.querySelectorAll('#fin-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.fsub === sub));
+        ['overview', 'weeks', 'tx', 'goals', 'budget'].forEach(k => document.getElementById('fpanel-' + k).classList.toggle('hidden', k !== sub));
+        renderFinance();
+      }
+
+      document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('hdr-settings-btn').addEventListener('click', () => switchTab('settings'));
+      document.querySelectorAll('#life-tabs .hub-tile').forEach(c => c.addEventListener('click', () => switchLifeSub(c.dataset.lsub)));
+      document.querySelectorAll('#fin-tabs .chip').forEach(c => c.addEventListener('click', () => switchFinSub(c.dataset.fsub)));
+      document.querySelectorAll('[data-go-life]').forEach(b => b.addEventListener('click', () => { switchTab('life'); switchLifeSub(b.dataset.goLife); }));
+
+      /* SHOPPING EVENTS */
+      function addToList(p) {
+        const old = state.shoppingList.find(x => !x.checked && (x.store || '').toLowerCase() === (p.store || '').toLowerCase() && x.name.toLowerCase() === p.name.toLowerCase());
+        if (!old) { state.shoppingList.unshift(Object.assign({ id: uid('sl'), checked: false }, p)); return; }
+        if (confirm(`„${old.name}” este deja în listă. Mărești cantitatea cu ${p.qty}?`)) {
+          old.qty += p.qty;
+          if (!p.priceUnknown && known(p.price)) { old.price = p.price; old.priceUnknown = false; }
+        }
+      }
+      document.getElementById('l-from-cat').addEventListener('change', e => {
+        const c = state.catalog.find(x => x.id === e.target.value); if (!c) return;
+        document.getElementById('l-name').value = c.name || '';
+        document.getElementById('l-store').value = c.store || '';
+        document.getElementById('l-price').value = known(c.price) ? c.price : '';
+      });
+      document.getElementById('shop-filter-store').addEventListener('input', renderShopping);
+      document.getElementById('list-search').addEventListener('input', renderShopping);
+      document.getElementById('list-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('l-name').value.trim(); if (!name) return toast('Introdu denumirea.');
+        const editId = document.getElementById('l-edit-id').value;
+        const priceRaw = document.getElementById('l-price').value, realRaw = document.getElementById('l-real').value;
+        const payload = { name, store: document.getElementById('l-store').value.trim(), qty: Math.max(1, parseInt(document.getElementById('l-qty').value, 10) || 1), price: priceRaw === '' ? null : Math.max(0, r2(priceRaw)), priceUnknown: priceRaw === '' };
+        if (realRaw !== '') { payload.actualPrice = Math.max(0, r2(realRaw)); payload.priceUnknown = false; }
+        if (editId) {
+          const idx = state.shoppingList.findIndex(x => x.id === editId);
+          if (idx >= 0) { state.shoppingList[idx] = Object.assign({}, state.shoppingList[idx], payload); syncShoppingToFinance(state.shoppingList[idx]); }
+        } else addToList(payload);
+        if (document.getElementById('l-tocat').checked && !state.catalog.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+          state.catalog.unshift({ id: uid('cat'), name, store: payload.store, price: payload.price, kcal: null, protein: null, carbs: null, fat: null });
+        }
+        document.getElementById('l-edit-id').value = '';
+        e.target.reset(); document.getElementById('l-qty').value = 1;
+        await saveState(); closeSheets(); renderAll();
+      });
+      document.getElementById('list-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-act]'); if (!btn) return;
+        const it = state.shoppingList.find(x => x.id === btn.closest('.list-item').dataset.id); if (!it) return;
+        const act = btn.dataset.act;
+        if (act === 'details') {
+          if (expandedShopIds.has(it.id)) expandedShopIds.delete(it.id); else expandedShopIds.add(it.id);
+          renderShopping(); return;
+        }
+        if (act === 'dup') {
+          state.shoppingList.unshift(Object.assign({}, it, { id: uid('sl'), checked: false, actualPrice: undefined, purchasedAt: undefined }));
+          await saveState(); renderAll(); toast('Produs duplicat.'); return;
+        }
+        if (act === 'move') {
+          const st = prompt('Magazin nou:', it.store || ''); if (st === null) return;
+          it.store = st.trim();
+          await saveState(); renderAll(); toast('Magazin actualizat.'); return;
+        }
+        if (act === 'toggle') {
+          it.checked = !it.checked;
+          if (it.checked) {
+            if (it.actualPrice === undefined) {
+              const pr = prompt(`Preț real pe bucată (€) pentru „${it.name}” (lasă gol dacă nu știi):`, known(it.price) ? String(it.price) : '');
+              if (pr === null) { it.checked = false; return; }
+              const trimmed = String(pr).trim();
+              if (trimmed !== '') {
+                const n = Number(trimmed.replace(',', '.'));
+                if (!(n >= 0)) { it.checked = false; return toast('Preț invalid.'); }
+                it.actualPrice = r2(n); it.priceUnknown = false;
+              }
+            }
+            it.purchasedAt = todayISO();
+          } else delete it.purchasedAt;
+          syncShoppingToFinance(it);
+        }
+        if (act === 'edit') {
+          document.getElementById('l-edit-id').value = it.id;
+          document.getElementById('l-name').value = it.name;
+          document.getElementById('l-store').value = it.store || '';
+          document.getElementById('l-qty').value = it.qty;
+          document.getElementById('l-price').value = known(it.price) ? it.price : '';
+          document.getElementById('l-real').value = known(it.actualPrice) ? it.actualPrice : '';
+          openSheet('sheet-shop'); return;
+        }
+        if (act === 'inc') { it.qty++; if (it.checked) syncShoppingToFinance(it); }
+        if (act === 'dec' && it.qty > 1) { it.qty--; if (it.checked) syncShoppingToFinance(it); }
+        if (act === 'del') { removeTxByRef('shop:' + it.id); expandedShopIds.delete(it.id); state.shoppingList = state.shoppingList.filter(x => x.id !== it.id); }
+        await saveState(); renderAll();
+      });
+
+      /* CATALOG EVENTS */
+      const CAT_FIELDS = { name: 'c-name', brand: 'c-brand', category: 'c-cat', store: 'c-store', pack: 'c-pack', barcode: 'c-barcode', note: 'c-note' };
+      const CAT_NUMS = { price: 'c-price', kcal: 'c-kcal', protein: 'c-prot', carbs: 'c-carb', fat: 'c-fat' };
+      document.getElementById('cat-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const o = {};
+        for (const [k, id] of Object.entries(CAT_FIELDS)) o[k] = document.getElementById(id).value.trim();
+        for (const [k, id] of Object.entries(CAT_NUMS)) o[k] = numOrNull(id);
+        if (!o.name) return toast('Introdu denumirea produsului.');
+        const editId = document.getElementById('c-edit-id').value;
+        const old = state.catalog.find(x => x.id === editId);
+        if (old) Object.assign(old, o); else state.catalog.unshift(Object.assign({ id: uid('cat') }, o));
+        document.getElementById('c-edit-id').value = '';
+        e.target.reset();
+        await saveState(); closeSheets(); renderAll(); toast('Produs salvat în catalog.');
+      });
+      document.getElementById('cat-search').addEventListener('input', renderCatalog);
+      document.getElementById('cat-filter').addEventListener('change', renderCatalog);
+      document.getElementById('catalog-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-cact]'); if (!btn) return;
+        const c = state.catalog.find(x => x.id === btn.closest('.list-item').dataset.id); if (!c) return;
+        if (btn.dataset.cact === 'details') {
+          if (expandedCatIds.has(c.id)) expandedCatIds.delete(c.id); else expandedCatIds.add(c.id);
+          renderCatalog(); return;
+        }
+        if (btn.dataset.cact === 'edit') {
+          document.getElementById('c-edit-id').value = c.id;
+          for (const [k, id] of Object.entries(Object.assign({}, CAT_FIELDS, CAT_NUMS))) document.getElementById(id).value = c[k] ?? '';
+          openSheet('sheet-cat');
+        }
+        if (btn.dataset.cact === 'del' && confirm(`Ștergi „${c.name}”?`)) { expandedCatIds.delete(c.id); state.catalog = state.catalog.filter(x => x.id !== c.id); await saveState(); renderAll(); }
+        if (btn.dataset.cact === 'list') { addToList({ name: c.name, store: c.store || '', qty: 1, price: known(c.price) ? r2(c.price) : null, priceUnknown: !known(c.price) }); await saveState(); renderAll(); toast('Adăugat la cumpărături.'); }
+        if (btn.dataset.cact === 'diary') { document.getElementById('j-cat-select').value = c.id; openSheet('sheet-diary'); }
+      });
+
+      /* DIARY EVENTS */
+      document.getElementById('j-date').addEventListener('change', renderDiary);
+      document.getElementById('journal-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const c = state.catalog.find(x => x.id === document.getElementById('j-cat-select').value); if (!c) return;
+        const g = Math.max(1, parseFloat(document.getElementById('j-qty').value) || 100);
+        const dStr = document.getElementById('j-date').value || todayISO();
+        state.journal[dStr] = state.journal[dStr] || [];
+        state.journal[dStr].unshift({ id: uid('j'), name: c.name, grams: g, ...Object.fromEntries(MACROS.map(m => [m, known(c[m]) ? r1(c[m] * g / 100) : null])) });
+        await saveState(); closeSheets(); renderAll(); toast('Adăugat în jurnal.');
+      });
+      document.getElementById('journal-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-jact]'); if (!btn) return;
+        const d = document.getElementById('j-date').value || todayISO(), id = btn.closest('.list-item').dataset.id;
+        const x = (state.journal[d] || []).find(v => v.id === id); if (!x) return;
+        if (btn.dataset.jact === 'del') { state.journal[d] = state.journal[d].filter(v => v.id !== id); await saveState(); renderAll(); return; }
+        document.getElementById('je-id').value = x.id;
+        document.getElementById('je-name').textContent = `${x.name} (${d})`;
+        document.getElementById('je-qty').value = x.grams;
+        openSheet('sheet-diary-edit');
+      });
+      document.getElementById('journal-edit-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const d = document.getElementById('j-date').value || todayISO();
+        const id = document.getElementById('je-id').value;
+        const x = (state.journal[d] || []).find(v => v.id === id); if (!x) return;
+        const g = parseFloat(document.getElementById('je-qty').value);
+        if (!(g > 0)) return toast('Cantitate invalidă.');
+        MACROS.forEach(m => { if (known(x[m])) x[m] = r1(x[m] * g / x.grams); });
+        x.grams = g;
+        await saveState(); closeSheets(); renderAll(); toast('Cantitate actualizată.');
+      });
+
+      /* FINANCE EVENTS */
+      document.getElementById('btn-edit-opening').addEventListener('click', async () => {
+        const v = prompt('Sold inițial (€):', String(state.finance.openingBalance || 0)); if (v === null) return;
+        const n = parseFloat(String(v).replace(',', '.')); if (!Number.isFinite(n) || n < 0) return toast('Valoare invalidă.');
+        state.finance.openingBalance = r2(n); await saveState(); renderAll();
+      });
+      document.getElementById('fm-month').addEventListener('change', renderFinance);
+      document.getElementById('fy-year').addEventListener('change', renderFinance);
+      document.getElementById('fw-anchor').addEventListener('change', async e => { state.finance.weekAnchorDate = e.target.value || todayISO(); state.finance.weekOffset = 0; await saveState(); renderAll(); });
+      document.getElementById('btn-fw-prev').addEventListener('click', () => { state.finance.weekOffset = (state.finance.weekOffset || 0) - 1; renderFinance(); });
+      document.getElementById('btn-fw-curr').addEventListener('click', () => { state.finance.weekOffset = 0; renderFinance(); });
+      document.getElementById('btn-fw-next').addEventListener('click', () => { state.finance.weekOffset = (state.finance.weekOffset || 0) + 1; renderFinance(); });
+      document.getElementById('inc-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const amt = r2(document.getElementById('inc-amt').value), title = document.getElementById('inc-title').value.trim();
+        if (!title || !(amt > 0)) return toast('Completează suma și descrierea.');
+        upsertTx({ refKey: uid('inc'), type: 'income', title, amount: amt, category: 'Venit', date: document.getElementById('inc-date').value || todayISO(), source: 'Manual' });
+        await saveState(); e.target.reset(); document.getElementById('inc-date').value = todayISO(); closeSheets(); renderAll(); toast('Venit adăugat.');
+      });
+      document.getElementById('exp-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const amt = r2(document.getElementById('exp-amt').value), title = document.getElementById('exp-title').value.trim();
+        if (!title || !(amt > 0)) return toast('Completează suma și descrierea.');
+        upsertTx({ refKey: uid('exp'), type: 'expense', title, amount: amt, category: document.getElementById('exp-cat').value, date: document.getElementById('exp-date').value || todayISO(), source: 'Manual' });
+        await saveState(); e.target.reset(); document.getElementById('exp-date').value = todayISO(); closeSheets(); renderAll(); toast('Cheltuială adăugată.');
+      });
+      document.getElementById('ftx-list').addEventListener('click', async e => {
+        const ed = e.target.closest('[data-txedit]');
+        if (ed) {
+          const t = state.finance.transactions.find(x => x.id === ed.dataset.txedit); if (!t) return;
+          const a = prompt('Sumă (€):', t.amount); if (a === null) return;
+          const n = prompt('Descriere:', t.title); if (n === null) return;
+          const d = prompt('Data (AAAA-LL-ZZ):', t.date); if (d === null) return;
+          const v = Number(String(a).replace(',', '.'));
+          if (!(v > 0) || !n.trim() || !/^\d{4}-\d\d-\d\d$/.test(d) || isNaN(Date.parse(d))) return toast('Date invalide.');
+          Object.assign(t, { amount: r2(v), title: n.trim(), date: d });
+          await saveState(); renderAll(); toast('Tranzacție actualizată.'); return;
+        }
+        const btn = e.target.closest('button[data-txact="del"]'); if (!btn) return;
+        if (!confirm('Ștergi această tranzacție?')) return;
+        const id = btn.closest('.list-item').dataset.txid, gone = state.finance.transactions.find(t => t.id === id);
+        if (gone && (gone.refKey || '').startsWith('debt-pay:')) {
+          const d = state.finance.debts.find(x => x.id === gone.sourceId);
+          if (d) { d.remainingAmount = Math.min(d.originalAmount, r2(d.remainingAmount + gone.amount)); d.status = 'active'; }
+          state.finance.debtPayments = state.finance.debtPayments.filter(p => 'debt-pay:' + p.id !== gone.refKey);
+        }
+        state.finance.transactions = state.finance.transactions.filter(t => t.id !== id);
+        await saveState(); renderAll();
+      });
+      document.getElementById('debt-list').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-dact="pay"]'); if (!btn) return;
+        const d = state.finance.debts.find(x => x.id === btn.closest('.list-item').dataset.did); if (!d) return;
+        const raw = prompt(`Sumă plată (€), rămas ${fmtEUR(d.remainingAmount)}:`, String(d.remainingAmount)); if (raw === null) return;
+        const v = r2(String(raw).replace(',', '.')); if (!(v > 0)) return toast('Sumă invalidă.');
+        const pay = Math.min(d.remainingAmount, v);
+        if (pay > computeAvailableBalance() + 0.001) return toast('Sold disponibil insuficient.');
+        d.remainingAmount = Math.max(0, r2(d.remainingAmount - pay)); if (d.remainingAmount === 0) d.status = 'paid';
+        const payId = uid('dp'); state.finance.debtPayments.unshift({ id: payId, debtId: d.id, amount: pay, date: todayISO() });
+        upsertTx({ refKey: 'debt-pay:' + payId, type: 'expense', title: `Plată datorie — ${d.creditor}`, amount: pay, category: 'Rate și datorii', date: todayISO(), source: 'Datorii', sourceId: d.id });
+        await saveState(); renderAll(); toast('Plată datorie înregistrată.');
+      });
+      document.getElementById('sav-list').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-gact]'); if (!btn) return;
+        const g = state.finance.savingsGoals.find(x => x.id === btn.closest('.list-item').dataset.gid); if (!g) return;
+        const act = btn.dataset.gact, raw = prompt(act === 'add' ? 'Transfer către obiectiv (€):' : 'Retragere din obiectiv (€):'); if (raw === null) return;
+        const v = r2(String(raw).replace(',', '.')); if (!(v > 0)) return toast('Sumă invalidă.');
+        if (act === 'add') {
+          if (v > computeAvailableBalance() + 0.001) return toast('Sold disponibil insuficient.');
+          g.currentAmount = r2(g.currentAmount + v); state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'contribution', amount: v, date: todayISO() });
+        } else {
+          if (v > g.currentAmount + 0.001) return toast('Sold insuficient în obiectiv.');
+          g.currentAmount = r2(g.currentAmount - v); state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'withdrawal', amount: v, date: todayISO() });
+        }
+        await saveState(); renderAll(); toast('Transfer intern înregistrat.');
+      });
+      document.getElementById('wb-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const wk = getWeekBounds(state.finance.weekOffset || 0);
+        const wb = { total: Math.max(0, r2(document.getElementById('wb-total').value)), food: Math.max(0, r2(document.getElementById('wb-food').value)), plannedSavings: Math.max(0, r2(document.getElementById('wb-save').value)) };
+        state.finance.weeklyBudgets[wk.key] = wb;
+        if ((state.finance.weekOffset || 0) === 0) state.finance.defaultWeeklyBudget = Object.assign({}, wb);
+        await saveState(); renderAll(); toast('Buget săptămânal salvat.');
+      });
+
+      /* SETTINGS & BACKUP */
+      document.getElementById('settings-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        state.profile = { kcalTarget: Math.max(1000, parseInt(document.getElementById('s-kcal').value, 10) || 2300), proteinTarget: Math.max(40, parseInt(document.getElementById('s-prot').value, 10) || 135), savingsScale: Math.max(100, parseInt(document.getElementById('s-sav-scale').value, 10) || 1000) };
+        await saveState(); renderAll(); toast('Setări salvate.');
+      });
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString() }), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-assistant-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup JSON exportat.');
+      });
+      const fImp = document.getElementById('file-import'), pv = document.getElementById('backup-preview');
+      document.getElementById('btn-import').addEventListener('click', () => fImp.click());
+      fImp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const d = JSON.parse(ev.target.result);
+            if (!d || !Array.isArray(d.catalog) || !Array.isArray(d.shoppingList)) throw new Error('JSON incompatibil.');
+            if (!d.finance || typeof d.finance !== 'object') throw new Error('Lipsesc datele financiare.');
+            pendingBackup = d; pv.className = 'callout';
+            pv.innerHTML = `Previzualizare: ${d.catalog.length} catalog, ${d.shoppingList.length} listă.<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:6px;" id="btn-confirm-restore">Confirmă restaurarea</button>`;
+            document.getElementById('btn-confirm-restore').addEventListener('click', async () => { normalizeState(pendingBackup); pendingBackup = null; pv.className = 'hidden'; await saveState(); renderAll(); toast('Backup restaurat.'); });
+          } catch (err) { toast('Eroare backup: ' + err.message); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('btn-reset').addEventListener('click', async () => {
+        if (!confirm('Sigur resetezi datele locale?')) return;
+        state = defaultState(); await saveState(); renderAll(); toast('Date resetate.');
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
