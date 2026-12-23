@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="My Food Assistant — aplicație locală pentru nutriție, cumpărături, buget și Zero Cooking Generator pentru Olanda.">
+  <link rel="manifest" href="manifest.json">
+  <title>My Food Assistant — Build 1.1 (Zero Cooking Generator)</title>
+  <style>
+    :root {
+      --bg: #090c10;
+      --bg-2: #0f131a;
+      --surface: #141922;
+      --surface-2: #1b2230;
+      --border: #232c3d;
+      --text: #f3f6fa;
+      --muted: #8a99b2;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-dark: #059669;
+      --info: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-h: 68px;
+      --sidebar-w: 248px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+    header {
+      position: sticky; top: 0; z-index: 25;
+      background: rgba(9, 12, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    .badge-ver {
+      font-size: 0.7rem; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3); padding: 3px 9px; border-radius: 99px; font-weight: 600;
+    }
+
+    main { padding: 14px; max-width: 720px; margin: 0 auto; }
+
+    .screen { display: none; animation: fadeUp 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
+      background: rgba(15, 19, 26, 0.98); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 30;
+    }
+
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 0.67rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; cursor: pointer; padding: 4px 2px; transition: color 0.15s ease;
+    }
+    .nav-btn .ico { font-size: 1.18rem; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+
+    @media (min-width: 960px) {
+      body { padding-bottom: 24px; padding-left: var(--sidebar-w); }
+      header { padding: 14px 28px; }
+      main { max-width: 1120px; padding: 22px 28px; }
+      nav {
+        top: 0; bottom: 0; right: auto; width: var(--sidebar-w); height: 100vh;
+        display: flex; flex-direction: column; justify-content: flex-start;
+        padding: 72px 12px 20px; gap: 6px; border-top: none; border-right: 1px solid var(--border);
+      }
+      .nav-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; }
+      .nav-btn.active { background: var(--accent-soft); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .kpi-compact { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 1.24rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-compact .kpi-value { font-size: 1.02rem; }
+    .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    .progress-wrap { margin-top: 10px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .progress-bar { width: 100%; height: 9px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+    .progress-fill.info { background: var(--info); }
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.danger { background: var(--danger); }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%; min-height: 44px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; font-size: 0.94rem; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; width: 100%; padding: 10px 14px;
+      border-radius: var(--radius-sm); border: 1px solid transparent;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 10px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .btn-warn { background: var(--warn); color: #1c1917; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { min-height: 34px; width: auto; padding: 5px 10px; font-size: 0.8rem; margin-top: 0; }
+
+    .filter-row { display: flex; gap: 7px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      min-height: 36px; padding: 6px 13px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 0.79rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    .item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .item.checked { opacity: 0.68; border-color: var(--accent-dark); }
+    .item-top { display: flex; align-items: flex-start; gap: 10px; }
+    .item-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--bg-2); border: 1px solid var(--border); flex-shrink: 0; }
+    .check-btn {
+      min-width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--muted);
+      background: transparent; color: #052e16; font-weight: 900; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 2px;
+    }
+    .item.checked .check-btn { background: var(--accent); border-color: var(--accent); }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-weight: 600; font-size: 0.95rem; word-break: break-word; }
+    .item.checked .item-name { text-decoration: line-through; }
+    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .item-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; gap: 8px; flex-wrap: wrap; }
+
+    .macro-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; font-size: 0.72rem; }
+    .macro-pill { background: var(--bg-2); color: var(--text); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); }
+
+    .tag { display: inline-block; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; margin-left: 4px; font-weight: 600; vertical-align: middle; }
+    .tag-ver { background: rgba(16,185,129,0.16); color: var(--accent); }
+    .tag-man { background: rgba(56,189,248,0.16); color: var(--info); }
+    .tag-est { background: rgba(245,158,11,0.18); color: var(--warn); }
+
+    .note-box { background: rgba(56,189,248,0.09); border: 1px solid rgba(56,189,248,0.28); color: #bae6fd; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.8rem; margin-bottom: 12px; }
+    .warn-box { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.32); color: #fde68a; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.8rem; margin-bottom: 12px; }
+
+    .meal-row { border-left: 3px solid var(--accent); padding-left: 10px; margin: 8px 0; }
+    .meal-title { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 22px 12px; font-size: 0.88rem; }
+
+    #toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + 14px); transform: translateX(-50%);
+      background: #0b0f16; color: var(--text); border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 99px; font-size: 0.84rem; z-index: 60;
+      display: none; max-width: 90%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    }
+
+    .text-accent { color: var(--accent); }
+    .text-warn { color: var(--warn); }
+    .text-danger { color: var(--danger); }
+    .text-muted { color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>My Food Assistant</h1>
+    </div>
+    <span class="badge-ver">v1.1 • Zero Cooking</span>
+  </header>
+
+  <main>
+    <!-- ===================== 1. DASHBOARD ===================== -->
+    <section id="screen-dashboard" class="screen active">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Calorii azi (Jurnal)</div>
+          <div class="kpi-value text-accent" id="d-kcal-val">0</div>
+          <div class="kpi-sub" id="d-kcal-rem">Rămase: 2.300 kcal</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Buget lunar rămas</div>
+          <div class="kpi-value" id="d-budget-rem">€360,00</div>
+          <div class="kpi-sub" id="d-budget-spent">Cheltuit: €0,00</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Nutriție zilnică</span>
+            <span class="text-muted" style="font-size:0.78rem;" id="d-today-label">—</span>
+          </div>
+          <div class="progress-wrap" style="margin-top:0;">
+            <div class="progress-head"><span>Calorii</span><span id="d-bar-kcal-txt">0 / 2300 kcal</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="d-bar-kcal" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Proteine</span><span id="d-bar-prot-txt">0 / 135 g</span></div>
+            <div class="progress-bar"><div class="progress-fill info" id="d-bar-prot" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Carbohidrați</span><span id="d-bar-carbs-txt">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="d-bar-carbs" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Grăsimi</span><span id="d-bar-fat-txt">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill warn" id="d-bar-fat" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Fibre</span><span id="d-bar-fiber-txt">0 / 30 g</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="d-bar-fiber" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Sare</span><span id="d-bar-salt-txt">0 / 6 g</span></div>
+            <div class="progress-bar"><div class="progress-fill danger" id="d-bar-salt" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title"><span>Buget & Cumpărături</span></div>
+            <div class="progress-wrap" style="margin-top:0;">
+              <div class="progress-head"><span>Cheltuit vs. Buget lunar</span><span id="d-budget-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="d-bar-budget" style="width:0%"></div></div>
+            </div>
+            <div class="kpi-grid-3" style="margin-top:12px;">
+              <div class="kpi-compact">
+                <div class="kpi-label">În listă</div>
+                <div class="kpi-value" id="d-list-count">0</div>
+              </div>
+              <div class="kpi-compact">
+                <div class="kpi-label">Bifate</div>
+                <div class="kpi-value text-accent" id="d-list-done">0</div>
+              </div>
+              <div class="kpi-compact">
+                <div class="kpi-label">Est. listă</div>
+                <div class="kpi-value" id="d-list-est">€0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Rezumat & Alerte</span></div>
+            <div id="d-alerts" class="text-muted" style="font-size:0.84rem;">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. CUMPĂRĂTURI + ZERO COOKING GENERATOR ===================== -->
+    <section id="screen-list" class="screen">
+      <div class="filter-row">
+        <button class="chip active" id="subtab-list-my">Lista Mea</button>
+        <button class="chip" id="subtab-list-gen">⚡ Zero Cooking Generator</button>
+        <button class="chip" id="subtab-list-cmp">Comparare Magazine</button>
+      </div>
+
+      <!-- SUB-TAB: LISTA MEA -->
+      <div id="panel-list-my">
+        <div class="card">
+          <div class="card-title"><span>Adaugă în lista de cumpărături</span></div>
+          <form id="list-form" novalidate>
+            <label for="l-name">Nume produs *</label>
+            <input type="text" id="l-name" placeholder="ex: Jumbo Skyr Naturel 1kg" required>
+            <div class="form-row">
+              <div>
+                <label for="l-store">Magazin</label>
+                <select id="l-store">
+                  <option value="Lidl NL">Lidl NL</option>
+                  <option value="Jumbo NL">Jumbo NL</option>
+                  <option value="Aldi NL">Aldi NL</option>
+                  <option value="Albert Heijn">Albert Heijn</option>
+                  <option value="Altul">Altul</option>
+                </select>
+              </div>
+              <div>
+                <label for="l-cat">Categorie</label>
+                <select id="l-cat">
+                  <option value="Lactate & Proteine">Lactate & Proteine</option>
+                  <option value="Mese complete">Mese complete</option>
+                  <option value="Carbohidrați">Carbohidrați</option>
+                  <option value="Grăsimi & Nuci">Grăsimi & Nuci</option>
+                  <option value="Legume & Fructe">Legume & Fructe</option>
+                  <option value="Conserve">Conserve</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div><label for="l-qty">Cantitate *</label><input type="number" id="l-qty" min="1" step="1" value="1"></div>
+              <div><label for="l-price">Preț unitar (€) *</label><input type="number" id="l-price" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Adaugă în listă</button>
+          </form>
+        </div>
+
+        <div class="filter-row" id="list-filters">
+          <button class="chip active" data-f="all">Toate</button>
+          <button class="chip" data-f="todo">De cumpărat</button>
+          <button class="chip" data-f="done">Cumpărate</button>
+        </div>
+
+        <div id="list-container"></div>
+      </div>
+
+      <!-- SUB-TAB: ZERO COOKING GENERATOR (NETHERLANDS) -->
+      <div id="panel-list-gen" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>⚡ Zero Cooking Generator (Olanda)</span>
+            <span class="tag tag-est">Prețuri orientative</span>
+          </div>
+
+          <label style="margin-top:2px;">Mod de cumpărături</label>
+          <div class="filter-row" style="margin-bottom:6px;">
+            <button type="button" class="chip active" id="gen-mode-single">Un singur magazin (Implicit)</button>
+            <button type="button" class="chip" id="gen-mode-multi">Comparare magazine</button>
+          </div>
+
+          <div id="gen-single-store-wrap">
+            <label for="gen-store">Alege magazinul (100% din listă va fi de aici)</label>
+            <select id="gen-store">
+              <option value="Lidl NL">Lidl Netherlands</option>
+              <option value="Jumbo NL">Jumbo</option>
+              <option value="Aldi NL">Aldi Netherlands</option>
+              <option value="Albert Heijn">Albert Heijn</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="gen-days">Durată</label>
+              <select id="gen-days">
+                <option value="1">1 zi</option>
+                <option value="3">3 zile</option>
+                <option value="5">5 zile</option>
+                <option value="7" selected>7 zile</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-budget">Buget total (€)</label>
+              <input type="number" id="gen-budget" min="5" step="1" value="50">
+            </div>
+          </div>
+
+          <div class="filter-row" style="margin-top:8px; margin-bottom:2px;">
+            <button type="button" class="chip" data-gbud="15">15 €</button>
+            <button type="button" class="chip" data-gbud="25">25 €</button>
+            <button type="button" class="chip" data-gbud="35">35 €</button>
+            <button type="button" class="chip" data-gbud="50">50 €</button>
+            <button type="button" class="chip" data-gbud="70">70 €</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="gen-kcal">Obiectiv kcal / zi</label>
+              <select id="gen-kcal">
+                <option value="1700">1.700 kcal</option>
+                <option value="1800">1.800 kcal</option>
+                <option value="2000">2.000 kcal</option>
+                <option value="2200">2.200 kcal</option>
+                <option value="2300" selected>2.300 kcal</option>
+                <option value="custom">Personalizat...</option>
+              </select>
+              <input type="number" id="gen-kcal-custom" class="hidden" placeholder="ex: 2150" style="margin-top:6px;">
+            </div>
+            <div>
+              <label for="gen-prot">Obiectiv proteine / zi (g)</label>
+              <select id="gen-prot">
+                <option value="100">100 g</option>
+                <option value="120">120 g</option>
+                <option value="135" selected>135 g</option>
+                <option value="150">150 g</option>
+                <option value="custom">Personalizat...</option>
+              </select>
+              <input type="number" id="gen-prot-custom" class="hidden" placeholder="ex: 140" style="margin-top:6px;">
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-gen-run">⚡ GENEREAZĂ LISTA</button>
+        </div>
+
+        <div id="gen-output"></div>
+      </div>
+
+      <!-- SUB-TAB: COMPARARE MAGAZINE -->
+      <div id="panel-list-cmp" class="hidden">
+        <div class="card
