@@ -3,36 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0D1117">
+  <meta name="theme-color" content="#0B0E13">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My Assistant">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="My Food Assistant — aplicație mobilă premium pentru nutriție, cumpărături, buget și Zero Cooking Generator.">
+  <meta name="description" content="My Assistant — Personal Life Management: buget, cumpărături, catalog, jurnal și Zero Cooking Generator.">
   <link rel="manifest" href="manifest.json">
-  <title>My Food Assistant — Premium 2.0</title>
+  <title>My Assistant — Personal Life Management</title>
   <style>
     :root {
-      --bg: #0D1117;
-      --surface: #151B23;
+      --bg: #0B0E13;
+      --surface: #141A23;
       --card: #1B2430;
-      --surface-2: #222D39;
-      --border: rgba(155, 168, 183, 0.14);
-      --border-strong: rgba(155, 168, 183, 0.24);
-      --accent: #38C985;
-      --accent-2: #55D6A0;
-      --accent-soft: rgba(56, 201, 133, 0.14);
-      --text: #F4F7FA;
-      --muted: #9BA8B7;
+      --surface-2: #263345;
+      --border: #293444;
+      --border-strong: #37465B;
+      --accent: #4C8DFF;
+      --accent-2: #78AEFF;
+      --accent-soft: rgba(76, 141, 255, 0.14);
+      --text: #F3F6FA;
+      --muted: #98A5B5;
+      --ok: #36C98F;
+      --ok-soft: rgba(54, 201, 143, 0.14);
       --warn: #F0B45C;
       --warn-soft: rgba(240, 180, 92, 0.14);
       --danger: #EF6262;
       --danger-soft: rgba(239, 98, 98, 0.14);
-      --info: #5EB4F5;
-      --info-soft: rgba(94, 180, 245, 0.14);
-      --radius: 18px;
+      --radius: 16px;
       --radius-sm: 12px;
       --nav-h: 68px;
       --sidebar-w: 248px;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -47,35 +48,28 @@
       overflow-x: hidden;
     }
 
-    body {
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
-    }
+    body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
     header.app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(13, 17, 23, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 14, 19, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--accent-soft); border: 1px solid rgba(56, 201, 133, 0.35);
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid rgba(76, 141, 255, 0.35);
       display: flex; align-items: center; justify-content: center;
-      color: var(--accent); font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
+      color: var(--accent-2); font-weight: 800; font-size: 0.85rem; flex-shrink: 0; letter-spacing: -0.03em;
     }
     .brand-text h1 { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-text p { font-size: 0.72rem; color: var(--muted); }
@@ -84,26 +78,22 @@
       width: 44px; height: 44px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface);
       color: var(--text); display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 1.1rem; transition: transform 0.12s ease, background 0.15s ease;
+      cursor: pointer; font-size: 1.05rem; transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .icon-btn:active { transform: scale(0.95); background: var(--surface-2); }
+    .icon-btn:active { transform: scale(0.95); border-color: var(--accent); }
 
     main { padding: 14px; max-width: 720px; margin: 0 auto; }
 
-    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen { display: none; animation: fadeIn 0.18s ease; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
-      background: rgba(21, 27, 35, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      z-index: 50;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
     }
 
     .nav-btn {
@@ -113,9 +103,9 @@
       gap: 4px; cursor: pointer; min-height: 44px; padding: 6px 2px;
       transition: color 0.15s ease, transform 0.1s ease;
     }
-    .nav-btn:active { transform: scale(0.94); }
-    .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-btn.active { color: var(--accent); }
+    .nav-btn:active { transform: scale(0.95); }
+    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--accent-2); }
 
     @media (min-width: 960px) {
       body { padding-bottom: 28px; padding-left: var(--sidebar-w); }
@@ -133,7 +123,7 @@
         flex-direction: row; justify-content: flex-start; gap: 12px;
         padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; width: 100%;
       }
-      .nav-btn.active { background: var(--accent-soft); }
+      .nav-btn.active { background: var(--accent-soft); color: var(--accent-2); }
       .desktop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     }
 
@@ -142,10 +132,7 @@
       border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-    .card-header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .card-title { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; }
     .card-sub { font-size: 0.78rem; color: var(--muted); }
 
@@ -153,21 +140,15 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
     }
-    .hero-greeting h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-greeting h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
     .hero-greeting p { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .kpi-tile {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px;
-    }
-    .kpi-mini {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;
-    }
+    .kpi-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px; }
+    .kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; }
     .kpi-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
-    .kpi-val { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-val { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
     .kpi-mini .kpi-val { font-size: 1rem; }
     .kpi-foot { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
@@ -182,8 +163,8 @@
     .qa-btn:active { transform: scale(0.95); border-color: var(--accent); }
     .qa-btn .qa-ico {
       width: 32px; height: 32px; border-radius: 10px;
-      background: var(--accent-soft); color: var(--accent);
-      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      background: var(--accent-soft); color: var(--accent-2);
+      display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700;
     }
 
     .progress-wrap { margin-top: 10px; }
@@ -191,8 +172,8 @@
     .progress-head { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
     .progress-head strong { color: var(--text); font-weight: 600; }
     .progress-bar { width: 100%; height: 8px; background: var(--surface); border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .progress-fill.info { background: var(--info); }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s ease; }
+    .progress-fill.ok { background: var(--ok); }
     .progress-fill.warn { background: var(--warn); }
     .progress-fill.danger { background: var(--danger); }
 
@@ -218,9 +199,9 @@
       transition: transform 0.1s ease, opacity 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--accent); color: #052315; }
+    .btn-primary { background: var(--accent); color: #081222; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-info { background: var(--info-soft); color: var(--info); border-color: rgba(94, 180, 245, 0.35); }
+    .btn-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(54, 201, 143, 0.35); }
     .btn-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(240, 180, 92, 0.35); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(239, 98, 98, 0.35); }
     .btn-sm { min-height: 36px; width: auto; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; border-radius: 10px; }
@@ -233,24 +214,24 @@
       color: var(--muted); font-size: 0.8rem; font-weight: 600;
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
     }
-    .chip.active { background: var(--accent); color: #052315; border-color: var(--accent); }
+    .chip.active { background: var(--accent); color: #081222; border-color: var(--accent); }
 
     .list-item {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 15px; padding: 13px; margin-bottom: 9px;
+      border-radius: 14px; padding: 13px; margin-bottom: 9px;
       display: flex; flex-direction: column; gap: 8px;
       transition: opacity 0.2s ease, border-color 0.2s ease;
     }
-    .list-item.checked { opacity: 0.65; border-color: rgba(56, 201, 133, 0.4); }
+    .list-item.checked { opacity: 0.72; border-color: rgba(54, 201, 143, 0.4); }
     .item-row { display: flex; align-items: flex-start; gap: 11px; }
     .check-box {
       min-width: 26px; height: 26px; border-radius: 8px;
       border: 2px solid var(--muted); background: transparent;
-      color: #052315; font-weight: 900; font-size: 0.9rem;
+      color: #062116; font-weight: 900; font-size: 0.9rem;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; margin-top: 2px; transition: all 0.15s ease;
     }
-    .list-item.checked .check-box { background: var(--accent); border-color: var(--accent); }
+    .list-item.checked .check-box { background: var(--ok); border-color: var(--ok); }
     .item-main { flex: 1; min-width: 0; }
     .item-name { font-weight: 600; font-size: 0.94rem; word-break: break-word; }
     .list-item.checked .item-name { text-decoration: line-through; color: var(--muted); }
@@ -261,18 +242,18 @@
     }
 
     .tag { display: inline-block; font-size: 0.66rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; vertical-align: middle; margin-left: 4px; }
-    .tag-ok { background: var(--accent-soft); color: var(--accent-2); }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
     .tag-warn { background: var(--warn-soft); color: var(--warn); }
-    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-info { background: var(--accent-soft); color: var(--accent-2); }
 
     .macro-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .macro-pill { background: var(--surface); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; color: var(--text); }
 
     .callout {
       border-radius: var(--radius-sm); padding: 11px 13px; font-size: 0.82rem; margin-bottom: 12px;
-      background: var(--info-soft); border: 1px solid rgba(94, 180, 245, 0.28); color: #cde8fc;
+      background: var(--accent-soft); border: 1px solid rgba(76, 141, 255, 0.3); color: #dce9ff;
     }
-    .callout.ok { background: var(--accent-soft); border-color: rgba(56, 201, 133, 0.3); color: #c7f7e0; }
+    .callout.ok { background: var(--ok-soft); border-color: rgba(54, 201, 143, 0.3); color: #cbf5e3; }
     .callout.warn { background: var(--warn-soft); border-color: rgba(240, 180, 92, 0.32); color: #fde4b8; }
 
     .meal-block { border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; margin: 8px 0; }
@@ -282,7 +263,8 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px; margin-bottom: 10px; font-size: 0.86rem;
     }
-    .ai-bubble.highlight { border-color: rgba(56, 201, 133, 0.35); background: var(--accent-soft); }
+    .ai-bubble.user { border-color: rgba(76, 141, 255, 0.45); background: var(--accent-soft); }
+    .ai-bubble.highlight { border-color: rgba(54, 201, 143, 0.35); background: var(--ok-soft); }
 
     .empty-box { text-align: center; color: var(--muted); padding: 24px 14px; font-size: 0.86rem; }
 
@@ -291,28 +273,27 @@
       transform: translateX(-50%); background: var(--surface-2); color: var(--text);
       border: 1px solid var(--accent); padding: 10px 16px; border-radius: 99px;
       font-size: 0.82rem; font-weight: 600; z-index: 90; display: none;
-      max-width: 90%; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      max-width: 90%; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
     }
 
     .hidden { display: none !important; }
-    .text-accent { color: var(--accent); }
+    .text-ok { color: var(--ok); }
+    .text-accent { color: var(--accent-2); }
     .text-warn { color: var(--warn); }
     .text-danger { color: var(--danger); }
-    .text-muted { color: var(--muted); }
   </style>
 </head>
 <body>
 
   <header class="app-header">
     <div class="brand">
-      <div class="brand-mark">M</div>
+      <div class="brand-mark">MA</div>
       <div class="brand-text">
-        <h1>My Food Assistant</h1>
-        <p id="hdr-date">—</p>
+        <h1>My Assistant</h1>
+        <p id="hdr-subtitle">Personal Life Management</p>
       </div>
     </div>
     <button type="button" class="icon-btn" id="hdr-settings-btn" aria-label="Setări">⚙️</button>
-  </nav>
   </header>
 
   <nav class="bottom-nav" aria-label="Navigație principală">
@@ -339,60 +320,60 @@
   </nav>
 
   <main>
-    <!-- 1. HOME / DASHBOARD -->
+    <!-- 1. HOME -->
     <section id="screen-home" class="screen active">
       <div class="hero-greeting">
         <h2 id="home-greeting">Bun venit!</h2>
-        <p id="home-subtitle">Centrul tău de control pentru nutriție și buget.</p>
+        <p id="home-date">Personal Life Management</p>
       </div>
 
       <div class="quick-actions">
-        <button type="button" class="qa-btn" id="qa-add-food"><span class="qa-ico">➕</span><span>Adaugă aliment</span></button>
-        <button type="button" class="qa-btn" id="qa-open-list"><span class="qa-ico">🛒</span><span>Lista mea</span></button>
-        <button type="button" class="qa-btn" id="qa-gen-plan"><span class="qa-ico">⚡</span><span>Generează plan</span></button>
+        <button type="button" class="qa-btn" id="qa-add-food"><span class="qa-ico">+</span><span>Aliment</span></button>
+        <button type="button" class="qa-btn" id="qa-open-list"><span class="qa-ico">🛒</span><span>Listă</span></button>
+        <button type="button" class="qa-btn" id="qa-gen-plan"><span class="qa-ico">⚡</span><span>Zero Cook</span></button>
         <button type="button" class="qa-btn" id="qa-open-diary"><span class="qa-ico">🍽️</span><span>Jurnal</span></button>
       </div>
 
       <div class="desktop-grid">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Budget Overview</span>
-            <span class="tag tag-ok" id="h-budget-badge">0%</span>
+            <span class="card-title">Buget & Cumpărături</span>
+            <span class="tag tag-info" id="h-budget-badge">0%</span>
           </div>
           <div class="kpi-grid">
             <div class="kpi-tile">
-              <div class="kpi-label">Buget rămas</div>
-              <div class="kpi-val text-accent" id="h-budget-rem">€360,00</div>
-              <div class="kpi-foot" id="h-budget-total">din €360,00</div>
+              <div class="kpi-label">Buget disponibil</div>
+              <div class="kpi-val text-ok" id="h-budget-rem">€0,00</div>
+              <div class="kpi-foot" id="h-budget-total">din €0,00</div>
             </div>
             <div class="kpi-tile">
-              <div class="kpi-label">Cheltuit real</div>
+              <div class="kpi-label">Cheltuieli reale</div>
               <div class="kpi-val" id="h-budget-spent">€0,00</div>
               <div class="kpi-foot" id="h-list-est">Est. listă: €0,00</div>
             </div>
           </div>
           <div class="progress-wrap">
-            <div class="progress-head"><span>Utilizare buget lunar</span><strong id="h-budget-pct-txt">0%</strong></div>
-            <div class="progress-bar"><div class="progress-fill" id="h-bar-budget" style="width:0%"></div></div>
+            <div class="progress-head"><span>Progres buget lunar</span><strong id="h-budget-pct-txt">0%</strong></div>
+            <div class="progress-bar"><div class="progress-fill ok" id="h-bar-budget" style="width:0%"></div></div>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Nutrition Overview</span>
-            <span class="card-sub" id="h-kcal-rem">Rămase: 2.300 kcal</span>
+            <span class="card-title">Nutriție azi</span>
+            <span class="card-sub" id="h-kcal-rem">0 kcal</span>
           </div>
           <div class="progress-wrap">
-            <div class="progress-head"><span>Calorii</span><strong id="h-bar-kcal-txt">0 / 2300 kcal</strong></div>
+            <div class="progress-head"><span>Calorii</span><strong id="h-bar-kcal-txt">0 / 0 kcal</strong></div>
             <div class="progress-bar"><div class="progress-fill" id="h-bar-kcal" style="width:0%"></div></div>
           </div>
           <div class="progress-wrap">
-            <div class="progress-head"><span>Proteine</span><strong id="h-bar-prot-txt">0 / 135 g</strong></div>
-            <div class="progress-bar"><div class="progress-fill info" id="h-bar-prot" style="width:0%"></div></div>
+            <div class="progress-head"><span>Proteine</span><strong id="h-bar-prot-txt">0 / 0 g</strong></div>
+            <div class="progress-bar"><div class="progress-fill ok" id="h-bar-prot" style="width:0%"></div></div>
           </div>
           <div class="progress-wrap">
             <div class="progress-head"><span>Carbohidrați</span><strong id="h-bar-carbs-txt">0 g</strong></div>
-            <div class="progress-bar"><div class="progress-fill warn" id="h-bar-carbs" style="width:0%"></div></div>
+            <div class="progress-bar"><div class="progress-fill" id="h-bar-carbs" style="width:0%"></div></div>
           </div>
           <div class="progress-wrap">
             <div class="progress-head"><span>Grăsimi</span><strong id="h-bar-fat-txt">0 g</strong></div>
@@ -402,7 +383,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header"><span class="card-title">Daily Overview & Alerte</span></div>
+        <div class="card-header"><span class="card-title">Rezumat zilnic</span></div>
         <div id="h-daily-summary" class="card-sub" style="font-size:0.84rem;">—</div>
       </div>
     </section>
@@ -418,19 +399,20 @@
       <div id="panel-shop-list">
         <div class="card">
           <div class="kpi-grid-3">
-            <div class="kpi-mini"><div class="kpi-label">Cumpărate</div><div class="kpi-val text-accent" id="s-done-count">0/0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Est. listă</div><div class="kpi-val" id="s-est-total">€0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Cheltuit real</div><div class="kpi-val text-accent" id="s-real-total">€0</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Cumpărate</div><div class="kpi-val text-ok" id="s-done-count">0/0</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Cost estimat</div><div class="kpi-val" id="s-est-total">€0</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Cost efectiv</div><div class="kpi-val text-ok" id="s-real-total">€0</div></div>
           </div>
           <div class="progress-wrap" style="margin-top:10px;">
             <div class="progress-head"><span>Progres cumpărături</span><strong id="s-prog-txt">0%</strong></div>
-            <div class="progress-bar"><div class="progress-fill" id="s-bar-prog" style="width:0%"></div></div>
+            <div class="progress-bar"><div class="progress-fill ok" id="s-bar-prog" style="width:0%"></div></div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header"><span class="card-title">Adaugă produs în listă</span></div>
+          <div class="card-header"><span class="card-title">Adaugă / Editează produs</span></div>
           <form id="list-form" novalidate>
+            <input type="hidden" id="l-edit-id">
             <label for="l-name">Nume produs *</label>
             <input type="text" id="l-name" placeholder="ex: Milbona Skyr Naturel 450g" required>
             <div class="form-row">
@@ -459,13 +441,17 @@
               <div><label for="l-qty">Cantitate *</label><input type="number" id="l-qty" min="1" step="1" value="1"></div>
               <div><label for="l-price">Preț unitar (€) *</label><input type="number" id="l-price" min="0" step="0.01" placeholder="0.00"></div>
             </div>
-            <button type="submit" class="btn btn-primary">+ Adaugă în listă</button>
+            <button type="submit" class="btn btn-primary" id="l-submit-btn">+ Adaugă în listă</button>
           </form>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <input type="text" id="list-search" placeholder="Caută în listă după nume sau magazin...">
         </div>
 
         <div class="pill-tabs" id="list-filters">
           <button type="button" class="chip active" data-f="all">Toate</button>
-          <button type="button" class="chip" data-f="todo">De cumpărat</button>
+          <button type="button" class="chip" data-f="todo">Necumpărate</button>
           <button type="button" class="chip" data-f="done">Cumpărate</button>
         </div>
         <div id="list-container"></div>
@@ -546,7 +532,7 @@
       <div id="panel-shop-cmp" class="hidden">
         <div class="card">
           <div class="card-header"><span class="card-title">Comparare echivalente (Olanda)</span></div>
-          <p class="card-sub" style="margin-bottom:10px;">Compară prețurile orientative între Lidl, Jumbo, Aldi și Albert Heijn. Apasă pe magazin pentru căutare live.</p>
+          <p class="card-sub" style="margin-bottom:10px;">Compară prețurile orientative între Lidl, Jumbo, Aldi și Albert Heijn.</p>
           <div id="cmp-container"></div>
         </div>
       </div>
@@ -561,8 +547,9 @@
 
       <div id="panel-cat-local">
         <div class="card">
-          <div class="card-header"><span class="card-title">Adaugă aliment (per 100 g)</span></div>
+          <div class="card-header"><span class="card-title">Adaugă / Editează aliment (per 100 g)</span></div>
           <form id="cat-form" novalidate>
+            <input type="hidden" id="c-edit-id">
             <label for="c-name">Denumire *</label>
             <input type="text" id="c-name" placeholder="ex: Iaurt grecesc 2%" required>
             <div class="form-row">
@@ -579,7 +566,7 @@
               <div><label for="c-fat">Grăsimi</label><input type="number" id="c-fat" min="0" step="0.01" placeholder="0"></div>
               <div><label for="c-salt">Sare</label><input type="number" id="c-salt" min="0" step="0.01" placeholder="0"></div>
             </div>
-            <button type="submit" class="btn btn-primary">+ Salvează în Catalog</button>
+            <button type="submit" class="btn btn-primary" id="c-submit-btn">+ Salvează în Catalog</button>
           </form>
         </div>
 
@@ -591,22 +578,22 @@
 
       <div id="panel-cat-online" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Open Food Facts Discovery</span></div>
+          <div class="card-header"><span class="card-title">Open Food Facts (la cerere)</span></div>
           <input type="text" id="off-query" placeholder="ex: Skyr Lidl, Ton, Banana...">
           <div class="form-row">
             <button type="button" class="btn btn-primary" id="btn-off-search">Caută Online</button>
-            <button type="button" class="btn btn-info" id="btn-google-search">Google ↗</button>
+            <button type="button" class="btn btn-secondary" id="btn-google-search">Google ↗</button>
           </div>
         </div>
         <div id="off-results-container"></div>
       </div>
     </section>
 
-    <!-- 4. DIARY / JURNAL -->
+    <!-- 4. DIARY -->
     <section id="screen-diary" class="screen">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Food Diary</span>
+          <span class="card-title">Jurnal alimentar</span>
           <input type="date" id="j-date" style="width:auto; min-height:38px; padding:4px 10px;">
         </div>
         <form id="journal-form" novalidate>
@@ -628,17 +615,27 @@
         </form>
       </div>
       <div id="journal-container"></div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Istoric zile</span></div>
+        <div id="journal-history"></div>
+      </div>
     </section>
 
     <!-- 5. ASSISTANT & SETTINGS -->
     <section id="screen-assistant" class="screen">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Assistant — Analiză Locală</span>
-          <span class="tag tag-ok">Offline</span>
+          <span class="card-title">Assistant</span>
+          <span class="tag tag-info">Local</span>
         </div>
         <div id="ai-messages"></div>
-        <button type="button" class="btn btn-secondary" id="btn-ai-refresh">↻ Actualizează recomandările</button>
+        <form id="ai-chat-form" novalidate>
+          <label for="ai-input">Întreabă despre buget, listă sau calorii</label>
+          <div class="form-row" style="grid-template-columns: 1fr auto; align-items: end;">
+            <input type="text" id="ai-input" placeholder="ex: ce buget mai am?">
+            <button type="submit" class="btn btn-primary btn-sm" style="min-height:44px; padding:0 16px;">Trimite</button>
+          </div>
+        </form>
       </div>
 
       <div class="card">
@@ -738,7 +735,7 @@
         const el = document.getElementById('toast');
         el.textContent = msg; el.style.display = 'block';
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+        toast._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
       }
 
       function defaultState() {
@@ -753,7 +750,8 @@
           ],
           shoppingList: [],
           journal: {},
-          lastGeneratedPlan: null
+          lastGeneratedPlan: null,
+          chatLog: []
         };
       }
 
@@ -817,9 +815,8 @@
         const now = new Date();
         const hr = now.getHours();
         const greet = hr < 12 ? 'Bună dimineața' : hr < 18 ? 'Bună ziua' : 'Bună seara';
-        document.getElementById('home-greeting').textContent = greet + '! 👋';
-        const dStr = now.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' });
-        document.getElementById('hdr-date').textContent = dStr;
+        document.getElementById('home-greeting').textContent = greet;
+        document.getElementById('home-date').textContent = now.toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' });
       }
 
       function getTotals(dateStr) {
@@ -849,7 +846,7 @@
         document.getElementById('h-budget-pct-txt').textContent = Math.round(pctB) + '%';
         const bBar = document.getElementById('h-bar-budget');
         bBar.style.width = pctB + '%';
-        bBar.className = 'progress-fill' + (remB < 0 ? ' danger' : pctB > 80 ? ' warn' : '');
+        bBar.className = 'progress-fill ' + (remB < 0 ? 'danger' : pctB > 80 ? 'warn' : 'ok');
 
         const kcalRem = p.kcalTarget - t.kcal;
         document.getElementById('h-kcal-rem').textContent = kcalRem >= 0 ? 'Rămase: ' + Math.round(kcalRem) + ' kcal' : 'Depășit: ' + Math.round(Math.abs(kcalRem)) + ' kcal';
@@ -863,10 +860,10 @@
         document.getElementById('h-bar-fat').style.width = Math.min(100, (t.fat / 80) * 100) + '%';
 
         const notes = [];
-        if (remB < 0) notes.push(`⚠️ Ai depășit bugetul lunar cu ${fmtEuro(Math.abs(remB))}.`);
-        else notes.push(`💰 Bugetul disponibil este ${fmtEuro(remB)}.`);
-        notes.push(`🛒 Lista are ${state.shoppingList.length} produse (${done} bifate).`);
-        document.getElementById('h-daily-summary').innerHTML = notes.join('<br>');
+        if (remB < 0) notes.push(`Buget depășit cu ${fmtEuro(Math.abs(remB))}.`);
+        else notes.push(`Buget disponibil: ${fmtEuro(remB)}.`);
+        notes.push(`Listă cumpărături: ${done}/${state.shoppingList.length} bifate.`);
+        document.getElementById('h-daily-summary').textContent = notes.join(' • ');
       }
 
       function renderShopping() {
@@ -880,12 +877,15 @@
         document.getElementById('s-prog-txt').textContent = pct + '%';
         document.getElementById('s-bar-prog').style.width = pct + '%';
 
+        const q = (document.getElementById('list-search').value || '').trim().toLowerCase();
         let items = state.shoppingList;
         if (listFilter === 'todo') items = items.filter(i => !i.checked);
         if (listFilter === 'done') items = items.filter(i => i.checked);
+        if (q) items = items.filter(i => (i.name + ' ' + i.store + ' ' + i.category).toLowerCase().includes(q));
+
         const box = document.getElementById('list-container');
         if (!items.length) {
-          box.innerHTML = '<div class="card empty-box">Lista e goală. Folosește <strong>⚡ Zero Cooking</strong> pentru a genera un plan complet!</div>';
+          box.innerHTML = '<div class="card empty-box">Niciun produs în listă. Folosește <strong>Zero Cooking</strong> pentru a genera un plan.</div>';
           return;
         }
         box.innerHTML = items.map(i => `
@@ -896,6 +896,7 @@
                 <div class="item-name">${esc(i.name)}</div>
                 <div class="item-meta">${esc(i.store)} • ${esc(i.category)} • ${fmtEuro(i.price)}/buc</div>
               </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="edit">Editează</button>
               <button type="button" class="btn btn-secondary btn-sm" data-act="del">✕</button>
             </div>
             <div class="item-foot">
@@ -904,7 +905,7 @@
                 <strong>${i.qty}</strong>
                 <button type="button" class="btn btn-secondary btn-sm" data-act="inc">+</button>
               </div>
-              <strong class="text-accent">${fmtEuro(i.qty * i.price)}</strong>
+              <strong class="text-ok">${fmtEuro(i.qty * i.price)}</strong>
             </div>
           </div>`).join('');
       }
@@ -963,7 +964,7 @@
         state.lastGeneratedPlan = plan;
         saveState();
         renderPlan(plan);
-        toast(forceOptimize ? 'Plan optimizat pentru cel mai mic cost!' : 'Plan Zero Cooking generat!');
+        toast(forceOptimize ? 'Plan optimizat pentru cel mai mic cost.' : 'Plan Zero Cooking generat.');
       }
 
       function renderPlan(plan) {
@@ -972,10 +973,10 @@
         const over = diff < 0;
         out.innerHTML = `
           <div class="callout ${over ? 'warn' : 'ok'}">
-            ${over ? `⚠️ Depășește bugetul cu <strong>${fmtEuro(Math.abs(diff))}</strong> (${fmtEuro(plan.listCost)} vs ${fmtEuro(plan.budget)}).` : `✅ În buget! Cost: <strong>${fmtEuro(plan.listCost)}</strong> (rămân ${fmtEuro(diff)}).`}
+            ${over ? `Depășește bugetul cu <strong>${fmtEuro(Math.abs(diff))}</strong> (${fmtEuro(plan.listCost)} vs ${fmtEuro(plan.budget)}).` : `În buget. Cost estimat: <strong>${fmtEuro(plan.listCost)}</strong> (rămân ${fmtEuro(diff)}).`}
           </div>
           <div class="kpi-grid-3" style="margin-bottom:12px;">
-            <div class="kpi-mini"><div class="kpi-label">Total</div><div class="kpi-val ${over ? 'text-warn' : 'text-accent'}">${fmtEuro(plan.listCost)}</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Total</div><div class="kpi-val ${over ? 'text-warn' : 'text-ok'}">${fmtEuro(plan.listCost)}</div></div>
             <div class="kpi-mini"><div class="kpi-label">Medie kcal</div><div class="kpi-val">${Math.round(plan.avgKcal)}</div></div>
             <div class="kpi-mini"><div class="kpi-label">Medie P</div><div class="kpi-val">${Math.round(plan.avgProt)}g</div></div>
           </div>
@@ -1003,7 +1004,7 @@
             else state.shoppingList.unshift({ id: 'sl-' + Date.now() + Math.random().toString(16).slice(2, 6), name: g.name, store: g.store, category: g.category, qty: g.qty, price: g.price, checked: false });
           });
           await saveState(); renderAll(); document.getElementById('sub-shop-list').click();
-          toast('Produsele au fost adăugate în lista mea!');
+          toast('Produsele au fost adăugate în listă.');
         });
       }
 
@@ -1017,7 +1018,7 @@
         document.getElementById('cmp-container').innerHTML = roles.map(r => {
           const items = NL_ZERO_COOK_DB.filter(p => p.role === r.key).sort((a, b) => a.price - b.price);
           return `<div style="margin-bottom:14px;"><div style="font-weight:700;margin-bottom:6px;">${r.label}</div>` +
-            items.map((p, idx) => `<div class="list-item" style="padding:10px;margin-bottom:6px;"><div class="item-row" style="align-items:center;"><div class="item-main"><div class="item-name"><a href="${STORE_SEARCH_URLS[p.store](p.name)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">${esc(p.store)} ↗</a> ${idx === 0 ? '<span class="tag tag-ok">Cel mai ieftin</span>' : ''}</div><div class="item-meta">${esc(p.name)}</div></div><strong class="text-accent">${fmtEuro(p.price)}</strong></div></div>`).join('') + `</div>`;
+            items.map((p, idx) => `<div class="list-item" style="padding:10px;margin-bottom:6px;"><div class="item-row" style="align-items:center;"><div class="item-main"><div class="item-name"><a href="${STORE_SEARCH_URLS[p.store](p.name)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">${esc(p.store)} ↗</a> ${idx === 0 ? '<span class="tag tag-ok">Cel mai mic preț</span>' : ''}</div><div class="item-meta">${esc(p.name)}</div></div><strong class="text-ok">${fmtEuro(p.price)}</strong></div></div>`).join('') + `</div>`;
         }).join('');
       }
 
@@ -1029,7 +1030,7 @@
             <div class="item-row">
               <div class="item-main">
                 <div class="item-name">${esc(c.name)}</div>
-                <div class="item-meta">${esc(c.brand || '—')} • ${esc(c.store || '—')} • ${c.price > 0 ? fmtEuro(c.price) : 'Preț indisponibil'}</div>
+                <div class="item-meta">${esc(c.brand || '—')} • ${esc(c.store || '—')} • ${c.price > 0 ? fmtEuro(c.price) : 'Fără preț'}</div>
                 <div class="macro-row">
                   <span class="macro-pill">${r1(c.kcal)} kcal</span>
                   <span class="macro-pill">${r1(c.protein)}g P</span>
@@ -1037,10 +1038,11 @@
                   <span class="macro-pill">${r1(c.fat)}g G</span>
                 </div>
               </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-cact="edit">Editează</button>
               <button type="button" class="btn btn-secondary btn-sm" data-cact="del">✕</button>
             </div>
             <div class="item-foot">
-              <button type="button" class="btn btn-info btn-sm" data-cact="list">+ Listă</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-cact="list">+ Listă</button>
               <button type="button" class="btn btn-primary btn-sm" data-cact="diary">+ Jurnal</button>
             </div>
           </div>`).join('') : '<div class="card empty-box">Niciun produs găsit.</div>';
@@ -1052,19 +1054,39 @@
         const dStr = document.getElementById('j-date').value || todayISO();
         const list = state.journal[dStr] || [];
         const box = document.getElementById('journal-container');
-        if (!list.length) { box.innerHTML = `<div class="card empty-box">Nicio masă adăugată pe ${esc(dStr)}.</div>`; return; }
-        const t = getTotals(dStr);
-        box.innerHTML = `<div class="callout ok"><strong>Total ${esc(dStr)}:</strong> ${t.kcal} kcal • ${t.protein}g P • ${t.carbs}g C • ${t.fat}g G</div>` +
-          list.map(e => `<div class="list-item" data-id="${esc(e.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(e.name)} <span class="tag tag-info">${esc(e.meal || 'Masă')}</span></div><div class="item-meta">${e.grams}g • ${e.kcal} kcal • ${e.protein}g P</div></div><button type="button" class="btn btn-secondary btn-sm" data-jact="del">✕</button></div></div>`).join('');
+        if (!list.length) { box.innerHTML = `<div class="card empty-box">Nicio masă adăugată pe ${esc(dStr)}.</div>`; }
+        else {
+          const t = getTotals(dStr);
+          box.innerHTML = `<div class="callout ok"><strong>Total ${esc(dStr)}:</strong> ${t.kcal} kcal • ${t.protein}g P • ${t.carbs}g C • ${t.fat}g G</div>` +
+            list.map(e => `<div class="list-item" data-id="${esc(e.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(e.name)} <span class="tag tag-info">${esc(e.meal || 'Masă')}</span></div><div class="item-meta">${e.grams}g • ${e.kcal} kcal • ${e.protein}g P</div></div><button type="button" class="btn btn-secondary btn-sm" data-jact="del">✕</button></div></div>`).join('');
+        }
+        const dates = Object.keys(state.journal).sort().reverse();
+        document.getElementById('journal-history').innerHTML = dates.length
+          ? dates.map(d => { const t = getTotals(d); return `<div class="list-item" style="padding:10px;"><div class="item-row" style="justify-content:space-between;"><strong>${esc(d)}</strong><span class="item-meta">${t.kcal} kcal • ${t.protein}g P</span></div></div>`; }).join('')
+          : '<div class="empty-box">Fără istoric înregistrat.</div>';
+      }
+
+      function buildLocalReply(prompt) {
+        const p = prompt.toLowerCase();
+        const t = getTotals(todayISO());
+        const spent = state.shoppingList.reduce((s, i) => s + (i.checked ? i.qty * i.price : 0), 0);
+        const remB = state.profile.monthlyBudget - spent;
+        if (p.includes('buget') || p.includes('bani') || p.includes('cost')) {
+          return `Buget disponibil: ${fmtEuro(remB)} din ${fmtEuro(state.profile.monthlyBudget)} (cheltuit efectiv: ${fmtEuro(spent)}).`;
+        }
+        if (p.includes('calor') || p.includes('prot') || p.includes('jurnal')) {
+          return `Astăzi ai ${t.kcal} / ${state.profile.kcalTarget} kcal și ${t.protein} / ${state.profile.proteinTarget} g proteine.`;
+        }
+        return `Rezumat local: ${state.shoppingList.length} produse în listă, buget rămas ${fmtEuro(remB)}, ${t.kcal} kcal azi.`;
       }
 
       function renderAssistant() {
         const t = getTotals(todayISO()), p = state.profile;
         const spent = state.shoppingList.reduce((s, i) => s + (i.checked ? i.qty * i.price : 0), 0);
         const remB = p.monthlyBudget - spent;
-        document.getElementById('ai-messages').innerHTML = `
-          <div class="ai-bubble highlight"><strong>Rezumatul zilei (calculat local):</strong><br>Ai consumat <strong>${t.kcal} / ${p.kcalTarget} kcal</strong> și <strong>${t.protein} / ${p.proteinTarget} g proteine</strong>.</div>
-          <div class="ai-bubble"><strong>Situație financiară:</strong><br>Cheltuieli reale bifate: <strong>${fmtEuro(spent)}</strong>. Buget rămas: <strong>${fmtEuro(remB)}</strong>.</div>`;
+        const base = `<div class="ai-bubble highlight"><strong>Rezumat local:</strong> ${t.kcal} / ${p.kcalTarget} kcal • ${t.protein} / ${p.proteinTarget} g proteine • Buget rămas: ${fmtEuro(remB)}.</div>`;
+        const chat = (state.chatLog || []).map(m => `<div class="ai-bubble ${m.role === 'user' ? 'user' : ''}"><strong>${m.role === 'user' ? 'Tu' : 'Assistant'}:</strong> ${esc(m.text)}</div>`).join('');
+        document.getElementById('ai-messages').innerHTML = base + chat;
       }
 
       function renderSettings() {
@@ -1110,17 +1132,43 @@
       document.getElementById('list-form').addEventListener('submit', async e => {
         e.preventDefault();
         const name = document.getElementById('l-name').value.trim(); if (!name) return toast('Introdu numele produsului.');
-        state.shoppingList.unshift({ id: 'sl-' + Date.now(), name, store: document.getElementById('l-store').value, category: document.getElementById('l-cat').value, qty: Math.max(1, parseInt(document.getElementById('l-qty').value, 10) || 1), price: Math.max(0, parseFloat(document.getElementById('l-price').value) || 0), checked: false });
-        await saveState(); e.target.reset(); document.getElementById('l-qty').value = 1; renderAll(); toast('Adăugat în listă!');
+        const editId = document.getElementById('l-edit-id').value;
+        const payload = {
+          name,
+          store: document.getElementById('l-store').value,
+          category: document.getElementById('l-cat').value,
+          qty: Math.max(1, parseInt(document.getElementById('l-qty').value, 10) || 1),
+          price: Math.max(0, parseFloat(document.getElementById('l-price').value) || 0)
+        };
+        if (editId) {
+          const idx = state.shoppingList.findIndex(x => x.id === editId);
+          if (idx >= 0) state.shoppingList[idx] = Object.assign({}, state.shoppingList[idx], payload);
+          document.getElementById('l-edit-id').value = '';
+          document.getElementById('l-submit-btn').textContent = '+ Adaugă în listă';
+        } else {
+          state.shoppingList.unshift(Object.assign({ id: 'sl-' + Date.now(), checked: false }, payload));
+        }
+        await saveState(); e.target.reset(); document.getElementById('l-qty').value = 1; renderAll(); toast('Listă salvată.');
       });
+      document.getElementById('list-search').addEventListener('input', renderShopping);
       document.querySelectorAll('#list-filters .chip').forEach(c => c.addEventListener('click', () => { listFilter = c.dataset.f; document.querySelectorAll('#list-filters .chip').forEach(x => x.classList.toggle('active', x === c)); renderShopping(); }));
       document.getElementById('list-container').addEventListener('click', async e => {
         const btn = e.target.closest('button[data-act]'); if (!btn) return;
         const id = btn.closest('.list-item').dataset.id, it = state.shoppingList.find(x => x.id === id); if (!it) return;
-        if (btn.dataset.act === 'toggle') { it.checked = !it.checked; toast(it.checked ? 'Marcat ca cumpărat ✓' : 'Readus în listă'); }
+        if (btn.dataset.act === 'toggle') it.checked = !it.checked;
         if (btn.dataset.act === 'inc') it.qty++;
         if (btn.dataset.act === 'dec' && it.qty > 1) it.qty--;
         if (btn.dataset.act === 'del') state.shoppingList = state.shoppingList.filter(x => x.id !== id);
+        if (btn.dataset.act === 'edit') {
+          document.getElementById('l-edit-id').value = it.id;
+          document.getElementById('l-name').value = it.name;
+          document.getElementById('l-store').value = it.store;
+          document.getElementById('l-cat').value = it.category;
+          document.getElementById('l-qty').value = it.qty;
+          document.getElementById('l-price').value = it.price;
+          document.getElementById('l-submit-btn').textContent = 'Salvează modificarea';
+          return;
+        }
         await saveState(); renderAll();
       });
 
@@ -1133,15 +1181,48 @@
       document.getElementById('cat-form').addEventListener('submit', async e => {
         e.preventDefault();
         const name = document.getElementById('c-name').value.trim(); if (!name) return toast('Introdu denumirea.');
-        state.catalog.unshift({ id: 'cat-' + Date.now(), name, brand: document.getElementById('c-brand').value.trim() || 'Generic', store: document.getElementById('c-store').value.trim() || '—', price: parseFloat(document.getElementById('c-price').value) || 0, kcal: parseFloat(document.getElementById('c-kcal').value) || 0, protein: parseFloat(document.getElementById('c-prot').value) || 0, carbs: parseFloat(document.getElementById('c-carbs').value) || 0, fat: parseFloat(document.getElementById('c-fat').value) || 0, salt: parseFloat(document.getElementById('c-salt').value) || 0 });
-        await saveState(); e.target.reset(); renderAll(); toast('Salvat în Catalog!');
+        const editId = document.getElementById('c-edit-id').value;
+        const payload = {
+          name,
+          brand: document.getElementById('c-brand').value.trim() || 'Generic',
+          store: document.getElementById('c-store').value.trim() || '—',
+          price: parseFloat(document.getElementById('c-price').value) || 0,
+          kcal: parseFloat(document.getElementById('c-kcal').value) || 0,
+          protein: parseFloat(document.getElementById('c-prot').value) || 0,
+          carbs: parseFloat(document.getElementById('c-carbs').value) || 0,
+          fat: parseFloat(document.getElementById('c-fat').value) || 0,
+          salt: parseFloat(document.getElementById('c-salt').value) || 0
+        };
+        if (editId) {
+          const idx = state.catalog.findIndex(x => x.id === editId);
+          if (idx >= 0) state.catalog[idx] = Object.assign({}, state.catalog[idx], payload);
+          document.getElementById('c-edit-id').value = '';
+          document.getElementById('c-submit-btn').textContent = '+ Salvează în Catalog';
+        } else {
+          state.catalog.unshift(Object.assign({ id: 'cat-' + Date.now() }, payload));
+        }
+        await saveState(); e.target.reset(); renderAll(); toast('Salvat în Catalog.');
       });
       document.getElementById('cat-search').addEventListener('input', renderCatalog);
       document.getElementById('catalog-container').addEventListener('click', async e => {
         const btn = e.target.closest('button[data-cact]'); if (!btn) return;
         const c = state.catalog.find(x => x.id === btn.closest('.list-item').dataset.id); if (!c) return;
         if (btn.dataset.cact === 'del') { state.catalog = state.catalog.filter(x => x.id !== c.id); await saveState(); renderAll(); }
-        if (btn.dataset.cact === 'list') { state.shoppingList.unshift({ id: 'sl-' + Date.now(), name: c.name, store: c.store || 'Altul', category: 'Altele', qty: 1, price: c.price || 0, checked: false }); await saveState(); renderAll(); toast('Adăugat în listă!'); }
+        if (btn.dataset.cact === 'edit') {
+          document.getElementById('c-edit-id').value = c.id;
+          document.getElementById('c-name').value = c.name;
+          document.getElementById('c-brand').value = c.brand || '';
+          document.getElementById('c-store').value = c.store || '';
+          document.getElementById('c-price').value = c.price || 0;
+          document.getElementById('c-kcal').value = c.kcal || 0;
+          document.getElementById('c-prot').value = c.protein || 0;
+          document.getElementById('c-carbs').value = c.carbs || 0;
+          document.getElementById('c-fat').value = c.fat || 0;
+          document.getElementById('c-salt').value = c.salt || 0;
+          document.getElementById('c-submit-btn').textContent = 'Salvează modificarea';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        if (btn.dataset.cact === 'list') { state.shoppingList.unshift({ id: 'sl-' + Date.now(), name: c.name, store: c.store || 'Altul', category: 'Altele', qty: 1, price: c.price || 0, checked: false }); await saveState(); renderAll(); toast('Adăugat în listă.'); }
         if (btn.dataset.cact === 'diary') { document.getElementById('j-cat-select').value = c.id; switchTab('diary'); }
       });
 
@@ -1167,7 +1248,7 @@
         const btn = e.target.closest('button[data-off]'); if (!btn) return;
         const item = JSON.parse(btn.dataset.off);
         state.catalog.unshift(Object.assign({ id: 'off-' + Date.now(), store: 'Online', price: 0 }, item));
-        await saveState(); renderAll(); toast('Salvat în Catalog!');
+        await saveState(); renderAll(); toast('Salvat în Catalog.');
       });
 
       document.getElementById('j-date').addEventListener('change', renderDiary);
@@ -1179,7 +1260,7 @@
         const dStr = document.getElementById('j-date').value || todayISO();
         if (!state.journal[dStr]) state.journal[dStr] = [];
         state.journal[dStr].unshift({ id: 'j-' + Date.now(), name: c.name, meal: document.getElementById('j-meal').value, grams: g, kcal: r1((c.kcal * g) / 100), protein: r1((c.protein * g) / 100), carbs: r1((c.carbs * g) / 100), fat: r1((c.fat * g) / 100) });
-        await saveState(); renderAll(); toast('Adăugat în jurnal!');
+        await saveState(); renderAll(); toast('Adăugat în jurnal.');
       });
       document.getElementById('journal-container').addEventListener('click', async e => {
         const btn = e.target.closest('button[data-jact="del"]'); if (!btn) return;
@@ -1188,16 +1269,24 @@
         await saveState(); renderAll();
       });
 
-      document.getElementById('btn-ai-refresh').addEventListener('click', () => { renderAssistant(); toast('Analiză actualizată.'); });
+      document.getElementById('ai-chat-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-input');
+        const txt = inp.value.trim(); if (!txt) return;
+        state.chatLog = (state.chatLog || []).concat([{ role: 'user', text: txt }, { role: 'assistant', text: buildLocalReply(txt) }]).slice(-12);
+        inp.value = '';
+        await saveState(); renderAssistant();
+      });
+
       document.getElementById('settings-form').addEventListener('submit', async e => {
         e.preventDefault();
         state.profile = { monthlyBudget: parseFloat(document.getElementById('s-budget').value) || 360, kcalTarget: parseInt(document.getElementById('s-kcal').value, 10) || 2300, proteinTarget: parseInt(document.getElementById('s-prot').value, 10) || 135, fiberTarget: parseInt(document.getElementById('s-fiber').value, 10) || 30, saltMax: parseFloat(document.getElementById('s-salt').value) || 6 };
-        await saveState(); renderAll(); toast('Obiective salvate!');
+        await saveState(); renderAll(); toast('Obiective salvate.');
       });
       document.getElementById('btn-export').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString() }), null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-food-assistant-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
-        toast('Backup JSON descărcat!');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-assistant-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
+        toast('Backup JSON descărcat.');
       });
       const fImp = document.getElementById('file-import');
       document.getElementById('btn-import').addEventListener('click', () => fImp.click());
@@ -1209,7 +1298,7 @@
             const d = JSON.parse(ev.target.result);
             if (!d || !Array.isArray(d.catalog) || !Array.isArray(d.shoppingList)) throw new Error('Format JSON invalid.');
             if (!confirm('Restaurezi backup-ul? Datele actuale vor fi înlocuite.')) return;
-            state = Object.assign(defaultState(), d); await saveState(); renderAll(); toast('Backup restaurat!');
+            state = Object.assign(defaultState(), d); await saveState(); renderAll(); toast('Backup restaurat.');
           } catch (err) { toast('Eroare: ' + err.message); }
         };
         r.readAsText(f); e.target.value = '';
