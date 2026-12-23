@@ -1,4 +1,4 @@
-const CACHE_NAME = 'my-assistant-finance-v1-0';
+const CACHE_NAME = 'my-assistant-finance-v2-0';
 const STATIC_ASSETS = [
   './',
   './index.html',
