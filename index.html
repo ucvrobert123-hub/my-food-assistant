@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="My Assistant">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="My Assistant — Personal Life Management: buget, cumpărături, catalog, jurnal, Zero Cooking și Finance 1.0.">
+  <meta name="description" content="My Assistant — Sistem personal de gestionare: cumpărături, catalog, jurnal, Zero Cooking și Finance 2.0.">
   <link rel="manifest" href="manifest.json">
-  <title>My Assistant — Personal Life Management</title>
+  <title>My Assistant — Sistem personal de gestionare</title>
   <style>
     :root {
       --bg: #0B0E13;
@@ -186,39 +186,44 @@
       <div class="brand-mark">MA</div>
       <div class="brand-text">
         <h1>My Assistant</h1>
-        <p id="hdr-subtitle">Personal Life Management</p>
+        <p id="hdr-subtitle">Sistem personal de gestionare • EUR (€)</p>
       </div>
     </div>
     <button type="button" class="icon-btn" id="hdr-settings-btn" aria-label="Setări">⚙️</button>
   </header>
 
   <nav class="bottom-nav" aria-label="Navigație principală">
-    <button type="button" class="nav-btn active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-    <button type="button" class="nav-btn" data-tab="shopping"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Shopping</span></button>
+    <button type="button" class="nav-btn active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Acasă</span></button>
+    <button type="button" class="nav-btn" data-tab="shopping"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cumpărături</span></button>
     <button type="button" class="nav-btn" data-tab="catalog"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Catalog</span></button>
-    <button type="button" class="nav-btn" data-tab="diary"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Diary</span></button>
-    <button type="button" class="nav-btn" data-tab="finance"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Finance</span></button>
-    <button type="button" class="nav-btn" data-tab="assistant"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Assistant</span></button>
+    <button type="button" class="nav-btn" data-tab="diary"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Jurnal</span></button>
+    <button type="button" class="nav-btn" data-tab="finance"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Finanțe</span></button>
+    <button type="button" class="nav-btn" data-tab="assistant"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Asistent</span></button>
   </nav>
 
   <main>
-    <!-- HOME -->
+    <!-- ACASĂ -->
     <section id="screen-home" class="screen active">
-      <div class="hero-greeting"><h2 id="home-greeting">Bun venit</h2><p id="home-date">Personal Life Management</p></div>
+      <div class="hero-greeting"><h2 id="home-greeting">Bun venit</h2><p id="home-date">Sistem personal de gestionare</p></div>
       <div class="quick-actions">
         <button type="button" class="qa-btn" id="qa-add-food"><span class="qa-ico">+</span><span>Aliment</span></button>
         <button type="button" class="qa-btn" id="qa-open-list"><span class="qa-ico">🛒</span><span>Listă</span></button>
-        <button type="button" class="qa-btn" id="qa-gen-plan"><span class="qa-ico">⚡</span><span>Zero Cook</span></button>
-        <button type="button" class="qa-btn" id="qa-open-finance"><span class="qa-ico">€</span><span>Finance</span></button>
+        <button type="button" class="qa-btn" id="qa-gen-plan"><span class="qa-ico">⚡</span><span>Zero Gătit</span></button>
+        <button type="button" class="qa-btn" id="qa-open-finance"><span class="qa-ico">€</span><span>Finanțe</span></button>
       </div>
       <div class="desktop-grid">
         <div class="card">
-          <div class="card-header"><span class="card-title">Buget & Cumpărături</span><span class="tag tag-info" id="h-budget-badge">0%</span></div>
+          <div class="card-header"><span class="card-title">Finanțe & Cumpărături</span><span class="tag tag-info" id="h-budget-badge">0%</span></div>
           <div class="kpi-grid">
-            <div class="kpi-tile"><div class="kpi-label">Disponibil EUR</div><div class="kpi-val text-ok" id="h-avail-eur">€0,00</div><div class="kpi-foot" id="h-avail-ron">RON: 0,00 lei</div></div>
-            <div class="kpi-tile"><div class="kpi-label">Cheltuit real (listă)</div><div class="kpi-val" id="h-budget-spent">€0,00</div><div class="kpi-foot" id="h-list-est">Est. listă: €0,00</div></div>
+            <div class="kpi-tile"><div class="kpi-label">Sold disponibil</div><div class="kpi-val text-ok" id="h-avail-eur">0,00 €</div><div class="kpi-foot" id="h-week-summary">Săptămâna curentă: 0,00 €</div></div>
+            <div class="kpi-tile"><div class="kpi-label">Luna curentă</div><div class="kpi-val" id="h-month-net">0,00 €</div><div class="kpi-foot" id="h-month-io">V: 0,00 € • C: 0,00 €</div></div>
           </div>
-          <div class="progress-wrap"><div class="progress-head"><span>Progres buget lunar</span><strong id="h-budget-pct-txt">0%</strong></div><div class="progress-bar"><div class="progress-fill ok" id="h-bar-budget" style="width:0%"></div></div></div>
+          <div class="kpi-grid-3" style="margin-bottom:8px;">
+            <div class="kpi-mini"><div class="kpi-label">Datorii rămase</div><div class="kpi-val text-warn" id="h-debt-rem">2.000,00 €</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Fond urgență</div><div class="kpi-val text-ok" id="h-ef-val">0,00 €</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Economii gen.</div><div class="kpi-val text-accent" id="h-sav-gen">0,00 €</div></div>
+          </div>
+          <div class="progress-wrap"><div class="progress-head"><span>Fond de urgență (3.000,00 €)</span><strong id="h-ef-pct-txt">0%</strong></div><div class="progress-bar"><div class="progress-fill ok" id="h-bar-ef" style="width:0%"></div></div></div>
         </div>
         <div class="card">
           <div class="card-header"><span class="card-title">Nutriție azi</span><span class="card-sub" id="h-kcal-rem">0 kcal</span></div>
@@ -229,21 +234,22 @@
         </div>
       </div>
       <div class="card"><div class="card-header"><span class="card-title">Rezumat zilnic</span></div><div id="h-daily-summary" class="card-sub" style="font-size:0.84rem;">—</div></div>
+      <div class="callout warn hidden" id="h-legacy-ron-alert"></div>
     </section>
 
-    <!-- SHOPPING -->
+    <!-- CUMPĂRĂTURI -->
     <section id="screen-shopping" class="screen">
       <div class="pill-tabs">
         <button type="button" class="chip active" id="sub-shop-list">Lista mea</button>
-        <button type="button" class="chip" id="sub-shop-gen">⚡ Zero Cooking</button>
+        <button type="button" class="chip" id="sub-shop-gen">⚡ Zero Gătit</button>
         <button type="button" class="chip" id="sub-shop-cmp">Comparare NL</button>
       </div>
       <div id="panel-shop-list">
         <div class="card">
           <div class="kpi-grid-3">
             <div class="kpi-mini"><div class="kpi-label">Cumpărate</div><div class="kpi-val text-ok" id="s-done-count">0/0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Cost estimat</div><div class="kpi-val" id="s-est-total">€0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Cost efectiv</div><div class="kpi-val text-ok" id="s-real-total">€0</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Cost estimat</div><div class="kpi-val" id="s-est-total">0,00 €</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Cost efectiv</div><div class="kpi-val text-ok" id="s-real-total">0,00 €</div></div>
           </div>
           <div class="progress-wrap" style="margin-top:10px;"><div class="progress-head"><span>Progres cumpărături</span><strong id="s-prog-txt">0%</strong></div><div class="progress-bar"><div class="progress-fill ok" id="s-bar-prog" style="width:0%"></div></div></div>
         </div>
@@ -251,33 +257,33 @@
           <div class="card-header"><span class="card-title">Adaugă / Editează produs</span></div>
           <form id="list-form" novalidate>
             <input type="hidden" id="l-edit-id">
-            <label for="l-name">Nume produs *</label><input type="text" id="l-name" required>
+            <label for="l-name">Denumire produs *</label><input type="text" id="l-name" required>
             <div class="form-row">
               <div><label for="l-store">Magazin</label><select id="l-store"><option value="Lidl NL">Lidl NL</option><option value="Jumbo NL">Jumbo NL</option><option value="Aldi NL">Aldi NL</option><option value="Albert Heijn">Albert Heijn</option><option value="Altul">Altul</option></select></div>
               <div><label for="l-cat">Categorie</label><select id="l-cat"><option value="Lactate & Proteine">Lactate & Proteine</option><option value="Mese complete">Mese complete</option><option value="Legume & Fructe">Legume & Fructe</option><option value="Conserve">Conserve</option><option value="Grăsimi & Nuci">Grăsimi & Nuci</option></select></div>
             </div>
             <div class="form-row">
               <div><label for="l-qty">Cantitate *</label><input type="number" id="l-qty" min="1" step="1" value="1"></div>
-              <div><label for="l-price">Preț unitar (€) *</label><input type="number" id="l-price" min="0" step="0.01" placeholder="0.00"></div>
+              <div><label for="l-price">Preț unitar estimat (€) *</label><input type="number" id="l-price" min="0" step="0.01" placeholder="0,00"></div>
             </div>
             <button type="submit" class="btn btn-primary" id="l-submit-btn">+ Adaugă în listă</button>
           </form>
         </div>
-        <div class="card" style="padding:12px;"><input type="text" id="list-search" placeholder="Caută în listă..."></div>
+        <div class="card" style="padding:12px;"><input type="text" id="list-search" placeholder="Caută în listă după nume sau magazin..."></div>
         <div class="pill-tabs" id="list-filters">
           <button type="button" class="chip active" data-f="all">Toate</button>
           <button type="button" class="chip" data-f="todo">Necumpărate</button>
-          <button type="button" class="chip" data-f="done">Cumpărate</button>
+          <button type="button" class="chip" data-f="done">Confirmate</button>
         </div>
         <div id="list-container"></div>
       </div>
 
       <div id="panel-shop-gen" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">⚡ Zero Cooking Generator</span><span class="tag tag-warn">Prețuri orientative</span></div>
+          <div class="card-header"><span class="card-title">⚡ Generator Zero Gătit</span><span class="tag tag-warn">Prețuri orientative</span></div>
           <label style="margin-top:0;">Mod de cumpărături</label>
           <div class="pill-tabs"><button type="button" class="chip active" id="gen-mode-single">Un singur magazin</button><button type="button" class="chip" id="gen-mode-multi">Comparare magazine</button></div>
-          <div id="gen-single-wrap"><label for="gen-store">Magazin</label><select id="gen-store"><option value="Lidl NL">Lidl Netherlands</option><option value="Jumbo NL">Jumbo</option><option value="Aldi NL">Aldi Netherlands</option><option value="Albert Heijn">Albert Heijn</option></select></div>
+          <div id="gen-single-wrap"><label for="gen-store">Magazin</label><select id="gen-store"><option value="Lidl NL">Lidl Olanda</option><option value="Jumbo NL">Jumbo</option><option value="Aldi NL">Aldi Olanda</option><option value="Albert Heijn">Albert Heijn</option></select></div>
           <div class="form-row">
             <div><label for="gen-days">Durată</label><select id="gen-days"><option value="1">1 zi</option><option value="3">3 zile</option><option value="5">5 zile</option><option value="7" selected>7 zile</option></select></div>
             <div><label for="gen-budget">Buget total (€)</label><input type="number" id="gen-budget" min="5" step="1" value="50"></div>
@@ -297,7 +303,7 @@
 
     <!-- CATALOG -->
     <section id="screen-catalog" class="screen">
-      <div class="pill-tabs"><button type="button" class="chip active" id="sub-cat-local">Catalog personal</button><button type="button" class="chip" id="sub-cat-online">Căutare Online</button></div>
+      <div class="pill-tabs"><button type="button" class="chip active" id="sub-cat-local">Catalog personal</button><button type="button" class="chip" id="sub-cat-online">Căutare online</button></div>
       <div id="panel-cat-local">
         <div class="card">
           <div class="card-header"><span class="card-title">Adaugă / Editează aliment (per 100 g)</span></div>
@@ -306,178 +312,172 @@
             <label for="c-name">Denumire *</label><input type="text" id="c-name" required>
             <div class="form-row"><div><label for="c-brand">Marcă</label><input type="text" id="c-brand"></div><div><label for="c-store">Magazin</label><input type="text" id="c-store"></div></div>
             <div class="form-row-3"><div><label for="c-kcal">kcal</label><input type="number" id="c-kcal" min="0" step="0.1"></div><div><label for="c-prot">Proteine</label><input type="number" id="c-prot" min="0" step="0.01"></div><div><label for="c-price">Preț (€)</label><input type="number" id="c-price" min="0" step="0.01"></div></div>
-            <div class="form-row-3"><div><label for="c-carbs">Carbs</label><input type="number" id="c-carbs" min="0" step="0.01"></div><div><label for="c-fat">Grăsimi</label><input type="number" id="c-fat" min="0" step="0.01"></div><div><label for="c-salt">Sare</label><input type="number" id="c-salt" min="0" step="0.01"></div></div>
-            <button type="submit" class="btn btn-primary" id="c-submit-btn">+ Salvează în Catalog</button>
+            <div class="form-row-3"><div><label for="c-carbs">Carbohidrați</label><input type="number" id="c-carbs" min="0" step="0.01"></div><div><label for="c-fat">Grăsimi</label><input type="number" id="c-fat" min="0" step="0.01"></div><div><label for="c-salt">Sare</label><input type="number" id="c-salt" min="0" step="0.01"></div></div>
+            <button type="submit" class="btn btn-primary" id="c-submit-btn">+ Salvează în catalog</button>
           </form>
         </div>
         <div class="card" style="padding:12px;"><input type="text" id="cat-search" placeholder="Caută în catalog..."></div>
         <div id="catalog-container"></div>
       </div>
       <div id="panel-cat-online" class="hidden">
-        <div class="card"><div class="card-header"><span class="card-title">Open Food Facts (la cerere)</span></div><input type="text" id="off-query" placeholder="ex: Skyr Lidl, Ton"><div class="form-row"><button type="button" class="btn btn-primary" id="btn-off-search">Caută Online</button><button type="button" class="btn btn-secondary" id="btn-google-search">Google ↗</button></div></div>
+        <div class="card"><div class="card-header"><span class="card-title">Open Food Facts (la cerere)</span></div><input type="text" id="off-query" placeholder="ex: Skyr Lidl, Ton"><div class="form-row"><button type="button" class="btn btn-primary" id="btn-off-search">Caută online</button><button type="button" class="btn btn-secondary" id="btn-google-search">Google ↗</button></div></div>
         <div id="off-results-container"></div>
       </div>
     </section>
 
-    <!-- DIARY -->
+    <!-- JURNAL -->
     <section id="screen-diary" class="screen">
       <div class="card">
         <div class="card-header"><span class="card-title">Jurnal alimentar</span><input type="date" id="j-date" style="width:auto;min-height:38px;padding:4px 10px;"></div>
         <form id="journal-form" novalidate>
           <label for="j-cat-select">Aliment din catalog</label><select id="j-cat-select"></select>
           <div class="form-row"><div><label for="j-qty">Cantitate (g)</label><input type="number" id="j-qty" min="1" value="100"></div><div><label for="j-meal">Masă</label><select id="j-meal"><option value="Mic dejun">Mic dejun</option><option value="Prânz">Prânz</option><option value="Cină">Cină</option><option value="Gustări">Gustări</option></select></div></div>
-          <button type="submit" class="btn btn-primary">+ Adaugă în Jurnal</button>
+          <button type="submit" class="btn btn-primary">+ Adaugă în jurnal</button>
         </form>
       </div>
       <div id="journal-container"></div>
       <div class="card"><div class="card-header"><span class="card-title">Istoric zile</span></div><div id="journal-history"></div></div>
     </section>
 
-    <!-- FINANCE 1.0 -->
+    <!-- FINANȚE 2.0 -->
     <section id="screen-finance" class="screen">
       <div class="pill-tabs" id="fin-tabs">
-        <button type="button" class="chip active" data-fsub="overview">Overview</button>
-        <button type="button" class="chip" data-fsub="transactions">Transactions</button>
-        <button type="button" class="chip" data-fsub="income">Income</button>
-        <button type="button" class="chip" data-fsub="expenses">Expenses</button>
-        <button type="button" class="chip" data-fsub="debts">Debts</button>
-        <button type="button" class="chip" data-fsub="savings">Savings</button>
-        <button type="button" class="chip" data-fsub="budgets">Budgets</button>
-        <button type="button" class="chip" data-fsub="forecast">Forecast</button>
-        <button type="button" class="chip" data-fsub="payday">Payday</button>
-        <button type="button" class="chip" data-fsub="insights">Insights</button>
+        <button type="button" class="chip active" data-fsub="overview">Prezentare</button>
+        <button type="button" class="chip" data-fsub="weeks">Săptămâni</button>
+        <button type="button" class="chip" data-fsub="monthly">Bilanț lunar</button>
+        <button type="button" class="chip" data-fsub="transactions">Tranzacții</button>
+        <button type="button" class="chip" data-fsub="income">Venituri</button>
+        <button type="button" class="chip" data-fsub="expenses">Cheltuieli</button>
+        <button type="button" class="chip" data-fsub="debts">Datorii</button>
+        <button type="button" class="chip" data-fsub="savings">Economii</button>
+        <button type="button" class="chip" data-fsub="budgets">Bugete</button>
+        <button type="button" class="chip" data-fsub="forecast">Prognoză</button>
+        <button type="button" class="chip" data-fsub="payday">Salariu</button>
+        <button type="button" class="chip" data-fsub="insights">Analize</button>
       </div>
 
-      <!-- Setup opțional inițial -->
-      <div class="card hidden" id="fin-setup-card">
-        <div class="card-header"><span class="card-title">Configurare inițială (opțională)</span><button type="button" class="btn btn-secondary btn-sm" id="btn-skip-setup">Sari peste</button></div>
-        <p class="card-sub" style="margin-bottom:8px;">Soldurile inițiale se salvează ca Opening Balance (nu ca venit salarial).</p>
-        <div class="form-row">
-          <div><label for="init-ron">Sold disponibil RON</label><input type="number" id="init-ron" step="0.01" value="0"></div>
-          <div><label for="init-eur">Sold disponibil EUR</label><input type="number" id="init-eur" step="0.01" value="0"></div>
-        </div>
-        <div class="form-row">
-          <div><label for="init-fx">Curs manual (1 EUR = ? RON)</label><input type="number" id="init-fx" step="0.0001" placeholder="opțional"></div>
-          <div><label for="init-budget">Buget lunar EUR</label><input type="number" id="init-budget" step="1" value="360"></div>
-        </div>
-        <button type="button" class="btn btn-primary" id="btn-save-setup">Salvează soldurile inițiale</button>
-      </div>
+      <div class="callout warn hidden" id="fin-legacy-ron-box"></div>
 
-      <!-- Overview -->
+      <!-- Prezentare -->
       <div id="fpanel-overview">
         <div class="card">
-          <div class="card-header">
-            <span class="card-title">Finance Overview</span>
-            <select id="fin-period" style="width:auto;min-height:36px;padding:4px 10px;">
-              <option value="today">Astăzi</option>
-              <option value="week">Săptămâna curentă</option>
-              <option value="month" selected>Luna curentă</option>
-              <option value="30d">Ultimele 30 zile</option>
-              <option value="90d">Ultimele 90 zile</option>
-              <option value="year">Anul curent</option>
-            </select>
-          </div>
+          <div class="card-header"><span class="card-title">Situație financiară (EUR)</span><button type="button" class="btn btn-secondary btn-sm" id="btn-edit-opening">Sold inițial</button></div>
           <div class="kpi-grid">
-            <div class="kpi-tile"><div class="kpi-label">Disponibil RON</div><div class="kpi-val text-ok" id="fo-ron">0,00 lei</div><div class="kpi-foot" id="fo-sav-ron">Economii RON: 0,00</div></div>
-            <div class="kpi-tile"><div class="kpi-label">Disponibil EUR</div><div class="kpi-val text-ok" id="fo-eur">€0,00</div><div class="kpi-foot" id="fo-sav-eur">Economii EUR: €0,00</div></div>
+            <div class="kpi-tile"><div class="kpi-label">Sold disponibil</div><div class="kpi-val text-ok" id="fo-avail">0,00 €</div><div class="kpi-foot" id="fo-opening-txt">Sold inițial: 0,00 €</div></div>
+            <div class="kpi-tile"><div class="kpi-label">Săptămâna curentă</div><div class="kpi-val" id="fo-week-bal">0,00 €</div><div class="kpi-foot" id="fo-week-range">—</div></div>
           </div>
           <div class="kpi-grid-3">
-            <div class="kpi-mini"><div class="kpi-label">Venituri (EUR)</div><div class="kpi-val text-ok" id="fo-inc-eur">€0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Cheltuieli (EUR)</div><div class="kpi-val text-danger" id="fo-exp-eur">€0</div></div>
-            <div class="kpi-mini"><div class="kpi-label">Datorii RON</div><div class="kpi-val text-warn" id="fo-debt-ron">0</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Datorii rămase</div><div class="kpi-val text-warn" id="fo-debt-rem">2.000,00 €</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Fond urgență</div><div class="kpi-val text-ok" id="fo-ef">0,00 €</div></div>
+            <div class="kpi-mini"><div class="kpi-label">Economii gen.</div><div class="kpi-val text-accent" id="fo-sav-gen">0,00 €</div></div>
           </div>
-          <div class="progress-wrap" style="margin-top:12px;"><div class="progress-head"><span>Emergency Fund (țintă 3.000 EUR)</span><strong id="fo-ef-txt">€0 / €3.000</strong></div><div class="progress-bar"><div class="progress-fill ok" id="fo-ef-bar" style="width:0%"></div></div></div>
+          <div class="progress-wrap" style="margin-top:12px;"><div class="progress-head"><span>Prioritatea 1 — Achitare datorii</span><strong id="fo-debt-pct">0%</strong></div><div class="progress-bar"><div class="progress-fill warn" id="fo-debt-bar" style="width:0%"></div></div></div>
+          <div class="progress-wrap"><div class="progress-head"><span>Prioritatea 2 — Fond de urgență (3.000,00 €)</span><strong id="fo-ef-pct">0%</strong></div><div class="progress-bar"><div class="progress-fill ok" id="fo-ef-bar" style="width:0%"></div></div></div>
         </div>
         <div class="card">
-          <div class="card-header"><span class="card-title">Grafice (din date reale)</span></div>
+          <div class="card-header"><span class="card-title">Grafice (date reale)</span></div>
           <div class="chart-box" id="fin-chart-ie"></div>
           <div class="chart-box" id="fin-chart-cat"></div>
         </div>
+        <div class="card"><div class="card-header"><span class="card-title">Raport Alimente (confirmat)</span></div><div id="fin-food-report" class="card-sub">—</div></div>
+      </div>
+
+      <!-- Săptămâni financiare -->
+      <div id="fpanel-weeks" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Raport Food Spending (confirmat)</span></div>
-          <div id="fin-food-report" class="card-sub">—</div>
+          <div class="card-header"><span class="card-title">Săptămâni financiare</span><span class="tag tag-info">Calendar continuu</span></div>
+          <div class="form-row">
+            <div><label for="fw-anchor">Data de început a Săptămânii 1</label><input type="date" id="fw-anchor"></div>
+            <div style="display:flex;align-items:flex-end;gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;min-height:44px;" id="btn-fw-prev">← Anterioară</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;min-height:44px;" id="btn-fw-curr">Curentă</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1;min-height:44px;" id="btn-fw-next">Următoare →</button>
+            </div>
+          </div>
+          <div id="fw-summary" style="margin-top:12px;"></div>
+        </div>
+        <div id="fw-tx-list"></div>
+      </div>
+
+      <!-- Bilanț lunar automat -->
+      <div id="fpanel-monthly" class="hidden">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Bilanț lunar automat</span><input type="month" id="fm-month" style="width:auto;min-height:38px;padding:4px 10px;"></div>
+          <div id="fm-summary"></div>
         </div>
       </div>
 
-      <!-- Transactions -->
+      <!-- Tranzacții -->
       <div id="fpanel-transactions" class="hidden">
         <div class="card">
           <div class="card-header"><span class="card-title">Registru central tranzacții</span></div>
           <div class="form-row">
-            <select id="ftx-type"><option value="all">Toate tipurile</option><option value="income">Income</option><option value="expense">Expense</option></select>
-            <select id="ftx-curr"><option value="all">Toate valutele</option><option value="EUR">EUR</option><option value="RON">RON</option></select>
+            <select id="ftx-type"><option value="all">Toate tipurile</option><option value="income">Venit</option><option value="expense">Cheltuială</option></select>
+            <select id="ftx-source"><option value="all">Toate sursele</option><option value="Manual">Manuală</option><option value="Shopping">Cumpărături</option><option value="Debt Manager">Datorii</option></select>
           </div>
         </div>
         <div id="ftx-list"></div>
       </div>
 
-      <!-- Income -->
+      <!-- Venituri -->
       <div id="fpanel-income" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Adaugă venit</span></div>
+          <div class="card-header"><span class="card-title">Adaugă venit (€)</span></div>
           <form id="inc-form" novalidate>
-            <label for="inc-title">Titlu *</label><input type="text" id="inc-title" placeholder="ex: Avans salariu / Salariu" required>
+            <label for="inc-title">Descriere *</label><input type="text" id="inc-title" placeholder="ex: Salariu / Ore suplimentare" required>
             <div class="form-row">
-              <div><label for="inc-amt">Sumă *</label><input type="number" id="inc-amt" min="0.01" step="0.01" required></div>
-              <div><label for="inc-curr">Valută</label><select id="inc-curr"><option value="EUR">EUR</option><option value="RON">RON</option></select></div>
+              <div><label for="inc-amt">Sumă (€) *</label><input type="number" id="inc-amt" min="0.01" step="0.01" required></div>
+              <div><label for="inc-cat">Categorie</label><select id="inc-cat"></select></div>
             </div>
             <div class="form-row">
-              <div><label for="inc-cat">Categorie</label><select id="inc-cat"><option>Salary</option><option>Advance</option><option>Final salary payment</option><option>Bonus</option><option>Tips</option><option>Overtime</option><option>Freelance</option><option>Other income</option></select></div>
               <div><label for="inc-date">Data</label><input type="date" id="inc-date"></div>
+              <div><label for="inc-src">Sursă / Angajator</label><input type="text" id="inc-src"></div>
             </div>
-            <label for="inc-src">Angajator / Sursă</label><input type="text" id="inc-src">
             <button type="submit" class="btn btn-primary">+ Înregistrează venit</button>
           </form>
         </div>
-        <div class="card" id="inc-totals"></div>
         <div id="inc-list"></div>
       </div>
 
-      <!-- Expenses -->
+      <!-- Cheltuieli -->
       <div id="fpanel-expenses" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Adaugă cheltuială manuală</span></div>
+          <div class="card-header"><span class="card-title">Adaugă cheltuială manuală (€)</span></div>
           <form id="exp-form" novalidate>
-            <label for="exp-title">Titlu *</label><input type="text" id="exp-title" placeholder="ex: Cafea / Transport / Restaurant" required>
+            <label for="exp-title">Descriere *</label><input type="text" id="exp-title" placeholder="ex: Cafea / Transport / Restaurant" required>
             <div class="form-row">
-              <div><label for="exp-amt">Sumă *</label><input type="number" id="exp-amt" min="0.01" step="0.01" required></div>
-              <div><label for="exp-curr">Valută</label><select id="exp-curr"><option value="EUR">EUR</option><option value="RON">RON</option></select></div>
+              <div><label for="exp-amt">Sumă (€) *</label><input type="number" id="exp-amt" min="0.01" step="0.01" required></div>
+              <div><label for="exp-cat">Categorie</label><select id="exp-cat"></select></div>
             </div>
-            <div class="form-row">
-              <div><label for="exp-cat">Categorie</label><select id="exp-cat"><option>Food</option><option>Transport</option><option>Accommodation</option><option>Insurance</option><option>Health</option><option>Subscriptions</option><option>Entertainment</option><option>Personal shopping</option><option>Debt payments</option><option>Other</option></select></div>
-              <div><label for="exp-date">Data</label><input type="date" id="exp-date"></div>
-            </div>
+            <label for="exp-date">Data</label><input type="date" id="exp-date">
             <button type="submit" class="btn btn-primary">+ Înregistrează cheltuială</button>
           </form>
         </div>
         <div id="exp-list"></div>
       </div>
 
-      <!-- Debts -->
+      <!-- Datorii -->
       <div id="fpanel-debts" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Adaugă datorie</span></div>
+          <div class="card-header"><span class="card-title">Adaugă datorie (€)</span></div>
           <form id="debt-form" novalidate>
             <label for="d-cred">Creditor *</label><input type="text" id="d-cred" required>
-            <div class="form-row">
-              <div><label for="d-amt">Sumă originală *</label><input type="number" id="d-amt" min="0.01" step="0.01" required></div>
-              <div><label for="d-curr">Valută</label><select id="d-curr"><option value="RON" selected>RON</option><option value="EUR">EUR</option></select></div>
-            </div>
+            <label for="d-amt">Sumă originală (€) *</label><input type="number" id="d-amt" min="0.01" step="0.01" required>
             <button type="submit" class="btn btn-primary">+ Adaugă datorie</button>
           </form>
         </div>
         <div id="debt-list"></div>
       </div>
 
-      <!-- Savings -->
+      <!-- Economii & Obiective -->
       <div id="fpanel-savings" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Obiective de economii</span></div>
+          <div class="card-header"><span class="card-title">Economii & Obiective personale (€)</span></div>
           <form id="sav-form" novalidate>
-            <label for="sv-name">Nume obiectiv *</label><input type="text" id="sv-name" placeholder="ex: Emergency Fund / Fond general" required>
+            <label for="sv-name">Nume obiectiv *</label><input type="text" id="sv-name" placeholder="ex: Dinți și aparat dentar / Călătorii" required>
             <div class="form-row">
-              <div><label for="sv-target">Țintă (opțional)</label><input type="number" id="sv-target" min="0" step="0.01"></div>
-              <div><label for="sv-curr">Valută</label><select id="sv-curr"><option value="EUR">EUR</option><option value="RON">RON</option></select></div>
+              <div><label for="sv-target">Țintă (€, opțional)</label><input type="number" id="sv-target" min="0" step="0.01"></div>
+              <div><label for="sv-prio">Prioritate</label><select id="sv-prio"><option value="4" selected>Prioritatea 4 — Personal</option><option value="3">Prioritatea 3 — General</option><option value="2">Prioritatea 2 — Urgență</option></select></div>
             </div>
             <button type="submit" class="btn btn-primary">+ Creează obiectiv</button>
           </form>
@@ -485,27 +485,35 @@
         <div id="sav-list"></div>
       </div>
 
-      <!-- Budgets -->
+      <!-- Bugete & Categorii -->
       <div id="fpanel-budgets" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Bugete (EUR)</span></div>
+          <div class="card-header"><span class="card-title">Bugete lunare (€)</span></div>
           <form id="bud-form" novalidate>
             <div class="form-row">
-              <div><label for="b-cat">Categorie</label><select id="b-cat"><option value="Total">Total lunar</option><option value="Food">Food</option><option value="Transport">Transport</option><option value="Personal shopping">Personal shopping</option><option value="Health">Health</option></select></div>
-              <div><label for="b-amt">Limită lunară (€)</label><input type="number" id="b-amt" min="1" step="1" required></div>
+              <div><label for="b-cat">Categorie</label><select id="b-cat"><option value="Total">Total lunar</option></select></div>
+              <div><label for="b-amt">Limită (€)</label><input type="number" id="b-amt" min="1" step="1" required></div>
             </div>
             <button type="submit" class="btn btn-primary">Salvează buget</button>
           </form>
         </div>
         <div id="bud-list"></div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Categorii personalizate de cheltuieli</span></div>
+          <div class="form-row" style="grid-template-columns:1fr auto;align-items:end;">
+            <input type="text" id="new-cat-name" placeholder="Nume categorie nouă">
+            <button type="button" class="btn btn-secondary btn-sm" style="min-height:44px;" id="btn-add-cat">+ Adaugă</button>
+          </div>
+          <div id="custom-cat-list" style="margin-top:10px;"></div>
+        </div>
       </div>
 
-      <!-- Forecast -->
+      <!-- Prognoză -->
       <div id="fpanel-forecast" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Simulator financiar (estimări, nu modifică datele)</span><span class="tag tag-warn">Simulare</span></div>
+          <div class="card-header"><span class="card-title">Simulator prognoză (estimări, nu modifică datele)</span><span class="tag tag-warn">Estimare</span></div>
           <div class="form-row">
-            <div><label for="fc-scen">Scenariu</label><select id="fc-scen"><option value="conservative">Conservative</option><option value="realistic" selected>Realistic (NL 550€/săpt)</option><option value="optimistic">Optimistic</option><option value="custom">Custom</option></select></div>
+            <div><label for="fc-scen">Scenariu</label><select id="fc-scen"><option value="conservative">Conservator</option><option value="realistic" selected>Realist (550 €/săpt.)</option><option value="optimistic">Optimist</option><option value="custom">Personalizat</option></select></div>
             <div><label for="fc-months">Orizont (luni)</label><select id="fc-months"><option value="1">1 lună</option><option value="3">3 luni</option><option value="6" selected>6 luni</option><option value="12">12 luni</option></select></div>
           </div>
           <div class="form-row">
@@ -514,17 +522,17 @@
           </div>
           <div class="form-row">
             <div><label for="fc-delay">Întârziere prim salariu (săpt.)</label><input type="number" id="fc-delay" value="2" min="0"></div>
-            <div><label for="fc-debt-pay">Plată datorii / lună (RON)</label><input type="number" id="fc-debt-pay" value="500" min="0"></div>
+            <div><label for="fc-debt-pay">Plată datorii / lună (€)</label><input type="number" id="fc-debt-pay" value="250" min="0"></div>
           </div>
-          <button type="button" class="btn btn-primary" id="btn-fc-run">Calculează simularea</button>
+          <button type="button" class="btn btn-primary" id="btn-fc-run">Calculează prognoza</button>
           <div id="fc-out" style="margin-top:12px;"></div>
         </div>
       </div>
 
-      <!-- Payday -->
+      <!-- Plan de salariu -->
       <div id="fpanel-payday" class="hidden">
         <div class="card">
-          <div class="card-header"><span class="card-title">Payday Planner</span></div>
+          <div class="card-header"><span class="card-title">Plan de salariu</span></div>
           <div class="form-row">
             <div><label for="pd-date">Data următorului salariu</label><input type="date" id="pd-date"></div>
             <div><label for="pd-res">Rezervă minimă (€)</label><input type="number" id="pd-res" value="100" min="0"></div>
@@ -535,35 +543,38 @@
         </div>
       </div>
 
-      <!-- Insights -->
-      <div id="fpanel-insights" class="hidden"><div class="card"><div class="card-header"><span class="card-title">Insights din date reale</span></div><div id="fin-insights-list"></div></div></div>
+      <!-- Analize -->
+      <div id="fpanel-insights" class="hidden"><div class="card"><div class="card-header"><span class="card-title">Analize din tranzacții reale</span></div><div id="fin-insights-list"></div></div></div>
     </section>
 
-    <!-- ASSISTANT & BACKUP -->
+    <!-- ASISTENT & BACKUP -->
     <section id="screen-assistant" class="screen">
       <div class="card">
-        <div class="card-header"><span class="card-title">Assistant</span><span class="tag tag-info">Local</span></div>
+        <div class="card-header"><span class="card-title">Asistent</span><span class="tag tag-info">Local</span></div>
         <div id="ai-messages"></div>
         <form id="ai-chat-form" novalidate>
           <div class="form-row" style="grid-template-columns:1fr auto;align-items:end;">
-            <input type="text" id="ai-input" placeholder="ex: ce buget mai am?">
+            <input type="text" id="ai-input" placeholder="ex: cum stau săptămâna asta?">
             <button type="submit" class="btn btn-primary btn-sm" style="min-height:44px;padding:0 16px;">Trimite</button>
           </div>
         </form>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-title">Obiective & Curs valutar</span></div>
+        <div class="card-header"><span class="card-title">Obiective nutriționale & Buget</span></div>
         <form id="settings-form" novalidate>
-          <div class="form-row"><div><label for="s-budget">Buget lunar (€)</label><input type="number" id="s-budget" min="1" step="1"></div><div><label for="s-fx">Curs manual (1 EUR = RON)</label><input type="number" id="s-fx" min="0" step="0.0001" placeholder="neconfigurat"></div></div>
-          <div class="form-row-3"><div><label for="s-kcal">kcal / zi</label><input type="number" id="s-kcal" min="800" step="50"></div><div><label for="s-prot">Proteine (g)</label><input type="number" id="s-prot" min="20" step="5"></div><div><label for="s-salt">Sare max (g)</label><input type="number" id="s-salt" min="1" step="0.5"></div></div>
+          <div class="form-row-3">
+            <div><label for="s-kcal">kcal / zi</label><input type="number" id="s-kcal" min="800" step="50"></div>
+            <div><label for="s-prot">Proteine (g)</label><input type="number" id="s-prot" min="20" step="5"></div>
+            <div><label for="s-salt">Sare max (g)</label><input type="number" id="s-salt" min="1" step="0.5"></div>
+          </div>
           <button type="submit" class="btn btn-primary">Salvează setările</button>
         </form>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-title">Backup JSON extins (inclusiv Finance)</span></div>
-        <button type="button" class="btn btn-secondary" id="btn-export">⬇ Exportă Backup JSON</button>
+        <div class="card-header"><span class="card-title">Backup JSON complet (toate modulele)</span></div>
+        <button type="button" class="btn btn-secondary" id="btn-export">⬇ Exportă backup JSON</button>
         <input type="file" id="file-import" accept=".json,application/json" class="hidden">
-        <button type="button" class="btn btn-secondary" id="btn-import">⬆ Importă & Restaurează JSON</button>
+        <button type="button" class="btn btn-secondary" id="btn-import">⬆ Importă și restaurează JSON</button>
         <div id="backup-preview" class="hidden"></div>
         <button type="button" class="btn btn-danger" id="btn-reset">Resetează datele locale</button>
       </div>
@@ -575,11 +586,17 @@
   <script>
     (function () {
       'use strict';
-      const SCHEMA_VERSION = '3.0';
+      const SCHEMA_VERSION = '4.0';
       const DB_NAME = 'MyFoodAssistantDB';
       const DB_VERSION = 1;
       const STORE_NAME = 'appState';
       const LEGACY_LS_KEY = 'mfa_data_v1';
+
+      const INCOME_CATS = ['Salariu', 'Ore suplimentare', 'Bonusuri', 'Bacșișuri', 'Alte venituri'];
+      const DEFAULT_EXPENSE_CATS = [
+        'Alimente', 'Transport', 'Telefon și internet', 'Produse personale',
+        'Sănătate', 'Locuință', 'Divertisment', 'Călătorii', 'Rate și datorii', 'Alte cheltuieli'
+      ];
 
       const STORE_SEARCH_URLS = {
         'Lidl NL': q => 'https://www.lidl.nl/q/search?q=' + encodeURIComponent(q),
@@ -629,13 +646,18 @@
 
       const packMacros = p => ({ kcal: (p.kcal100 * p.packG) / 100, prot: (p.p100 * p.packG) / 100, price: p.price });
       const todayISO = () => new Date().toISOString().slice(0, 10);
-      const fmtMoney = (v, curr) => {
-        const n = Number.isFinite(Number(v)) ? Number(v) : 0;
-        return curr === 'RON' ? n.toFixed(2).replace('.', ',') + ' lei' : '€' + n.toFixed(2).replace('.', ',');
-      };
+      const fmtEUR = v => (Number.isFinite(Number(v)) ? Number(v) : 0).toFixed(2).replace('.', ',') + ' €';
       const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const r1 = v => Math.round((Number(v) || 0) * 10) / 10;
       const uid = p => p + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+
+      function parseISO(s) {
+        const [y, m, d] = (s || todayISO()).split('-').map(Number);
+        return new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+      }
+      function toISO(dt) { return dt.toISOString().slice(0, 10); }
+      function addDaysISO(s, n) { const d = parseISO(s); d.setUTCDate(d.getUTCDate() + n); return toISO(d); }
+      function diffDaysISO(a, b) { return Math.floor((parseISO(a) - parseISO(b)) / 86400000); }
 
       function toast(msg) {
         const el = document.getElementById('toast');
@@ -648,7 +670,7 @@
         return {
           schemaVersion: SCHEMA_VERSION,
           updatedAt: new Date().toISOString(),
-          profile: { monthlyBudget: 360, kcalTarget: 2300, proteinTarget: 135, fiberTarget: 30, saltMax: 6, fxEurToRon: null },
+          profile: { monthlyBudget: 1000, kcalTarget: 2300, proteinTarget: 135, fiberTarget: 30, saltMax: 6 },
           catalog: [
             { id: 'ex-1', name: 'Jumbo Skyr Naturel', brand: 'Jumbo', store: 'Jumbo NL', price: 1.89, kcal: 62, protein: 11, carbs: 4, fat: 0.2, fiber: 0, salt: 0.1 },
             { id: 'ex-2', name: 'Ou fiert', brand: 'Generic', store: 'Orice magazin', price: 0, kcal: 128, protein: 12.3, carbs: 0, fat: 8.8, fiber: 0, salt: 0.37 },
@@ -659,17 +681,23 @@
           lastGeneratedPlan: null,
           chatLog: [],
           finance: {
-            setupCompleted: false,
-            openingBalances: { RON: 0, EUR: 0, history: [] },
+            currency: 'EUR',
+            openingBalance: 0,
+            weekAnchorDate: todayISO(),
+            weekOffset: 0,
+            expenseCategories: DEFAULT_EXPENSE_CATS.slice(),
             transactions: [],
-            debts: [],
+            debts: [
+              { id: 'debt-init', creditor: 'Sold inițial datorii (Prioritatea 1)', originalAmount: 2000, remainingAmount: 2000, createdAt: todayISO(), status: 'active' }
+            ],
             debtPayments: [],
             savingsGoals: [
-              { id: 'sg-ef', name: 'Emergency Fund', description: 'Rezervă de urgență (prioritate 2)', targetAmount: 3000, currentAmount: 0, currency: 'EUR', priority: 2, status: 'active', history: [] },
-              { id: 'sg-gen', name: 'General Savings', description: 'Economii generale', targetAmount: null, currentAmount: 0, currency: 'EUR', priority: 3, status: 'active', history: [] }
+              { id: 'sg-ef', name: 'Fond de urgență', targetAmount: 3000, currentAmount: 0, priority: 2, kind: 'emergency', status: 'active' },
+              { id: 'sg-gen', name: 'Economii generale', targetAmount: null, currentAmount: 0, priority: 3, kind: 'general', status: 'active' }
             ],
             savingsTransfers: [],
-            budgets: [{ id: 'b-total', category: 'Total', amountEUR: 360, period: 'monthly', rollover: false }]
+            budgets: [{ id: 'b-total', category: 'Total', amount: 1000 }],
+            legacyRonQuarantine: null
           }
         };
       }
@@ -677,16 +705,57 @@
       let state = defaultState();
       let listFilter = 'all', genMode = 'single', finSub = 'overview', pendingBackup = null;
 
+      function quarantineLegacyRON(raw) {
+        if (!raw || !raw.finance) return;
+        const f = raw.finance;
+        const ronTx = (f.transactions || []).filter(t => t.currency === 'RON');
+        const ronDebts = (f.debts || []).filter(d => d.currency === 'RON');
+        const opRON = Number(f.openingBalances && f.openingBalances.RON) || 0;
+        if (ronTx.length || ronDebts.length || opRON > 0) {
+          state.finance.legacyRonQuarantine = {
+            capturedAt: new Date().toISOString(),
+            openingBalanceRON: opRON,
+            transactionsCount: ronTx.length,
+            debtsCount: ronDebts.length,
+            note: 'Păstrate izolat, fără conversie automată RON/EUR.'
+          };
+        }
+        if (f.openingBalances && typeof f.openingBalances.EUR === 'number') {
+          state.finance.openingBalance = f.openingBalances.EUR;
+        }
+        if (Array.isArray(f.transactions)) {
+          state.finance.transactions = f.transactions
+            .filter(t => t.currency !== 'RON')
+            .map(t => Object.assign({}, t, { currency: 'EUR', category: t.category === 'Food' ? 'Alimente' : t.category === 'Debt payments' ? 'Rate și datorii' : t.category }));
+        }
+        if (Array.isArray(f.debts)) {
+          const eurDebts = f.debts.filter(d => d.currency !== 'RON');
+          if (eurDebts.length) state.finance.debts = eurDebts;
+        }
+      }
+
       function ensureFinanceState() {
         const d = defaultState().finance;
         state.finance = Object.assign({}, d, state.finance || {});
-        state.finance.openingBalances = Object.assign({}, d.openingBalances, state.finance.openingBalances || {});
+        state.finance.currency = 'EUR';
+        if (!Array.isArray(state.finance.expenseCategories) || !state.finance.expenseCategories.length) state.finance.expenseCategories = DEFAULT_EXPENSE_CATS.slice();
         if (!Array.isArray(state.finance.transactions)) state.finance.transactions = [];
-        if (!Array.isArray(state.finance.debts)) state.finance.debts = [];
+        if (!Array.isArray(state.finance.debts) || !state.finance.debts.length) state.finance.debts = d.debts;
         if (!Array.isArray(state.finance.debtPayments)) state.finance.debtPayments = [];
         if (!Array.isArray(state.finance.savingsGoals) || !state.finance.savingsGoals.length) state.finance.savingsGoals = d.savingsGoals;
         if (!Array.isArray(state.finance.savingsTransfers)) state.finance.savingsTransfers = [];
-        if (!Array.isArray(state.finance.budgets)) state.finance.budgets = d.budgets;
+        if (!Array.isArray(state.finance.budgets) || !state.finance.budgets.length) state.finance.budgets = d.budgets;
+        if (!state.finance.weekAnchorDate) state.finance.weekAnchorDate = todayISO();
+      }
+
+      function getWeekBounds(offset) {
+        const anchor = state.finance.weekAnchorDate || todayISO();
+        const diff = diffDaysISO(todayISO(), anchor);
+        const baseIdx = Math.floor(diff / 7);
+        const idx = baseIdx + (offset || 0);
+        const start = addDaysISO(anchor, idx * 7);
+        const end = addDaysISO(start, 6);
+        return { index: idx + 1, start, end };
       }
 
       function openDB() {
@@ -730,12 +799,14 @@
           });
           if (saved && typeof saved === 'object') {
             state = Object.assign(defaultState(), saved, { profile: Object.assign(defaultState().profile, saved.profile || {}) });
+            quarantineLegacyRON(saved);
             ensureFinanceState();
           } else {
             const leg = localStorage.getItem(LEGACY_LS_KEY);
             if (leg) {
               const p = JSON.parse(leg);
               state = Object.assign(defaultState(), p, { profile: Object.assign(defaultState().profile, p.profile || {}) });
+              quarantineLegacyRON(p);
               ensureFinanceState();
             }
           }
@@ -758,35 +829,33 @@
         }), { kcal: 0, protein: 0, carbs: 0, fat: 0 });
       }
 
-      // Single source of financial truth helpers
-      function computeBalances() {
+      function computeAvailableBalance() {
         const f = state.finance;
-        const avail = { RON: Number(f.openingBalances.RON) || 0, EUR: Number(f.openingBalances.EUR) || 0 };
-        const saved = { RON: 0, EUR: 0 };
-
+        let bal = Number(f.openingBalance) || 0;
         f.transactions.forEach(t => {
           if (t.status === 'reversed') return;
-          const c = t.currency === 'RON' ? 'RON' : 'EUR';
-          if (t.type === 'income') avail[c] += Number(t.amount) || 0;
-          if (t.type === 'expense') avail[c] -= Number(t.amount) || 0;
+          if (t.type === 'income') bal += Number(t.amount) || 0;
+          if (t.type === 'expense') bal -= Number(t.amount) || 0;
         });
-
-        f.savingsGoals.forEach(g => {
-          const c = g.currency === 'RON' ? 'RON' : 'EUR';
-          saved[c] += Number(g.currentAmount) || 0;
-        });
-
-        return { avail, saved };
+        f.savingsGoals.forEach(g => { bal -= Number(g.currentAmount) || 0; });
+        return bal;
       }
 
       function upsertTx(txData) {
         const list = state.finance.transactions;
         const idx = list.findIndex(t => t.refKey && txData.refKey && t.refKey === txData.refKey);
+        const dt = txData.date || todayISO();
+        const enriched = Object.assign({}, txData, {
+          currency: 'EUR',
+          date: dt,
+          financialMonth: dt.slice(0, 7),
+          financialWeek: Math.floor(diffDaysISO(dt, state.finance.weekAnchorDate || todayISO()) / 7) + 1
+        });
         if (idx >= 0) {
-          list[idx] = Object.assign({}, list[idx], txData, { updatedAt: new Date().toISOString() });
+          list[idx] = Object.assign({}, list[idx], enriched, { updatedAt: new Date().toISOString() });
           return list[idx];
         }
-        const rec = Object.assign({ id: uid('tx'), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), status: 'confirmed' }, txData);
+        const rec = Object.assign({ id: uid('tx'), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), status: 'confirmed' }, enriched);
         list.unshift(rec);
         return rec;
       }
@@ -796,69 +865,57 @@
         if (tx) { tx.status = 'reversed'; tx.updatedAt = new Date().toISOString(); }
       }
 
-      // SHOPPING -> FINANCE INTEGRATION (idempotent, no duplicates)
       async function syncShoppingItemToFinance(item) {
         const refKey = 'shop:' + item.id;
         const qtyActual = Math.max(0, Number(item.actualQty ?? item.qty) || 0);
         const unitActual = Math.max(0, Number(item.actualPrice ?? item.price) || 0);
         const amount = Math.round(qtyActual * unitActual * 100) / 100;
-
-        if (!item.checked) {
-          reverseTxByRef(refKey);
-          return;
-        }
+        if (!item.checked) { reverseTxByRef(refKey); return; }
         upsertTx({
-          refKey,
-          type: 'expense',
-          title: `${item.name} (${qtyActual}x)`,
-          amount,
-          currency: 'EUR',
-          category: 'Food',
-          date: item.purchasedAt || todayISO(),
-          source: 'Shopping',
-          sourceId: item.id,
-          store: item.store || '',
-          status: 'confirmed',
-          notes: `Planificat: ${item.qty}x @ ${fmtMoney(item.price, 'EUR')}`
+          refKey, type: 'expense', title: `${item.name} (${qtyActual}x)`,
+          amount, category: 'Alimente', date: item.purchasedAt || todayISO(),
+          source: 'Shopping', sourceId: item.id, status: 'confirmed'
         });
       }
 
-      function inPeriod(dateStr, period) {
-        if (!dateStr) return true;
-        const d = new Date(dateStr + 'T00:00:00'), now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const diffDays = (today - d) / 86400000;
-        if (period === 'today') return diffDays === 0;
-        if (period === 'week') return diffDays >= 0 && diffDays < 7;
-        if (period === 'month') return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-        if (period === '30d') return diffDays >= 0 && diffDays <= 30;
-        if (period === '90d') return diffDays >= 0 && diffDays <= 90;
-        if (period === 'year') return d.getFullYear() === now.getFullYear();
-        return true;
+      function computeMonthStats(ym) {
+        const f = state.finance;
+        const txs = f.transactions.filter(t => t.status !== 'reversed' && (t.date || '').slice(0, 7) === ym);
+        const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+        const exp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+        const debtPaid = f.debtPayments.filter(p => (p.date || '').slice(0, 7) === ym).reduce((s, p) => s + p.amount, 0);
+        const saved = f.savingsTransfers.filter(st => st.type === 'contribution' && (st.date || '').slice(0, 7) === ym).reduce((s, st) => s + st.amount, 0);
+        const byCat = {};
+        txs.filter(t => t.type === 'expense').forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
+        const prior = f.transactions.filter(t => t.status !== 'reversed' && (t.date || '').slice(0, 7) < ym);
+        const openBal = (Number(f.openingBalance) || 0) + prior.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0);
+        const closeBal = openBal + inc - exp;
+        const savRate = inc > 0 ? Math.round((saved / inc) * 100) : 0;
+        return { ym, inc, exp, debtPaid, saved, byCat, openBal, closeBal, savRate };
       }
 
       function renderHome() {
-        const p = state.profile, t = getTotals(todayISO()), bal = computeBalances();
-        let spent = 0, est = 0, done = 0;
-        state.shoppingList.forEach(i => {
-          const l = (Number(i.qty) || 0) * (Number(i.price) || 0);
-          est += l;
-          if (i.checked) {
-            const act = (Number(i.actualQty ?? i.qty) || 0) * (Number(i.actualPrice ?? i.price) || 0);
-            spent += act; done++;
-          }
-        });
-        const monthFood = state.finance.transactions.filter(x => x.status !== 'reversed' && x.type === 'expense' && x.category === 'Food' && x.currency === 'EUR' && inPeriod(x.date, 'month')).reduce((s, x) => s + x.amount, 0);
-        const pctB = p.monthlyBudget > 0 ? Math.min(100, (monthFood / p.monthlyBudget) * 100) : 0;
+        const p = state.profile, t = getTotals(todayISO()), f = state.finance;
+        const avail = computeAvailableBalance();
+        const ym = todayISO().slice(0, 7), m = computeMonthStats(ym);
+        const wk = getWeekBounds(0);
+        const wTx = f.transactions.filter(x => x.status !== 'reversed' && x.date >= wk.start && x.date <= wk.end);
+        const wNet = wTx.reduce((s, x) => s + (x.type === 'income' ? x.amount : -x.amount), 0);
+        const debtRem = f.debts.reduce((s, d) => s + (Number(d.remainingAmount) || 0), 0);
+        const ef = f.savingsGoals.find(g => g.kind === 'emergency') || { currentAmount: 0, targetAmount: 3000 };
+        const gen = f.savingsGoals.find(g => g.kind === 'general') || { currentAmount: 0 };
+        const efPct = Math.min(100, ((ef.currentAmount || 0) / Math.max(1, ef.targetAmount || 3000)) * 100);
 
-        document.getElementById('h-avail-eur').textContent = fmtMoney(bal.avail.EUR, 'EUR');
-        document.getElementById('h-avail-ron').textContent = 'RON: ' + fmtMoney(bal.avail.RON, 'RON');
-        document.getElementById('h-budget-spent').textContent = fmtMoney(spent, 'EUR');
-        document.getElementById('h-list-est').textContent = 'Est. listă: ' + fmtMoney(est, 'EUR');
-        document.getElementById('h-budget-badge').textContent = Math.round(pctB) + '%';
-        document.getElementById('h-budget-pct-txt').textContent = `${fmtMoney(monthFood, 'EUR')} / ${fmtMoney(p.monthlyBudget, 'EUR')}`;
-        const bBar = document.getElementById('h-bar-budget');
-        bBar.style.width = pctB + '%'; bBar.className = 'progress-fill ' + (pctB > 100 ? 'danger' : pctB > 80 ? 'warn' : 'ok');
+        document.getElementById('h-avail-eur').textContent = fmtEUR(avail);
+        document.getElementById('h-week-summary').textContent = `Săptămâna ${wk.index}: ${wNet >= 0 ? '+' : ''}${fmtEUR(wNet)}`;
+        document.getElementById('h-month-net').textContent = fmtEUR(m.inc - m.exp);
+        document.getElementById('h-month-io').textContent = `V: ${fmtEUR(m.inc)} • C: ${fmtEUR(m.exp)}`;
+        document.getElementById('h-debt-rem').textContent = fmtEUR(debtRem);
+        document.getElementById('h-ef-val').textContent = fmtEUR(ef.currentAmount || 0);
+        document.getElementById('h-sav-gen').textContent = fmtEUR(gen.currentAmount || 0);
+        document.getElementById('h-ef-pct-txt').textContent = Math.round(efPct) + '%';
+        document.getElementById('h-bar-ef').style.width = efPct + '%';
+        document.getElementById('h-budget-badge').textContent = Math.round(efPct) + '% FE';
 
         const kcalRem = p.kcalTarget - t.kcal;
         document.getElementById('h-kcal-rem').textContent = kcalRem >= 0 ? 'Rămase: ' + Math.round(kcalRem) + ' kcal' : 'Depășit: ' + Math.round(Math.abs(kcalRem)) + ' kcal';
@@ -871,7 +928,12 @@
         document.getElementById('h-bar-fat-txt').textContent = t.fat + ' g';
         document.getElementById('h-bar-fat').style.width = Math.min(100, (t.fat / 80) * 100) + '%';
 
-        document.getElementById('h-daily-summary').textContent = `Listă: ${done}/${state.shoppingList.length} bifate • Food luna asta: ${fmtMoney(monthFood, 'EUR')} • Economii EUR: ${fmtMoney(bal.saved.EUR, 'EUR')}`;
+        const done = state.shoppingList.filter(i => i.checked).length;
+        document.getElementById('h-daily-summary').textContent = `Listă cumpărături: ${done}/${state.shoppingList.length} confirmate • Alimente luna asta: ${fmtEUR(m.byCat['Alimente'] || 0)} • Rata economisirii: ${m.savRate}%`;
+
+        const leg = f.legacyRonQuarantine, alertEl = document.getElementById('h-legacy-ron-alert');
+        if (leg) { alertEl.classList.remove('hidden'); alertEl.textContent = `Date vechi în RON izolate (${leg.transactionsCount} tranzacții, ${leg.debtsCount} datorii) — fără conversie automată.`; }
+        else alertEl.classList.add('hidden');
       }
 
       function renderShopping() {
@@ -882,8 +944,8 @@
         });
         const total = state.shoppingList.length, pct = total ? Math.round((done / total) * 100) : 0;
         document.getElementById('s-done-count').textContent = `${done}/${total}`;
-        document.getElementById('s-est-total').textContent = fmtMoney(est, 'EUR');
-        document.getElementById('s-real-total').textContent = fmtMoney(real, 'EUR');
+        document.getElementById('s-est-total').textContent = fmtEUR(est);
+        document.getElementById('s-real-total').textContent = fmtEUR(real);
         document.getElementById('s-prog-txt').textContent = pct + '%';
         document.getElementById('s-bar-prog').style.width = pct + '%';
 
@@ -897,23 +959,7 @@
         if (!items.length) { box.innerHTML = '<div class="card empty-box">Niciun produs în listă.</div>'; return; }
         box.innerHTML = items.map(i => {
           const actQty = i.actualQty ?? i.qty, actPrice = i.actualPrice ?? i.price;
-          return `
-            <div class="list-item ${i.checked ? 'checked' : ''}" data-id="${esc(i.id)}">
-              <div class="item-row">
-                <button type="button" class="check-box" data-act="toggle">${i.checked ? '✓' : ''}</button>
-                <div class="item-main">
-                  <div class="item-name">${esc(i.name)} ${i.checked ? '<span class="tag tag-ok">Confirmat în Finance</span>' : ''}</div>
-                  <div class="item-meta">${esc(i.store)} • Planificat: ${i.qty}x ${fmtMoney(i.price, 'EUR')} • Real: ${actQty}x ${fmtMoney(actPrice, 'EUR')}</div>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm" data-act="actual">Preț real</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-act="edit">Editează</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-act="del">✕</button>
-              </div>
-              <div class="item-foot">
-                <div style="display:flex;align-items:center;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" data-act="dec">−</button><strong>${i.qty}</strong><button type="button" class="btn btn-secondary btn-sm" data-act="inc">+</button></div>
-                <strong class="text-ok">${fmtMoney((i.checked ? actQty * actPrice : i.qty * i.price), 'EUR')}</strong>
-              </div>
-            </div>`;
+          return `<div class="list-item ${i.checked ? 'checked' : ''}" data-id="${esc(i.id)}"><div class="item-row"><button type="button" class="check-box" data-act="toggle">${i.checked ? '✓' : ''}</button><div class="item-main"><div class="item-name">${esc(i.name)} ${i.checked ? '<span class="tag tag-ok">Confirmat în Finanțe</span>' : ''}</div><div class="item-meta">${esc(i.store)} • Estimat: ${i.qty}x ${fmtEUR(i.price)} • Real: ${actQty}x ${fmtEUR(actPrice)}</div></div><button type="button" class="btn btn-secondary btn-sm" data-act="actual">Preț real</button><button type="button" class="btn btn-secondary btn-sm" data-act="edit">Editează</button><button type="button" class="btn btn-secondary btn-sm" data-act="del">✕</button></div><div class="item-foot"><div style="display:flex;align-items:center;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" data-act="dec">−</button><strong>${i.qty}</strong><button type="button" class="btn btn-secondary btn-sm" data-act="inc">+</button></div><strong class="text-ok">${fmtEUR(i.checked ? actQty * actPrice : i.qty * i.price)}</strong></div></div>`;
         }).join('');
       }
 
@@ -932,7 +978,6 @@
         const planDays = [], cons = {};
         const addC = (p, q) => { if (!p) return; if (!cons[p.id]) cons[p.id] = { p, qty: 0 }; cons[p.id].qty += q; };
         let totK = 0, totP = 0;
-
         for (let d = 1; d <= days; d++) {
           const alt = d % 2 === 0;
           const mCalc = arr => arr.reduce((a, p) => {
@@ -952,14 +997,13 @@
         addC(picks.nuts, Math.max(1, Math.ceil(days / 5)));
         const list = Object.values(cons).map(x => ({ id: x.p.id, name: x.p.name, store: x.p.store, category: x.p.category, qty: Math.ceil(x.qty), price: x.p.price, lineTotal: Math.ceil(x.qty) * x.p.price }));
         const plan = { mode, days, budget, avgKcal: totK / days, avgProt: totP / days, listCost: list.reduce((s, i) => s + i.lineTotal, 0), planDays, list };
-        state.lastGeneratedPlan = plan; saveState(); renderPlan(plan); toast('Plan Zero Cooking generat (fără tranzacții financiare).');
+        state.lastGeneratedPlan = plan; saveState(); renderPlan(plan); toast('Plan generat (fără impact în Finanțe).');
       }
 
       function renderPlan(plan) {
         const out = document.getElementById('gen-output'), diff = plan.budget - plan.listCost, over = diff < 0;
-        out.innerHTML = `<div class="callout ${over ? 'warn' : 'ok'}">${over ? `Depășește bugetul cu <strong>${fmtMoney(Math.abs(diff), 'EUR')}</strong>.` : `În buget. Estimat: <strong>${fmtMoney(plan.listCost, 'EUR')}</strong>.`}</div>
-          <div class="form-row" style="margin-bottom:12px;"><button type="button" class="btn btn-warn" style="margin-top:0;" id="btn-gen-opt">Optimizează planul</button><button type="button" class="btn btn-primary" style="margin-top:0;" id="btn-gen-add">Adaugă în lista mea</button></div>` +
-          plan.planDays.map(d => `<div class="card"><div class="card-header"><span class="card-title">Ziua ${d.day}</span><span class="card-sub">${Math.round(d.kcal)} kcal • ${Math.round(d.prot)}g P • ${fmtMoney(d.cost, 'EUR')}</span></div>${Object.entries(d.meals).map(([nm, m]) => `<div class="meal-block"><div class="meal-name">${nm}</div><div class="item-meta">${m.items.map(x => esc(x.name) + ' (' + x.por + ')').join(' + ')}</div></div>`).join('')}</div>`).join('');
+        out.innerHTML = `<div class="callout ${over ? 'warn' : 'ok'}">${over ? `Depășește bugetul cu <strong>${fmtEUR(Math.abs(diff))}</strong>.` : `În buget. Estimat: <strong>${fmtEUR(plan.listCost)}</strong>.`}</div><div class="form-row" style="margin-bottom:12px;"><button type="button" class="btn btn-warn" style="margin-top:0;" id="btn-gen-opt">Optimizează</button><button type="button" class="btn btn-primary" style="margin-top:0;" id="btn-gen-add">Adaugă în listă</button></div>` +
+          plan.planDays.map(d => `<div class="card"><div class="card-header"><span class="card-title">Ziua ${d.day}</span><span class="card-sub">${Math.round(d.kcal)} kcal • ${Math.round(d.prot)}g P • ${fmtEUR(d.cost)}</span></div>${Object.entries(d.meals).map(([nm, m]) => `<div class="meal-block"><div class="meal-name">${nm}</div><div class="item-meta">${m.items.map(x => esc(x.name) + ' (' + x.por + ')').join(' + ')}</div></div>`).join('')}</div>`).join('');
         document.getElementById('btn-gen-opt').addEventListener('click', () => runGenerator(true));
         document.getElementById('btn-gen-add').addEventListener('click', async () => {
           plan.list.forEach(g => {
@@ -967,14 +1011,14 @@
             if (ex) ex.qty += g.qty;
             else state.shoppingList.unshift({ id: uid('sl'), name: g.name, store: g.store, category: g.category, qty: g.qty, price: g.price, checked: false });
           });
-          await saveState(); renderAll(); document.getElementById('sub-shop-list').click(); toast('Adăugat în listă (estimare, nu cheltuială).');
+          await saveState(); renderAll(); document.getElementById('sub-shop-list').click(); toast('Adăugat în listă (estimare).');
         });
       }
 
       function renderCompare() {
-        const roles = [['skyr', 'Skyr'], ['pudding', 'Pudding'], ['tuna', 'Ton'], ['salad', 'Salate']];
+        const roles = [['skyr', 'Skyr'], ['pudding', 'Budincă'], ['tuna', 'Ton'], ['salad', 'Salate']];
         document.getElementById('cmp-container').innerHTML = roles.map(([k, lbl]) => `<div style="margin-bottom:12px;"><strong>${lbl}</strong>` +
-          NL_ZERO_COOK_DB.filter(p => p.role === k).sort((a, b) => a.price - b.price).map((p, idx) => `<div class="list-item" style="padding:9px;margin-top:6px;"><div class="item-row" style="justify-content:space-between;"><a href="${STORE_SEARCH_URLS[p.store](p.name)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">${esc(p.store)} — ${esc(p.name)} ↗</a><strong class="text-ok">${fmtMoney(p.price, 'EUR')}</strong></div>${idx === 0 ? '<span class="tag tag-ok">Cel mai mic preț</span>' : ''}</div>`).join('') + '</div>').join('');
+          NL_ZERO_COOK_DB.filter(p => p.role === k).sort((a, b) => a.price - b.price).map((p, idx) => `<div class="list-item" style="padding:9px;margin-top:6px;"><div class="item-row" style="justify-content:space-between;"><a href="${STORE_SEARCH_URLS[p.store](p.name)}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">${esc(p.store)} — ${esc(p.name)} ↗</a><strong class="text-ok">${fmtEUR(p.price)}</strong></div>${idx === 0 ? '<span class="tag tag-ok">Cel mai mic preț</span>' : ''}</div>`).join('') + '</div>').join('');
       }
 
       function renderCatalog() {
@@ -996,104 +1040,124 @@
         document.getElementById('journal-history').innerHTML = dates.length ? dates.map(d => { const t = getTotals(d); return `<div class="list-item" style="padding:9px;"><div class="item-row" style="justify-content:space-between;"><strong>${esc(d)}</strong><span class="item-meta">${t.kcal} kcal • ${t.protein}g P</span></div></div>`; }).join('') : '<div class="empty-box">Fără istoric.</div>';
       }
 
+      function populateCategorySelects() {
+        document.getElementById('inc-cat').innerHTML = INCOME_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        const ec = state.finance.expenseCategories;
+        document.getElementById('exp-cat').innerHTML = ec.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        document.getElementById('b-cat').innerHTML = '<option value="Total">Total lunar</option>' + ec.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        document.getElementById('custom-cat-list').innerHTML = ec.map(c => `<span class="macro-pill" style="margin:2px;">${esc(c)}</span>`).join('');
+      }
+
       function renderFinance() {
-        const f = state.finance, bal = computeBalances(), period = document.getElementById('fin-period').value;
-        document.getElementById('fin-setup-card').classList.toggle('hidden', !!f.setupCompleted);
-
-        const activeTx = f.transactions.filter(t => t.status !== 'reversed' && inPeriod(t.date, period));
-        const incEUR = activeTx.filter(t => t.type === 'income' && t.currency === 'EUR').reduce((s, t) => s + t.amount, 0);
-        const expEUR = activeTx.filter(t => t.type === 'expense' && t.currency === 'EUR').reduce((s, t) => s + t.amount, 0);
-        const debtRON = f.debts.filter(d => d.currency === 'RON').reduce((s, d) => s + d.remainingAmount, 0);
-        const ef = f.savingsGoals.find(g => g.id === 'sg-ef') || { currentAmount: 0, targetAmount: 3000 };
-
-        document.getElementById('fo-ron').textContent = fmtMoney(bal.avail.RON, 'RON');
-        document.getElementById('fo-eur').textContent = fmtMoney(bal.avail.EUR, 'EUR');
-        document.getElementById('fo-sav-ron').textContent = 'Economii RON: ' + fmtMoney(bal.saved.RON, 'RON');
-        document.getElementById('fo-sav-eur').textContent = 'Economii EUR: ' + fmtMoney(bal.saved.EUR, 'EUR');
-        document.getElementById('fo-inc-eur').textContent = fmtMoney(incEUR, 'EUR');
-        document.getElementById('fo-exp-eur').textContent = fmtMoney(expEUR, 'EUR');
-        document.getElementById('fo-debt-ron').textContent = fmtMoney(debtRON, 'RON');
+        populateCategorySelects();
+        const f = state.finance, avail = computeAvailableBalance();
+        const debtOrig = f.debts.reduce((s, d) => s + (Number(d.originalAmount) || 0), 0);
+        const debtRem = f.debts.reduce((s, d) => s + (Number(d.remainingAmount) || 0), 0);
+        const debtPct = debtOrig > 0 ? Math.min(100, ((debtOrig - debtRem) / debtOrig) * 100) : 100;
+        const ef = f.savingsGoals.find(g => g.kind === 'emergency') || { currentAmount: 0, targetAmount: 3000 };
+        const gen = f.savingsGoals.find(g => g.kind === 'general') || { currentAmount: 0 };
         const efPct = Math.min(100, ((ef.currentAmount || 0) / Math.max(1, ef.targetAmount || 3000)) * 100);
-        document.getElementById('fo-ef-txt').textContent = `${fmtMoney(ef.currentAmount || 0, 'EUR')} / ${fmtMoney(ef.targetAmount || 3000, 'EUR')}`;
+
+        const legBox = document.getElementById('fin-legacy-ron-box');
+        if (f.legacyRonQuarantine) {
+          legBox.classList.remove('hidden');
+          legBox.textContent = `Atenție: există date vechi în RON (${f.legacyRonQuarantine.transactionsCount} tranzacții, ${f.legacyRonQuarantine.debtsCount} datorii), păstrate separat fără conversie automată.`;
+        } else legBox.classList.add('hidden');
+
+        const wk = getWeekBounds(f.weekOffset || 0);
+        const wTx = f.transactions.filter(t => t.status !== 'reversed' && t.date >= wk.start && t.date <= wk.end);
+        const wInc = wTx.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+        const wExp = wTx.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+        const wNet = wInc - wExp;
+
+        document.getElementById('fo-avail').textContent = fmtEUR(avail);
+        document.getElementById('fo-opening-txt').textContent = 'Sold inițial: ' + fmtEUR(f.openingBalance);
+        document.getElementById('fo-week-bal').textContent = (wNet >= 0 ? '+' : '') + fmtEUR(wNet);
+        document.getElementById('fo-week-range').textContent = `Săptămâna ${wk.index} (${wk.start} – ${wk.end})`;
+        document.getElementById('fo-debt-rem').textContent = fmtEUR(debtRem);
+        document.getElementById('fo-ef').textContent = fmtEUR(ef.currentAmount || 0);
+        document.getElementById('fo-sav-gen').textContent = fmtEUR(gen.currentAmount || 0);
+        document.getElementById('fo-debt-pct').textContent = Math.round(debtPct) + '% achitat';
+        document.getElementById('fo-debt-bar').style.width = debtPct + '%';
+        document.getElementById('fo-ef-pct').textContent = Math.round(efPct) + '%';
         document.getElementById('fo-ef-bar').style.width = efPct + '%';
 
-        // Charts (SVG)
-        const maxIE = Math.max(1, incEUR, expEUR);
-        document.getElementById('fin-chart-ie').innerHTML = `<div class="card-sub" style="margin-bottom:6px;">Venituri vs Cheltuieli (EUR, perioada selectată)</div>
-          <svg width="100%" height="64" viewBox="0 0 320 64">
-            <rect x="0" y="6" width="${(incEUR / maxIE) * 300}" height="18" rx="5" fill="#36C98F"/>
-            <text x="6" y="19" fill="#081222" font-size="11" font-weight="700">Venit: ${fmtMoney(incEUR, 'EUR')}</text>
-            <rect x="0" y="34" width="${(expEUR / maxIE) * 300}" height="18" rx="5" fill="#EF6262"/>
-            <text x="6" y="47" fill="#081222" font-size="11" font-weight="700">Chelt: ${fmtMoney(expEUR, 'EUR')}</text>
-          </svg>`;
-
-        const byCat = {};
-        activeTx.filter(t => t.type === 'expense' && t.currency === 'EUR').forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + t.amount; });
-        const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+        const ym = todayISO().slice(0, 7), m = computeMonthStats(ym);
+        const maxIE = Math.max(1, m.inc, m.exp);
+        document.getElementById('fin-chart-ie').innerHTML = `<div class="card-sub" style="margin-bottom:6px;">Venituri vs Cheltuieli (${ym})</div><svg width="100%" height="64" viewBox="0 0 320 64"><rect x="0" y="6" width="${(m.inc / maxIE) * 300}" height="18" rx="5" fill="#36C98F"/><text x="6" y="19" fill="#081222" font-size="11" font-weight="700">Venit: ${fmtEUR(m.inc)}</text><rect x="0" y="34" width="${(m.exp / maxIE) * 300}" height="18" rx="5" fill="#EF6262"/><text x="6" y="47" fill="#081222" font-size="11" font-weight="700">Chelt: ${fmtEUR(m.exp)}</text></svg>`;
+        const catEntries = Object.entries(m.byCat).sort((a, b) => b[1] - a[1]);
         document.getElementById('fin-chart-cat').innerHTML = catEntries.length
-          ? catEntries.map(([k, v]) => `<div class="progress-wrap"><div class="progress-head"><span>${esc(k)}</span><strong>${fmtMoney(v, 'EUR')}</strong></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (v / Math.max(1, expEUR)) * 100)}%"></div></div></div>`).join('')
+          ? catEntries.map(([k, v]) => `<div class="progress-wrap"><div class="progress-head"><span>${esc(k)}</span><strong>${fmtEUR(v)}</strong></div><div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, (v / Math.max(1, m.exp)) * 100)}%"></div></div></div>`).join('')
           : '<div class="card-sub">Date insuficiente pentru graficul pe categorii.</div>';
 
-        const foodTx = f.transactions.filter(t => t.status !== 'reversed' && t.type === 'expense' && t.category === 'Food' && t.currency === 'EUR');
-        const foodMonth = foodTx.filter(t => inPeriod(t.date, 'month')).reduce((s, t) => s + t.amount, 0);
-        const foodShop = foodTx.filter(t => t.source === 'Shopping').reduce((s, t) => s + t.amount, 0);
-        const foodMan = foodTx.filter(t => t.source !== 'Shopping').reduce((s, t) => s + t.amount, 0);
-        document.getElementById('fin-food-report').textContent = `Luna asta: ${fmtMoney(foodMonth, 'EUR')} • Din Shopping: ${fmtMoney(foodShop, 'EUR')} • Manual (restaurante/cafea): ${fmtMoney(foodMan, 'EUR')}`;
+        const foodShop = f.transactions.filter(t => t.status !== 'reversed' && t.source === 'Shopping' && (t.date || '').slice(0, 7) === ym).reduce((s, t) => s + t.amount, 0);
+        const foodMan = Math.max(0, (m.byCat['Alimente'] || 0) - foodShop);
+        document.getElementById('fin-food-report').textContent = `Luna ${ym}: ${fmtEUR(m.byCat['Alimente'] || 0)} • Din Cumpărături: ${fmtEUR(foodShop)} • Manual: ${fmtEUR(foodMan)}`;
 
-        // Transactions list
-        const tType = document.getElementById('ftx-type').value, tCurr = document.getElementById('ftx-curr').value;
-        const txRows = f.transactions.filter(t => (tType === 'all' || t.type === tType) && (tCurr === 'all' || t.currency === tCurr));
-        document.getElementById('ftx-list').innerHTML = txRows.length ? txRows.map(t => `<div class="list-item ${t.status === 'reversed' ? 'reversed' : ''}" data-txid="${esc(t.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag ${t.type === 'income' ? 'tag-ok' : 'tag-warn'}">${esc(t.category)}</span> ${t.status === 'reversed' ? '<span class="tag tag-danger">Reversed</span>' : ''}</div><div class="item-meta">${esc(t.date)} • Sursă: ${esc(t.source || 'Manual')}</div></div><strong class="${t.type === 'income' ? 'text-ok' : 'text-danger'}">${t.type === 'income' ? '+' : '-'}${fmtMoney(t.amount, t.currency)}</strong></div>${t.status !== 'reversed' && t.source === 'Manual' ? `<div class="item-foot"><button type="button" class="btn btn-danger btn-sm" data-txact="del">Șterge</button></div>` : ''}</div>`).join('') : '<div class="card empty-box">Nicio tranzacție.</div>';
+        // Săptămâni
+        document.getElementById('fw-anchor').value = f.weekAnchorDate;
+        const wSaved = f.savingsTransfers.filter(st => st.type === 'contribution' && st.date >= wk.start && st.date <= wk.end).reduce((s, st) => s + st.amount, 0);
+        const wDebt = f.debtPayments.filter(p => p.date >= wk.start && p.date <= wk.end).reduce((s, p) => s + p.amount, 0);
+        const priorW = f.transactions.filter(t => t.status !== 'reversed' && t.date < wk.start);
+        const wOpen = (Number(f.openingBalance) || 0) + priorW.reduce((s, t) => s + (t.type === 'income' ? t.amount : -t.amount), 0);
+        const wClose = wOpen + wInc - wExp;
+        document.getElementById('fw-summary').innerHTML = `<div class="callout"><strong>Săptămâna ${wk.index}:</strong> ${wk.start} – ${wk.end}</div><div class="kpi-grid-3"><div class="kpi-mini"><div class="kpi-label">Sold inițial</div><div class="kpi-val">${fmtEUR(wOpen)}</div></div><div class="kpi-mini"><div class="kpi-label">Venituri</div><div class="kpi-val text-ok">${fmtEUR(wInc)}</div></div><div class="kpi-mini"><div class="kpi-label">Cheltuieli</div><div class="kpi-val text-danger">${fmtEUR(wExp)}</div></div></div><div class="kpi-grid-3" style="margin-top:8px;"><div class="kpi-mini"><div class="kpi-label">Economii</div><div class="kpi-val text-accent">${fmtEUR(wSaved)}</div></div><div class="kpi-mini"><div class="kpi-label">Plăți datorii</div><div class="kpi-val text-warn">${fmtEUR(wDebt)}</div></div><div class="kpi-mini"><div class="kpi-label">Sold final</div><div class="kpi-val text-ok">${fmtEUR(wClose)}</div></div></div>`;
+        document.getElementById('fw-tx-list').innerHTML = wTx.length ? wTx.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-info">${esc(t.category)}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.source || 'Manual')}</div></div><strong class="${t.type === 'income' ? 'text-ok' : 'text-danger'}">${t.type === 'income' ? '+' : '-'}${fmtEUR(t.amount)}</strong></div></div>`).join('') : '<div class="card empty-box">Nicio tranzacție reală în această săptămână.</div>';
 
-        // Income list & totals
+        // Bilanț lunar
+        const fmInp = document.getElementById('fm-month');
+        if (!fmInp.value) fmInp.value = ym;
+        const ms = computeMonthStats(fmInp.value);
+        document.getElementById('fm-summary').innerHTML = `<div class="kpi-grid"><div class="kpi-tile"><div class="kpi-label">Venituri</div><div class="kpi-val text-ok">${fmtEUR(ms.inc)}</div></div><div class="kpi-tile"><div class="kpi-label">Cheltuieli</div><div class="kpi-val text-danger">${fmtEUR(ms.exp)}</div></div></div><div class="kpi-grid-3"><div class="kpi-mini"><div class="kpi-label">Sold inițial</div><div class="kpi-val">${fmtEUR(ms.openBal)}</div></div><div class="kpi-mini"><div class="kpi-label">Sold final</div><div class="kpi-val text-ok">${fmtEUR(ms.closeBal)}</div></div><div class="kpi-mini"><div class="kpi-label">% Economisit</div><div class="kpi-val text-accent">${ms.savRate}%</div></div></div><div class="card-sub" style="margin-top:10px;">Plăți datorii: <strong>${fmtEUR(ms.debtPaid)}</strong> • Transferuri economii: <strong>${fmtEUR(ms.saved)}</strong></div>`;
+
+        // Tranzacții
+        const tType = document.getElementById('ftx-type').value, tSrc = document.getElementById('ftx-source').value;
+        const txRows = f.transactions.filter(t => (tType === 'all' || t.type === tType) && (tSrc === 'all' || t.source === tSrc));
+        document.getElementById('ftx-list').innerHTML = txRows.length ? txRows.map(t => `<div class="list-item ${t.status === 'reversed' ? 'reversed' : ''}" data-txid="${esc(t.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag ${t.type === 'income' ? 'tag-ok' : 'tag-warn'}">${esc(t.category)}</span> ${t.status === 'reversed' ? '<span class="tag tag-danger">Anulată</span>' : ''}</div><div class="item-meta">${esc(t.date)} • Săpt. ${t.financialWeek || '—'} • ${esc(t.source || 'Manual')}</div></div><strong class="${t.type === 'income' ? 'text-ok' : 'text-danger'}">${t.type === 'income' ? '+' : '-'}${fmtEUR(t.amount)}</strong></div>${t.status !== 'reversed' && t.source === 'Manual' ? `<div class="item-foot"><button type="button" class="btn btn-danger btn-sm" data-txact="del">Șterge</button></div>` : ''}</div>`).join('') : '<div class="card empty-box">Nicio tranzacție.</div>';
+
+        // Venituri & Cheltuieli
         const incRows = f.transactions.filter(t => t.type === 'income' && t.status !== 'reversed');
-        const incWeek = incRows.filter(t => t.currency === 'EUR' && inPeriod(t.date, 'week')).reduce((s, t) => s + t.amount, 0);
-        const incMo = incRows.filter(t => t.currency === 'EUR' && inPeriod(t.date, 'month')).reduce((s, t) => s + t.amount, 0);
-        document.getElementById('inc-totals').innerHTML = `<div class="card-sub">Venituri EUR — Săptămâna curentă: <strong>${fmtMoney(incWeek, 'EUR')}</strong> • Luna curentă: <strong>${fmtMoney(incMo, 'EUR')}</strong></div>`;
-        document.getElementById('inc-list').innerHTML = incRows.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-ok">${esc(t.category)}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.sourceName || '')}</div></div><strong class="text-ok">+${fmtMoney(t.amount, t.currency)}</strong></div></div>`).join('') || '<div class="card empty-box">Niciun venit înregistrat.</div>';
-
-        // Expenses list
+        document.getElementById('inc-list').innerHTML = incRows.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-ok">${esc(t.category)}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.sourceName || '')}</div></div><strong class="text-ok">+${fmtEUR(t.amount)}</strong></div></div>`).join('') || '<div class="card empty-box">Niciun venit.</div>';
         const expRows = f.transactions.filter(t => t.type === 'expense' && t.status !== 'reversed');
-        document.getElementById('exp-list').innerHTML = expRows.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-info">${esc(t.category)}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.source || 'Manual')}</div></div><strong class="text-danger">-${fmtMoney(t.amount, t.currency)}</strong></div></div>`).join('') || '<div class="card empty-box">Nicio cheltuială.</div>';
+        document.getElementById('exp-list').innerHTML = expRows.map(t => `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(t.title)} <span class="tag tag-info">${esc(t.category)}</span></div><div class="item-meta">${esc(t.date)} • ${esc(t.source || 'Manual')}</div></div><strong class="text-danger">-${fmtEUR(t.amount)}</strong></div></div>`).join('') || '<div class="card empty-box">Nicio cheltuială.</div>';
 
-        // Debts
-        document.getElementById('debt-list').innerHTML = f.debts.length ? f.debts.map(d => {
+        // Datorii
+        document.getElementById('debt-list').innerHTML = f.debts.map(d => {
           const paid = Math.max(0, d.originalAmount - d.remainingAmount), pct = Math.min(100, (paid / Math.max(1, d.originalAmount)) * 100);
-          return `<div class="list-item" data-did="${esc(d.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(d.creditor)} ${d.status === 'paid' ? '<span class="tag tag-ok">Achitat</span>' : ''}</div><div class="item-meta">Rămas: <strong>${fmtMoney(d.remainingAmount, d.currency)}</strong> din ${fmtMoney(d.originalAmount, d.currency)} (${Math.round(pct)}%)</div></div></div><div class="progress-bar"><div class="progress-fill ok" style="width:${pct}%"></div></div>${d.status !== 'paid' ? `<div class="item-foot"><button type="button" class="btn btn-primary btn-sm" data-dact="pay-part">Plată parțială</button><button type="button" class="btn btn-ok btn-sm" data-dact="pay-full">Achită integral</button></div>` : ''}</div>`;
-        }).join('') : '<div class="card empty-box">Nicio datorie înregistrată.</div>';
+          return `<div class="list-item" data-did="${esc(d.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(d.creditor)} ${d.status === 'paid' ? '<span class="tag tag-ok">Achitat</span>' : ''}</div><div class="item-meta">Achitat: <strong>${fmtEUR(paid)}</strong> • Rămas: <strong>${fmtEUR(d.remainingAmount)}</strong> din ${fmtEUR(d.originalAmount)} (${Math.round(pct)}%)</div></div></div><div class="progress-bar"><div class="progress-fill ok" style="width:${pct}%"></div></div>${d.status !== 'paid' ? `<div class="item-foot"><button type="button" class="btn btn-primary btn-sm" data-dact="pay-part">Plată parțială</button><button type="button" class="btn btn-ok btn-sm" data-dact="pay-full">Achită integral</button></div>` : ''}</div>`;
+        }).join('');
 
-        // Savings
+        // Economii
         document.getElementById('sav-list').innerHTML = f.savingsGoals.map(g => {
           const pct = g.targetAmount ? Math.min(100, (g.currentAmount / g.targetAmount) * 100) : 0;
-          return `<div class="list-item" data-gid="${esc(g.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(g.name)}</div><div class="item-meta">Sold: <strong>${fmtMoney(g.currentAmount, g.currency)}</strong>${g.targetAmount ? ' / ' + fmtMoney(g.targetAmount, g.currency) : ' (fără țintă fixă)'}</div></div></div>${g.targetAmount ? `<div class="progress-bar"><div class="progress-fill ok" style="width:${pct}%"></div></div>` : ''}<div class="item-foot"><button type="button" class="btn btn-primary btn-sm" data-gact="add">+ Contribuție</button><button type="button" class="btn btn-secondary btn-sm" data-gact="wd">Retrage</button></div></div>`;
+          const rem = g.targetAmount ? Math.max(0, g.targetAmount - g.currentAmount) : null;
+          return `<div class="list-item" data-gid="${esc(g.id)}"><div class="item-row"><div class="item-main"><div class="item-name">${esc(g.name)} <span class="tag tag-info">Prioritatea ${g.priority || 4}</span></div><div class="item-meta">Sold: <strong>${fmtEUR(g.currentAmount)}</strong>${g.targetAmount ? ` / ${fmtEUR(g.targetAmount)} (mai trebuie ${fmtEUR(rem)})` : ' (fără țintă fixă)'}</div></div></div>${g.targetAmount ? `<div class="progress-bar"><div class="progress-fill ok" style="width:${pct}%"></div></div>` : ''}<div class="item-foot"><button type="button" class="btn btn-primary btn-sm" data-gact="add">+ Transfer</button><button type="button" class="btn btn-secondary btn-sm" data-gact="wd">Retrage</button></div></div>`;
         }).join('');
 
-        // Budgets
+        // Bugete
         document.getElementById('bud-list').innerHTML = f.budgets.map(b => {
-          const actual = f.transactions.filter(t => t.status !== 'reversed' && t.type === 'expense' && t.currency === 'EUR' && inPeriod(t.date, 'month') && (b.category === 'Total' || t.category === b.category)).reduce((s, t) => s + t.amount, 0);
-          const pct = (actual / Math.max(1, b.amountEUR)) * 100;
-          return `<div class="list-item"><div class="progress-head"><span><strong>${esc(b.category)}</strong></span><span>${fmtMoney(actual, 'EUR')} / ${fmtMoney(b.amountEUR, 'EUR')} (${Math.round(pct)}%)</span></div><div class="progress-bar"><div class="progress-fill ${pct > 100 ? 'danger' : pct > 80 ? 'warn' : 'ok'}" style="width:${Math.min(100, pct)}%"></div></div></div>`;
+          const actual = b.category === 'Total' ? m.exp : (m.byCat[b.category] || 0);
+          const pct = (actual / Math.max(1, b.amount)) * 100;
+          return `<div class="list-item"><div class="progress-head"><span><strong>${esc(b.category)}</strong></span><span>${fmtEUR(actual)} / ${fmtEUR(b.amount)} (${Math.round(pct)}%)</span></div><div class="progress-bar"><div class="progress-fill ${pct > 100 ? 'danger' : pct > 80 ? 'warn' : 'ok'}" style="width:${Math.min(100, pct)}%"></div></div></div>`;
         }).join('');
 
-        // Insights
+        // Analize
         const ins = [];
-        if (expEUR > incEUR && (incEUR > 0 || expEUR > 0)) ins.push(`Perioada selectată (${period}): cheltuielile EUR (${fmtMoney(expEUR, 'EUR')}) depășesc veniturile (${fmtMoney(incEUR, 'EUR')}).`);
-        if (debtRON > 0) ins.push(`Datorii active în RON: ${fmtMoney(debtRON, 'RON')} (Prioritatea 1).`);
-        if ((ef.currentAmount || 0) < 3000) ins.push(`Emergency Fund: ${fmtMoney(ef.currentAmount || 0, 'EUR')} din €3.000,00 (Prioritatea 2).`);
+        if (m.exp > m.inc && (m.inc > 0 || m.exp > 0)) ins.push(`În luna ${ym}, cheltuielile (${fmtEUR(m.exp)}) depășesc veniturile (${fmtEUR(m.inc)}).`);
+        if (debtRem > 0) ins.push(`Datorii active (Prioritatea 1): ${fmtEUR(debtRem)}.`);
+        if ((ef.currentAmount || 0) < 3000) ins.push(`Fond de urgență (Prioritatea 2): mai trebuie ${fmtEUR(3000 - (ef.currentAmount || 0))}.`);
         if (!ins.length) ins.push('Date insuficiente pentru alerte suplimentare.');
         document.getElementById('fin-insights-list').innerHTML = ins.map(x => `<div class="ai-bubble">${esc(x)}</div>`).join('');
       }
 
       function renderAssistant() {
-        const t = getTotals(todayISO()), p = state.profile, bal = computeBalances();
-        const base = `<div class="ai-bubble highlight"><strong>Rezumat local:</strong> ${t.kcal} / ${p.kcalTarget} kcal • ${t.protein} / ${p.proteinTarget} g P • Disponibil: ${fmtMoney(bal.avail.EUR, 'EUR')} / ${fmtMoney(bal.avail.RON, 'RON')}.</div>`;
-        const chat = (state.chatLog || []).map(m => `<div class="ai-bubble ${m.role === 'user' ? 'user' : ''}"><strong>${m.role === 'user' ? 'Tu' : 'Assistant'}:</strong> ${esc(m.text)}</div>`).join('');
+        const t = getTotals(todayISO()), avail = computeAvailableBalance();
+        const base = `<div class="ai-bubble highlight"><strong>Rezumat local:</strong> ${t.kcal} / ${state.profile.kcalTarget} kcal • Sold disponibil: ${fmtEUR(avail)}.</div>`;
+        const chat = (state.chatLog || []).map(m => `<div class="ai-bubble ${m.role === 'user' ? 'user' : ''}"><strong>${m.role === 'user' ? 'Tu' : 'Asistent'}:</strong> ${esc(m.text)}</div>`).join('');
         document.getElementById('ai-messages').innerHTML = base + chat;
       }
 
       function renderSettings() {
-        document.getElementById('s-budget').value = state.profile.monthlyBudget;
-        document.getElementById('s-fx').value = state.profile.fxEurToRon ?? '';
         document.getElementById('s-kcal').value = state.profile.kcalTarget;
         document.getElementById('s-prot').value = state.profile.proteinTarget;
         document.getElementById('s-salt').value = state.profile.saltMax;
@@ -1107,7 +1171,7 @@
         renderAll();
       }
 
-      // Navigation & Quick Actions
+      // Inițializare & navigație
       document.getElementById('j-date').value = todayISO();
       document.getElementById('inc-date').value = todayISO();
       document.getElementById('exp-date').value = todayISO();
@@ -1118,7 +1182,7 @@
       document.getElementById('qa-gen-plan').addEventListener('click', () => { switchTab('shopping'); document.getElementById('sub-shop-gen').click(); });
       document.getElementById('qa-open-finance').addEventListener('click', () => switchTab('finance'));
 
-      // Shopping events
+      // Shopping
       const shopSub = m => ['list', 'gen', 'cmp'].forEach(k => { document.getElementById('sub-shop-' + k).classList.toggle('active', k === m); document.getElementById('panel-shop-' + k).classList.toggle('hidden', k !== m); });
       document.getElementById('sub-shop-list').addEventListener('click', () => shopSub('list'));
       document.getElementById('sub-shop-gen').addEventListener('click', () => shopSub('gen'));
@@ -1130,15 +1194,12 @@
 
       document.getElementById('list-form').addEventListener('submit', async e => {
         e.preventDefault();
-        const name = document.getElementById('l-name').value.trim(); if (!name) return toast('Introdu numele produsului.');
+        const name = document.getElementById('l-name').value.trim(); if (!name) return toast('Introdu denumirea produsului.');
         const editId = document.getElementById('l-edit-id').value;
         const payload = { name, store: document.getElementById('l-store').value, category: document.getElementById('l-cat').value, qty: Math.max(1, parseInt(document.getElementById('l-qty').value, 10) || 1), price: Math.max(0, parseFloat(document.getElementById('l-price').value) || 0) };
         if (editId) {
           const idx = state.shoppingList.findIndex(x => x.id === editId);
-          if (idx >= 0) {
-            state.shoppingList[idx] = Object.assign({}, state.shoppingList[idx], payload);
-            await syncShoppingItemToFinance(state.shoppingList[idx]);
-          }
+          if (idx >= 0) { state.shoppingList[idx] = Object.assign({}, state.shoppingList[idx], payload); await syncShoppingItemToFinance(state.shoppingList[idx]); }
           document.getElementById('l-edit-id').value = ''; document.getElementById('l-submit-btn').textContent = '+ Adaugă în listă';
         } else {
           state.shoppingList.unshift(Object.assign({ id: uid('sl'), checked: false }, payload));
@@ -1158,16 +1219,14 @@
           it.actualPrice = Math.max(0, parseFloat(pr) || 0); it.actualQty = Math.max(0, parseFloat(qv) || 0); it.checked = true; it.purchasedAt = todayISO();
           await syncShoppingItemToFinance(it);
         }
-        if (act === 'edit') {
-          document.getElementById('l-edit-id').value = it.id; document.getElementById('l-name').value = it.name; document.getElementById('l-store').value = it.store; document.getElementById('l-cat').value = it.category; document.getElementById('l-qty').value = it.qty; document.getElementById('l-price').value = it.price; document.getElementById('l-submit-btn').textContent = 'Salvează modificarea'; return;
-        }
+        if (act === 'edit') { document.getElementById('l-edit-id').value = it.id; document.getElementById('l-name').value = it.name; document.getElementById('l-store').value = it.store; document.getElementById('l-cat').value = it.category; document.getElementById('l-qty').value = it.qty; document.getElementById('l-price').value = it.price; document.getElementById('l-submit-btn').textContent = 'Salvează modificarea'; return; }
         if (act === 'inc') { it.qty++; if (it.checked) await syncShoppingItemToFinance(it); }
         if (act === 'dec' && it.qty > 1) { it.qty--; if (it.checked) await syncShoppingItemToFinance(it); }
         if (act === 'del') { reverseTxByRef('shop:' + it.id); state.shoppingList = state.shoppingList.filter(x => x.id !== it.id); }
         await saveState(); renderAll();
       });
 
-      // Catalog & Diary
+      // Catalog & Jurnal
       const catSub = m => ['local', 'online'].forEach(k => { document.getElementById('sub-cat-' + k).classList.toggle('active', k === m); document.getElementById('panel-cat-' + k).classList.toggle('hidden', k !== m); });
       document.getElementById('sub-cat-local').addEventListener('click', () => catSub('local'));
       document.getElementById('sub-cat-online').addEventListener('click', () => catSub('online'));
@@ -1176,7 +1235,7 @@
         const name = document.getElementById('c-name').value.trim(); if (!name) return toast('Introdu denumirea.');
         const editId = document.getElementById('c-edit-id').value;
         const payload = { name, brand: document.getElementById('c-brand').value.trim() || 'Generic', store: document.getElementById('c-store').value.trim() || '—', price: parseFloat(document.getElementById('c-price').value) || 0, kcal: parseFloat(document.getElementById('c-kcal').value) || 0, protein: parseFloat(document.getElementById('c-prot').value) || 0, carbs: parseFloat(document.getElementById('c-carbs').value) || 0, fat: parseFloat(document.getElementById('c-fat').value) || 0, salt: parseFloat(document.getElementById('c-salt').value) || 0 };
-        if (editId) { const idx = state.catalog.findIndex(x => x.id === editId); if (idx >= 0) state.catalog[idx] = Object.assign({}, state.catalog[idx], payload); document.getElementById('c-edit-id').value = ''; document.getElementById('c-submit-btn').textContent = '+ Salvează în Catalog'; }
+        if (editId) { const idx = state.catalog.findIndex(x => x.id === editId); if (idx >= 0) state.catalog[idx] = Object.assign({}, state.catalog[idx], payload); document.getElementById('c-edit-id').value = ''; document.getElementById('c-submit-btn').textContent = '+ Salvează în catalog'; }
         else state.catalog.unshift(Object.assign({ id: uid('cat') }, payload));
         await saveState(); e.target.reset(); renderAll();
       });
@@ -1201,7 +1260,7 @@
           box.innerHTML = prods.length ? prods.map(p => { const n = p.nutriments || {}, item = { name: p.product_name, brand: p.brands || '—', kcal: Number(n['energy-kcal_100g'] || 0), protein: Number(n.proteins_100g || 0), carbs: Number(n.carbohydrates_100g || 0), fat: Number(n.fat_100g || 0), salt: Number(n.salt_100g || 0) }; return `<div class="list-item"><div class="item-row"><div class="item-main"><div class="item-name">${esc(item.name)}</div><div class="item-meta">${esc(item.brand)} • ${r1(item.kcal)} kcal</div></div><button type="button" class="btn btn-primary btn-sm" data-off='${esc(JSON.stringify(item))}'>+ Salvează</button></div></div>`; }).join('') : '<div class="card empty-box">Niciun rezultat.</div>';
         } catch { box.innerHTML = '<div class="card empty-box">Eroare de conexiune.</div>'; }
       });
-      document.getElementById('off-results-container').addEventListener('click', async e => { const btn = e.target.closest('button[data-off]'); if (!btn) return; state.catalog.unshift(Object.assign({ id: uid('off'), store: 'Online', price: 0 }, JSON.parse(btn.dataset.off))); await saveState(); renderAll(); toast('Salvat în Catalog.'); });
+      document.getElementById('off-results-container').addEventListener('click', async e => { const btn = e.target.closest('button[data-off]'); if (!btn) return; state.catalog.unshift(Object.assign({ id: uid('off'), store: 'Online', price: 0 }, JSON.parse(btn.dataset.off))); await saveState(); renderAll(); toast('Salvat în catalog.'); });
 
       document.getElementById('j-date').addEventListener('change', renderDiary);
       document.getElementById('journal-form').addEventListener('submit', async e => {
@@ -1209,46 +1268,43 @@
         const g = Math.max(1, parseFloat(document.getElementById('j-qty').value) || 100), dStr = document.getElementById('j-date').value || todayISO();
         if (!state.journal[dStr]) state.journal[dStr] = [];
         state.journal[dStr].unshift({ id: uid('j'), name: c.name, meal: document.getElementById('j-meal').value, grams: g, kcal: r1((c.kcal * g) / 100), protein: r1((c.protein * g) / 100), carbs: r1((c.carbs * g) / 100), fat: r1((c.fat * g) / 100) });
-        await saveState(); renderAll(); toast('Adăugat în jurnal (nu creează tranzacție).');
+        await saveState(); renderAll(); toast('Adăugat în jurnal (fără tranzacție).');
       });
       document.getElementById('journal-container').addEventListener('click', async e => { const btn = e.target.closest('button[data-jact="del"]'); if (!btn) return; const dStr = document.getElementById('j-date').value || todayISO(); state.journal[dStr] = (state.journal[dStr] || []).filter(x => x.id !== btn.closest('.list-item').dataset.id); await saveState(); renderAll(); });
 
-      // Finance events
+      // Finanțe
       document.querySelectorAll('#fin-tabs .chip').forEach(b => b.addEventListener('click', () => {
         finSub = b.dataset.fsub;
         document.querySelectorAll('#fin-tabs .chip').forEach(x => x.classList.toggle('active', x === b));
-        ['overview', 'transactions', 'income', 'expenses', 'debts', 'savings', 'budgets', 'forecast', 'payday', 'insights'].forEach(k => document.getElementById('fpanel-' + k).classList.toggle('hidden', k !== finSub));
+        ['overview', 'weeks', 'monthly', 'transactions', 'income', 'expenses', 'debts', 'savings', 'budgets', 'forecast', 'payday', 'insights'].forEach(k => document.getElementById('fpanel-' + k).classList.toggle('hidden', k !== finSub));
         renderFinance();
       }));
-      document.getElementById('fin-period').addEventListener('change', renderFinance);
-      document.getElementById('ftx-type').addEventListener('change', renderFinance);
-      document.getElementById('ftx-curr').addEventListener('change', renderFinance);
-
-      document.getElementById('btn-skip-setup').addEventListener('click', async () => { state.finance.setupCompleted = true; await saveState(); renderFinance(); });
-      document.getElementById('btn-save-setup').addEventListener('click', async () => {
-        const ron = parseFloat(document.getElementById('init-ron').value) || 0, eur = parseFloat(document.getElementById('init-eur').value) || 0;
-        const fx = parseFloat(document.getElementById('init-fx').value);
-        if (fx > 0) state.profile.fxEurToRon = fx;
-        state.profile.monthlyBudget = parseFloat(document.getElementById('init-budget').value) || state.profile.monthlyBudget;
-        state.finance.openingBalances.RON = ron; state.finance.openingBalances.EUR = eur;
-        state.finance.openingBalances.history.push({ date: todayISO(), RON: ron, EUR: eur });
-        state.finance.setupCompleted = true;
-        await saveState(); renderAll(); toast('Solduri inițiale salvate.');
+      document.getElementById('btn-edit-opening').addEventListener('click', async () => {
+        const v = prompt('Sold inițial disponibil (€):', String(state.finance.openingBalance || 0)); if (v === null) return;
+        const n = parseFloat(v); if (!Number.isFinite(n)) return toast('Valoare invalidă.');
+        state.finance.openingBalance = n; await saveState(); renderAll(); toast('Sold inițial actualizat.');
       });
+      document.getElementById('fw-anchor').addEventListener('change', async e => { state.finance.weekAnchorDate = e.target.value || todayISO(); state.finance.weekOffset = 0; await saveState(); renderAll(); });
+      document.getElementById('btn-fw-prev').addEventListener('click', () => { state.finance.weekOffset = (state.finance.weekOffset || 0) - 1; renderFinance(); });
+      document.getElementById('btn-fw-curr').addEventListener('click', () => { state.finance.weekOffset = 0; renderFinance(); });
+      document.getElementById('btn-fw-next').addEventListener('click', () => { state.finance.weekOffset = (state.finance.weekOffset || 0) + 1; renderFinance(); });
+      document.getElementById('fm-month').addEventListener('change', renderFinance);
+      document.getElementById('ftx-type').addEventListener('change', renderFinance);
+      document.getElementById('ftx-source').addEventListener('change', renderFinance);
 
       document.getElementById('inc-form').addEventListener('submit', async e => {
         e.preventDefault();
         const title = document.getElementById('inc-title').value.trim(), amt = parseFloat(document.getElementById('inc-amt').value);
-        if (!title || !(amt > 0)) return toast('Completează titlul și suma.');
-        upsertTx({ refKey: uid('inc'), type: 'income', title, amount: amt, currency: document.getElementById('inc-curr').value, category: document.getElementById('inc-cat').value, date: document.getElementById('inc-date').value || todayISO(), source: 'Manual', sourceName: document.getElementById('inc-src').value.trim() });
+        if (!title || !(amt > 0)) return toast('Completează descrierea și suma.');
+        upsertTx({ refKey: uid('inc'), type: 'income', title, amount: amt, category: document.getElementById('inc-cat').value, date: document.getElementById('inc-date').value || todayISO(), source: 'Manual', sourceName: document.getElementById('inc-src').value.trim() });
         await saveState(); e.target.reset(); document.getElementById('inc-date').value = todayISO(); renderAll(); toast('Venit înregistrat.');
       });
 
       document.getElementById('exp-form').addEventListener('submit', async e => {
         e.preventDefault();
         const title = document.getElementById('exp-title').value.trim(), amt = parseFloat(document.getElementById('exp-amt').value);
-        if (!title || !(amt > 0)) return toast('Completează titlul și suma.');
-        upsertTx({ refKey: uid('exp'), type: 'expense', title, amount: amt, currency: document.getElementById('exp-curr').value, category: document.getElementById('exp-cat').value, date: document.getElementById('exp-date').value || todayISO(), source: 'Manual' });
+        if (!title || !(amt > 0)) return toast('Completează descrierea și suma.');
+        upsertTx({ refKey: uid('exp'), type: 'expense', title, amount: amt, category: document.getElementById('exp-cat').value, date: document.getElementById('exp-date').value || todayISO(), source: 'Manual' });
         await saveState(); e.target.reset(); document.getElementById('exp-date').value = todayISO(); renderAll(); toast('Cheltuială înregistrată.');
       });
 
@@ -1264,50 +1320,47 @@
         e.preventDefault();
         const cred = document.getElementById('d-cred').value.trim(), amt = parseFloat(document.getElementById('d-amt').value);
         if (!cred || !(amt > 0)) return toast('Completează creditorul și suma.');
-        state.finance.debts.unshift({ id: uid('debt'), creditor: cred, originalAmount: amt, remainingAmount: amt, currency: document.getElementById('d-curr').value, createdAt: todayISO(), status: 'active' });
+        state.finance.debts.unshift({ id: uid('debt'), creditor: cred, originalAmount: amt, remainingAmount: amt, createdAt: todayISO(), status: 'active' });
         await saveState(); e.target.reset(); renderFinance(); toast('Datorie adăugată.');
       });
 
       document.getElementById('debt-list').addEventListener('click', async e => {
         const btn = e.target.closest('button[data-dact]'); if (!btn) return;
         const d = state.finance.debts.find(x => x.id === btn.closest('.list-item').dataset.did); if (!d) return;
-        const act = btn.dataset.dact;
         let pay = d.remainingAmount;
-        if (act === 'pay-part') { const v = prompt(`Sumă plată (${d.currency}), rămas ${d.remainingAmount}:`); if (v === null) return; pay = Math.min(d.remainingAmount, Math.max(0, parseFloat(v) || 0)); }
+        if (btn.dataset.dact === 'pay-part') { const v = prompt(`Sumă plată (€), rămas ${d.remainingAmount}:`); if (v === null) return; pay = Math.min(d.remainingAmount, Math.max(0, parseFloat(v) || 0)); }
         if (!(pay > 0)) return;
         d.remainingAmount = Math.max(0, Math.round((d.remainingAmount - pay) * 100) / 100);
         if (d.remainingAmount === 0) d.status = 'paid';
         const payId = uid('dp');
-        state.finance.debtPayments.unshift({ id: payId, debtId: d.id, amount: pay, currency: d.currency, date: todayISO() });
-        upsertTx({ refKey: 'debt-pay:' + payId, type: 'expense', title: `Plată datorie — ${d.creditor}`, amount: pay, currency: d.currency, category: 'Debt payments', date: todayISO(), source: 'Debt Manager', sourceId: d.id });
-        await saveState(); renderAll(); toast('Plată înregistrată.');
+        state.finance.debtPayments.unshift({ id: payId, debtId: d.id, amount: pay, date: todayISO() });
+        upsertTx({ refKey: 'debt-pay:' + payId, type: 'expense', title: `Plată datorie — ${d.creditor}`, amount: pay, category: 'Rate și datorii', date: todayISO(), source: 'Debt Manager', sourceId: d.id });
+        await saveState(); renderAll(); toast('Plată datorie înregistrată.');
       });
 
       document.getElementById('sav-form').addEventListener('submit', async e => {
         e.preventDefault();
         const name = document.getElementById('sv-name').value.trim(); if (!name) return;
-        state.finance.savingsGoals.push({ id: uid('sg'), name, targetAmount: parseFloat(document.getElementById('sv-target').value) || null, currentAmount: 0, currency: document.getElementById('sv-curr').value, priority: 3, status: 'active', history: [] });
+        state.finance.savingsGoals.push({ id: uid('sg'), name, targetAmount: parseFloat(document.getElementById('sv-target').value) || null, currentAmount: 0, priority: parseInt(document.getElementById('sv-prio').value, 10) || 4, kind: 'personal', status: 'active' });
         await saveState(); e.target.reset(); renderFinance(); toast('Obiectiv creat.');
       });
 
       document.getElementById('sav-list').addEventListener('click', async e => {
         const btn = e.target.closest('button[data-gact]'); if (!btn) return;
         const g = state.finance.savingsGoals.find(x => x.id === btn.closest('.list-item').dataset.gid); if (!g) return;
-        const bal = computeBalances(), act = btn.dataset.gact;
-        const v = parseFloat(prompt(act === 'add' ? `Contribuție (${g.currency}):` : `Retragere (${g.currency}):`) || '0');
+        const avail = computeAvailableBalance(), act = btn.dataset.gact;
+        const v = parseFloat(prompt(act === 'add' ? 'Transfer către obiectiv (€):' : 'Retragere din obiectiv (€):') || '0');
         if (!(v > 0)) return;
         if (act === 'add') {
-          if (bal.avail[g.currency] < v) return toast('Sold disponibil insuficient.');
+          if (avail < v) return toast('Sold disponibil insuficient.');
           g.currentAmount += v;
-          state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'contribution', amount: v, currency: g.currency, date: todayISO() });
-          upsertTx({ refKey: uid('sav-in'), type: 'expense', title: `Transfer economii: ${g.name}`, amount: v, currency: g.currency, category: 'Other', date: todayISO(), source: 'Savings', notes: 'Transfer intern (fără dublare net worth)' });
+          state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'contribution', amount: v, date: todayISO() });
         } else {
           if (g.currentAmount < v) return toast('Sold insuficient în obiectiv.');
           g.currentAmount -= v;
-          state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'withdrawal', amount: v, currency: g.currency, date: todayISO() });
-          upsertTx({ refKey: uid('sav-out'), type: 'income', title: `Retragere economii: ${g.name}`, amount: v, currency: g.currency, category: 'Other income', date: todayISO(), source: 'Savings' });
+          state.finance.savingsTransfers.unshift({ id: uid('st'), goalId: g.id, type: 'withdrawal', amount: v, date: todayISO() });
         }
-        await saveState(); renderAll(); toast('Transfer contabilizat.');
+        await saveState(); renderAll(); toast('Transfer intern înregistrat.');
       });
 
       document.getElementById('bud-form').addEventListener('submit', async e => {
@@ -1315,9 +1368,16 @@
         const cat = document.getElementById('b-cat').value, amt = parseFloat(document.getElementById('b-amt').value);
         if (!(amt > 0)) return;
         const ex = state.finance.budgets.find(b => b.category === cat);
-        if (ex) ex.amountEUR = amt; else state.finance.budgets.push({ id: uid('b'), category: cat, amountEUR: amt, period: 'monthly', rollover: false });
+        if (ex) ex.amount = amt; else state.finance.budgets.push({ id: uid('b'), category: cat, amount: amt });
         if (cat === 'Total') state.profile.monthlyBudget = amt;
         await saveState(); renderAll(); toast('Buget salvat.');
+      });
+
+      document.getElementById('btn-add-cat').addEventListener('click', async () => {
+        const nm = document.getElementById('new-cat-name').value.trim(); if (!nm) return;
+        if (!state.finance.expenseCategories.includes(nm)) state.finance.expenseCategories.push(nm);
+        document.getElementById('new-cat-name').value = '';
+        await saveState(); renderFinance(); toast('Categorie adăugată.');
       });
 
       document.getElementById('fc-scen').addEventListener('change', e => {
@@ -1332,43 +1392,46 @@
         const wkInc = parseFloat(document.getElementById('fc-inc').value) || 0;
         const moExp = parseFloat(document.getElementById('fc-exp').value) || 0;
         const delayWk = parseInt(document.getElementById('fc-delay').value, 10) || 0;
-        const debtPayRON = parseFloat(document.getElementById('fc-debt-pay').value) || 0;
-        const totalWeeks = months * 4.33;
-        const paidWeeks = Math.max(0, totalWeeks - delayWk);
+        const debtPay = parseFloat(document.getElementById('fc-debt-pay').value) || 0;
+        const paidWeeks = Math.max(0, months * 4.33 - delayWk);
         const estInc = paidWeeks * wkInc, estExp = months * moExp, net = estInc - estExp;
-        const debtRON = state.finance.debts.filter(d => d.currency === 'RON').reduce((s, d) => s + d.remainingAmount, 0);
-        const estDebtRem = Math.max(0, debtRON - months * debtPayRON);
-        document.getElementById('fc-out').innerHTML = `<div class="callout"><strong>Estimare (${months} luni, fără modificarea datelor):</strong><br>Venit estimat: <strong>${fmtMoney(estInc, 'EUR')}</strong> • Cheltuieli estimate: <strong>${fmtMoney(estExp, 'EUR')}</strong> • Cash flow net: <strong>${fmtMoney(net, 'EUR')}</strong><br>Datorii RON estimate rămase: <strong>${fmtMoney(estDebtRem, 'RON')}</strong>.</div>`;
+        const debtRem = state.finance.debts.reduce((s, d) => s + (Number(d.remainingAmount) || 0), 0);
+        const estDebtRem = Math.max(0, debtRem - months * debtPay);
+        const debtMonths = debtPay > 0 ? Math.ceil(debtRem / debtPay) : null;
+        const ef = state.finance.savingsGoals.find(g => g.kind === 'emergency') || { currentAmount: 0, targetAmount: 3000 };
+        const efNeed = Math.max(0, (ef.targetAmount || 3000) - (ef.currentAmount || 0));
+        const monthlySurplus = Math.max(0, (wkInc * 4.33) - moExp - debtPay);
+        const efMonths = monthlySurplus > 0 ? Math.ceil(efNeed / monthlySurplus) : null;
+        document.getElementById('fc-out').innerHTML = `<div class="callout"><strong>Estimare (${months} luni, fără modificarea datelor):</strong><br>Venit estimat: <strong>${fmtEUR(estInc)}</strong> • Cheltuieli: <strong>${fmtEUR(estExp)}</strong> • Flux net: <strong>${fmtEUR(net)}</strong><br>Datorii estimate rămase: <strong>${fmtEUR(estDebtRem)}</strong>${debtMonths !== null ? ` (~${debtMonths} luni)` : ''}<br>Fond urgență 3.000 €: ${efNeed === 0 ? 'atins' : (efMonths !== null ? `~${efMonths} luni` : 'estimare incompletă')}.</div>`;
       });
 
       document.getElementById('btn-pd-run').addEventListener('click', () => {
         const pd = document.getElementById('pd-date').value, out = document.getElementById('pd-out');
         if (!pd) { out.innerHTML = '<div class="callout warn">Configurează data următorului salariu.</div>'; return; }
-        const days = Math.max(1, Math.ceil((new Date(pd + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 86400000));
-        const bal = computeBalances().avail.EUR, res = parseFloat(document.getElementById('pd-res').value) || 0, mand = parseFloat(document.getElementById('pd-mand').value) || 0;
-        const safe = Math.max(0, bal - res - mand);
-        out.innerHTML = `<div class="callout ok">Zile până la salariu: <strong>${days}</strong> • Disponibil sigur: <strong>${fmtMoney(safe, 'EUR')}</strong> • Limită zilnică: <strong>${fmtMoney(safe / days, 'EUR')}</strong>.</div>`;
+        const days = Math.max(1, diffDaysISO(pd, todayISO()));
+        const avail = computeAvailableBalance(), res = parseFloat(document.getElementById('pd-res').value) || 0, mand = parseFloat(document.getElementById('pd-mand').value) || 0;
+        const safe = Math.max(0, avail - res - mand);
+        out.innerHTML = `<div class="callout ok">Zile până la salariu: <strong>${days}</strong> • Disponibil sigur: <strong>${fmtEUR(safe)}</strong> • Limită zilnică: <strong>${fmtEUR(safe / days)}</strong>.</div>`;
       });
 
-      // Assistant & Backup
+      // Asistent & Backup
       document.getElementById('ai-chat-form').addEventListener('submit', async e => {
         e.preventDefault(); const inp = document.getElementById('ai-input'), txt = inp.value.trim(); if (!txt) return;
-        const bal = computeBalances(), t = getTotals(todayISO());
-        const reply = `Disponibil: ${fmtMoney(bal.avail.EUR, 'EUR')} / ${fmtMoney(bal.avail.RON, 'RON')} • Economii EUR: ${fmtMoney(bal.saved.EUR, 'EUR')} • Azi: ${t.kcal} kcal.`;
+        const avail = computeAvailableBalance(), t = getTotals(todayISO()), debtRem = state.finance.debts.reduce((s, d) => s + d.remainingAmount, 0);
+        const reply = `Disponibil: ${fmtEUR(avail)} • Datorii: ${fmtEUR(debtRem)} • Azi: ${t.kcal} kcal.`;
         state.chatLog = (state.chatLog || []).concat([{ role: 'user', text: txt }, { role: 'assistant', text: reply }]).slice(-12);
         inp.value = ''; await saveState(); renderAssistant();
       });
 
       document.getElementById('settings-form').addEventListener('submit', async e => {
         e.preventDefault();
-        const fx = parseFloat(document.getElementById('s-fx').value);
-        state.profile = Object.assign({}, state.profile, { monthlyBudget: parseFloat(document.getElementById('s-budget').value) || 360, fxEurToRon: fx > 0 ? fx : null, kcalTarget: parseInt(document.getElementById('s-kcal').value, 10) || 2300, proteinTarget: parseInt(document.getElementById('s-prot').value, 10) || 135, saltMax: parseFloat(document.getElementById('s-salt').value) || 6 });
+        state.profile = Object.assign({}, state.profile, { kcalTarget: parseInt(document.getElementById('s-kcal').value, 10) || 2300, proteinTarget: parseInt(document.getElementById('s-prot').value, 10) || 135, saltMax: parseFloat(document.getElementById('s-salt').value) || 6 });
         await saveState(); renderAll(); toast('Setări salvate.');
       });
 
       document.getElementById('btn-export').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString() }), null, 2)], { type: 'application/json' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-assistant-finance-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup JSON exportat.');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-assistant-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup JSON exportat.');
       });
 
       const fImp = document.getElementById('file-import'), pv = document.getElementById('backup-preview');
@@ -1383,10 +1446,10 @@
             pendingBackup = d;
             const txCount = d.finance && Array.isArray(d.finance.transactions) ? d.finance.transactions.length : 0;
             pv.className = 'callout';
-            pv.innerHTML = `<strong>Preview backup:</strong> ${d.catalog.length} produse catalog, ${d.shoppingList.length} listă, ${txCount} tranzacții Finance.<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btn-confirm-restore">Confirmă restaurarea</button>`;
+            pv.innerHTML = `<strong>Previzualizare backup:</strong> ${d.catalog.length} catalog, ${d.shoppingList.length} listă, ${txCount} tranzacții.<br><button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btn-confirm-restore">Confirmă restaurarea</button>`;
             document.getElementById('btn-confirm-restore').addEventListener('click', async () => {
               state = Object.assign(defaultState(), pendingBackup, { profile: Object.assign(defaultState().profile, pendingBackup.profile || {}) });
-              ensureFinanceState(); pendingBackup = null; pv.className = 'hidden';
+              quarantineLegacyRON(pendingBackup); ensureFinanceState(); pendingBackup = null; pv.className = 'hidden';
               await saveState(); renderAll(); toast('Backup restaurat.');
             });
           } catch (err) { toast('Eroare backup: ' + err.message); }
