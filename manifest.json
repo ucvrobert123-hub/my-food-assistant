@@ -1,24 +1,19 @@
 {
-  "name": "My Food Assistant",
-  "short_name": "FoodAssist",
-  "description": "Asistent personal offline-first pentru nutriție, cumpărături, buget și cercetare alimentară.",
-  "start_url": "./index.html",
+  "name": "My Assistant",
+  "short_name": "My Assistant",
+  "description": "Personal Life Management — buget, cumpărături, catalog, jurnal și Zero Cooking Generator.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#090c10",
-  "theme_color": "#090c10",
   "orientation": "portrait-primary",
+  "background_color": "#0B0E13",
+  "theme_color": "#0B0E13",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23090c10'/%3E%3Ccircle cx='96' cy='96' r='62' fill='%2310b981' opacity='0.14'/%3E%3Cpath d='M96 44c-24 0-42 18-42 42 0 30 42 64 42 64s42-34 42-64c0-24-18-42-42-42zm0 58a16 16 0 1 1 0-32 16 16 0 0 1 0 32z' fill='%2310b981'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23141A23'/%3E%3Crect x='24' y='24' width='144' height='144' rx='30' fill='%234C8DFF' fill-opacity='0.16' stroke='%234C8DFF' stroke-width='6'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-size='68' font-weight='800' fill='%23F3F6FA'%3EMA%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23090c10'/%3E%3Ccircle cx='256' cy='256' r='165' fill='%2310b981' opacity='0.14'/%3E%3Cpath d='M256 120c-62 0-112 48-112 112 0 80 112 170 112 170s112-90 112-170c0-64-50-112-112-112zm0 152a40 40 0 1 1 0-80 40 40 0 0 1 0 80z' fill='%2310b981'/%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
