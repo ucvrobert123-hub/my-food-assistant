@@ -1,7 +1,7 @@
 {
   "name": "My Assistant",
   "short_name": "My Assistant",
-  "description": "Personal Life Management — buget, cumpărături, catalog, jurnal și Zero Cooking Generator.",
+  "description": "Personal Life Management — buget, cumpărături, catalog, jurnal, Zero Cooking Generator și Finance 1.0.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
