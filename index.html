@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#090c10">
+  <meta name="description" content="My Food Assistant — aplicație locală pentru nutriție, cumpărături, buget și Zero Cooking Generator pentru Olanda.">
+  <link rel="manifest" href="manifest.json">
+  <title>My Food Assistant — v1.1 (Zero Cooking)</title>
+  <style>
+    :root {
+      --bg: #090c10;
+      --bg-2: #0f131a;
+      --surface: #141922;
+      --surface-2: #1b2230;
+      --border: #232c3d;
+      --text: #f3f6fa;
+      --muted: #8a99b2;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-dark: #059669;
+      --info: #38bdf8;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-h: 68px;
+      --sidebar-w: 240px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    body { padding-bottom: calc(var(--nav-h) + 18px); }
+
+    header {
+      position: sticky; top: 0; z-index: 35;
+      background: rgba(9, 12, 16, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    header h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    .badge-ver {
+      font-size: 0.7rem; background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3); padding: 3px 9px; border-radius: 99px; font-weight: 600;
+    }
+
+    main { padding: 14px; max-width: 720px; margin: 0 auto; }
+
+    .screen { display: none; animation: fadeUp 0.18s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--nav-h);
+      background: rgba(15, 19, 26, 0.98); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
+    }
+
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-size: 0.67rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; cursor: pointer; padding: 4px 2px; transition: color 0.15s ease;
+    }
+    .nav-btn .ico { font-size: 1.18rem; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+
+    @media (min-width: 960px) {
+      body { padding-bottom: 24px; padding-left: var(--sidebar-w); }
+      header { padding: 14px 28px; }
+      main { max-width: 1120px; padding: 22px 28px; }
+      nav {
+        position: fixed; top: 0; left: 0; bottom: 0; right: auto;
+        width: var(--sidebar-w); height: 100vh;
+        display: flex; flex-direction: column; justify-content: flex-start;
+        padding: 72px 12px 20px; gap: 6px;
+        border-top: none; border-right: 1px solid var(--border);
+        background: var(--bg-2); z-index: 30;
+      }
+      header { z-index: 50; margin-left: calc(-1 * var(--sidebar-w)); padding-left: 24px; }
+      .nav-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.9rem; width: 100%; }
+      .nav-btn.active { background: var(--accent-soft); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+    .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .kpi-compact { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; text-align: center; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 1.24rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-compact .kpi-value { font-size: 1.02rem; }
+    .kpi-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    .progress-wrap { margin-top: 10px; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .progress-bar { width: 100%; height: 9px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.25s ease; }
+    .progress-fill.info { background: var(--info); }
+    .progress-fill.warn { background: var(--warn); }
+    .progress-fill.danger { background: var(--danger); }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%; min-height: 44px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 12px; font-size: 0.94rem; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; width: 100%; padding: 10px 14px;
+      border-radius: var(--radius-sm); border: 1px solid transparent;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 10px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { min-height: 34px; width: auto; padding: 5px 10px; font-size: 0.8rem; margin-top: 0; }
+
+    .filter-row { display: flex; gap: 7px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      min-height: 36px; padding: 6px 13px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 0.79rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    .item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .item.checked { opacity: 0.68; border-color: var(--accent-dark); }
+    .item-top { display: flex; align-items: flex-start; gap: 10px; }
+    .item-thumb { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--bg-2); border: 1px solid var(--border); flex-shrink: 0; }
+    .check-btn {
+      min-width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--muted);
+      background: transparent; color: #052e16; font-weight: 900; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; margin-top: 2px;
+    }
+    .item.checked .check-btn { background: var(--accent); border-color: var(--accent); }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-weight: 600; font-size: 0.95rem; word-break: break-word; }
+    .item.checked .item-name { text-decoration: line-through; }
+    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .item-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; gap: 8px; flex-wrap: wrap; }
+
+    .macro-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; font-size: 0.72rem; }
+    .macro-pill { background: var(--bg-2); color: var(--text); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--border); }
+
+    .tag { display: inline-block; font-size: 0.65rem; padding: 1px 6px; border-radius: 4px; margin-left: 4px; font-weight: 600; vertical-align: middle; }
+    .tag-ver { background: rgba(16,185,129,0.16); color: var(--accent); }
+    .tag-man { background: rgba(56,189,248,0.16); color: var(--info); }
+    .tag-est { background: rgba(245,158,11,0.18); color: var(--warn); }
+
+    .note-box { background: rgba(56,189,248,0.09); border: 1px solid rgba(56,189,248,0.28); color: #bae6fd; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.8rem; margin-bottom: 12px; }
+    .warn-box { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.32); color: #fde68a; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.8rem; margin-bottom: 12px; }
+
+    .meal-row { border-left: 3px solid var(--accent); padding-left: 10px; margin: 8px 0; }
+    .meal-title { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 22px 12px; font-size: 0.88rem; }
+
+    #toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + 14px); transform: translateX(-50%);
+      background: #0b0f16; color: var(--text); border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 99px; font-size: 0.84rem; z-index: 80;
+      display: none; max-width: 90%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    }
+
+    .text-accent { color: var(--accent); }
+    .text-warn { color: var(--warn); }
+    .text-muted { color: var(--muted); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>My Food Assistant</h1>
+    </div>
+    <span class="badge-ver">v1.1 • Zero Cooking</span>
+  </header>
+
+  <nav>
+    <button type="button" class="nav-btn active" data-tab="dashboard"><span class="ico">📊</span><span>Dashboard</span></button>
+    <button type="button" class="nav-btn" data-tab="list"><span class="ico">🛒</span><span>Cumpărături</span></button>
+    <button type="button" class="nav-btn" data-tab="catalog"><span class="ico">📚</span><span>Catalog</span></button>
+    <button type="button" class="nav-btn" data-tab="journal"><span class="ico">🍽️</span><span>Jurnal</span></button>
+    <button type="button" class="nav-btn" data-tab="ai"><span class="ico">🤖</span><span>AI</span></button>
+  </nav>
+
+  <main>
+    <!-- 1. DASHBOARD -->
+    <section id="screen-dashboard" class="screen active">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Calorii azi (Jurnal)</div>
+          <div class="kpi-value text-accent" id="d-kcal-val">0</div>
+          <div class="kpi-sub" id="d-kcal-rem">Rămase: 2.300 kcal</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Buget lunar rămas</div>
+          <div class="kpi-value" id="d-budget-rem">€360,00</div>
+          <div class="kpi-sub" id="d-budget-spent">Cheltuit: €0,00</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Nutriție zilnică</span>
+            <span class="text-muted" style="font-size:0.78rem;" id="d-today-label">—</span>
+          </div>
+          <div class="progress-wrap" style="margin-top:0;">
+            <div class="progress-head"><span>Calorii</span><span id="d-bar-kcal-txt">0 / 2300 kcal</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="d-bar-kcal" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Proteine</span><span id="d-bar-prot-txt">0 / 135 g</span></div>
+            <div class="progress-bar"><div class="progress-fill info" id="d-bar-prot" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Carbohidrați</span><span id="d-bar-carbs-txt">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill warn" id="d-bar-carbs" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Grăsimi</span><span id="d-bar-fat-txt">0 g</span></div>
+            <div class="progress-bar"><div class="progress-fill warn" id="d-bar-fat" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Fibre</span><span id="d-bar-fiber-txt">0 / 30 g</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="d-bar-fiber" style="width:0%"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span>Sare</span><span id="d-bar-salt-txt">0 / 6 g</span></div>
+            <div class="progress-bar"><div class="progress-fill danger" id="d-bar-salt" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title"><span>Buget & Cumpărături</span></div>
+            <div class="progress-wrap" style="margin-top:0;">
+              <div class="progress-head"><span>Cheltuit vs. Buget lunar</span><span id="d-budget-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="d-bar-budget" style="width:0%"></div></div>
+            </div>
+            <div class="kpi-grid-3" style="margin-top:12px;">
+              <div class="kpi-compact">
+                <div class="kpi-label">În listă</div>
+                <div class="kpi-value" id="d-list-count">0</div>
+              </div>
+              <div class="kpi-compact">
+                <div class="kpi-label">Bifate</div>
+                <div class="kpi-value text-accent" id="d-list-done">0</div>
+              </div>
+              <div class="kpi-compact">
+                <div class="kpi-label">Est. listă</div>
+                <div class="kpi-value" id="d-list-est">€0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Rezumat & Alerte</span></div>
+            <div id="d-alerts" class="text-muted" style="font-size:0.84rem;">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CUMPĂRĂTURI + ZERO COOKING GENERATOR -->
+    <section id="screen-list" class="screen">
+      <div class="filter-row">
+        <button type="button" class="chip active" id="subtab-list-my">Lista Mea</button>
+        <button type="button" class="chip" id="subtab-list-gen">⚡ Zero Cooking Generator</button>
+        <button type="button" class="chip" id="subtab-list-cmp">Comparare Magazine</button>
+      </div>
+
+      <div id="panel-list-my">
+        <div class="card">
+          <div class="card-title"><span>Adaugă în lista de cumpărături</span></div>
+          <form id="list-form" novalidate>
+            <label for="l-name">Nume produs *</label>
+            <input type="text" id="l-name" placeholder="ex: Jumbo Skyr Naturel 1kg" required>
+            <div class="form-row">
+              <div>
+                <label for="l-store">Magazin</label>
+                <select id="l-store">
+                  <option value="Lidl NL">Lidl NL</option>
+                  <option value="Jumbo NL">Jumbo NL</option>
+                  <option value="Aldi NL">Aldi NL</option>
+                  <option value="Albert Heijn">Albert Heijn</option>
+                  <option value="Altul">Altul</option>
+                </select>
+              </div>
+              <div>
+                <label for="l-cat">Categorie</label>
+                <select id="l-cat">
+                  <option value="Lactate & Proteine">Lactate & Proteine</option>
+                  <option value="Mese complete">Mese complete</option>
+                  <option value="Carbohidrați">Carbohidrați</option>
+                  <option value="Grăsimi & Nuci">Grăsimi & Nuci</option>
+                  <option value="Legume & Fructe">Legume & Fructe</option>
+                  <option value="Conserve">Conserve</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div><label for="l-qty">Cantitate *</label><input type="number" id="l-qty" min="1" step="1" value="1"></div>
+              <div><label for="l-price">Preț unitar (€) *</label><input type="number" id="l-price" min="0" step="0.01" placeholder="0.00"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Adaugă în listă</button>
+          </form>
+        </div>
+
+        <div class="filter-row" id="list-filters">
+          <button type="button" class="chip active" data-f="all">Toate</button>
+          <button type="button" class="chip" data-f="todo">De cumpărat</button>
+          <button type="button" class="chip" data-f="done">Cumpărate</button>
+        </div>
+
+        <div id="list-container"></div>
+      </div>
+
+      <div id="panel-list-gen" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>⚡ Zero Cooking Generator (Olanda)</span>
+            <span class="tag tag-est">Prețuri orientative</span>
+          </div>
+
+          <label style="margin-top:2px;">Mod de cumpărături</label>
+          <div class="filter-row" style="margin-bottom:6px;">
+            <button type="button" class="chip active" id="gen-mode-single">Un singur magazin (Implicit)</button>
+            <button type="button" class="chip" id="gen-mode-multi">Comparare magazine</button>
+          </div>
+
+          <div id="gen-single-store-wrap">
+            <label for="gen-store">Alege magazinul (100% din listă va fi de aici)</label>
+            <select id="gen-store">
+              <option value="Lidl NL">Lidl Netherlands</option>
+              <option value="Jumbo NL">Jumbo</option>
+              <option value="Aldi NL">Aldi Netherlands</option>
+              <option value="Albert Heijn">Albert Heijn</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="gen-days">Durată</label>
+              <select id="gen-days">
+                <option value="1">1 zi</option>
+                <option value="3">3 zile</option>
+                <option value="5">5 zile</option>
+                <option value="7" selected>7 zile</option>
+              </select>
+            </div>
+            <div>
+              <label for="gen-budget">Buget total (€)</label>
+              <input type="number" id="gen-budget" min="5" step="1" value="50">
+            </div>
+          </div>
+
+          <div class="filter-row" style="margin-top:8px; margin-bottom:2px;">
+            <button type="button" class="chip" data-gbud="15">15 €</button>
+            <button type="button" class="chip" data-gbud="25">25 €</button>
+            <button type="button" class="chip" data-gbud="35">35 €</button>
+            <button type="button" class="chip" data-gbud="50">50 €</button>
+            <button type="button" class="chip" data-gbud="70">70 €</button>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="gen-kcal">Obiectiv kcal / zi</label>
+              <select id="gen-kcal">
+                <option value="1700">1.700 kcal</option>
+                <option value="1800">1.800 kcal</option>
+                <option value="2000">2.000 kcal</option>
+                <option value="2200">2.200 kcal</option>
+                <option value="2300" selected>2.300 kcal</option>
+                <option value="custom">Personalizat...</option>
+              </select>
+              <input type="number" id="gen-kcal-custom" class="hidden" placeholder="ex: 2150" style="margin-top:6px;">
+            </div>
+            <div>
+              <label for="gen-prot">Obiectiv proteine / zi (g)</label>
+              <select id="gen-prot">
+                <option value="100">100 g</option>
+                <option value="120">120 g</option>
+                <option value="135" selected>135 g</option>
+                <option value="150">150 g</option>
+                <option value="custom">Personalizat...</option>
+              </select>
+              <input type="number" id="gen-prot-custom" class="hidden" placeholder="ex: 140" style="margin-top:6px;">
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btn-gen-run">⚡ GENEREAZĂ LISTA</button>
+        </div>
+
+        <div id="gen-output"></div>
+      </div>
+
+      <div id="panel-list-cmp" class="hidden">
+        <div class="card">
+          <div class="card-title"><span>Comparare echivalente (NL)</span></div>
+          <p class="text-muted" style="font-size:0.78rem; margin-bottom:8px;">
+            Compară produsele gata de consum între Lidl NL, Jumbo, Aldi NL și Albert Heijn pe baza prețurilor orientative.
+          </p>
+          <div id="cmp-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATALOG -->
+    <section id="screen-catalog" class="screen">
+      <div class="filter-row">
+        <button type="button" class="chip active" id="subtab-cat-list">Catalog Personal</button>
+        <button type="button" class="chip" id="subtab-cat-search">Căutare Online</button>
+        <button type="button" class="chip" id="subtab-cat-recipe">Preparat / Rețetă</button>
+      </div>
+
+      <div id="panel-cat-list">
+        <div class="card">
+          <div class="card-title"><span>Adaugă produs (valori per 100 g)</span></div>
+          <form id="cat-form" novalidate>
+            <label for="c-name">Denumire *</label>
+            <input type="text" id="c-name" placeholder="ex: Iaurt grecesc 2%" required>
+            <div class="form-row">
+              <div><label for="c-brand">Marcă</label><input type="text" id="c-brand" placeholder="ex: Milbona / Jumbo"></div>
+              <div>
+                <label for="c-type">Tip</label>
+                <select id="c-type">
+                  <option value="comercial">Produs comercial</option>
+                  <option value="generic">Aliment generic</option>
+                  <option value="preparat">Preparat / rețetă</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div><label for="c-store">Magazin</label><input type="text" id="c-store" placeholder="ex: Lidl NL"></div>
+              <div><label for="c-price">Preț orientativ (€)</label><input type="number" id="c-price" min="0" step="0.01" placeholder="Preț indisponibil"></div>
+            </div>
+            <div class="form-row-3">
+              <div><label for="c-kcal">kcal / 100g</label><input type="number" id="c-kcal" min="0" step="0.1" placeholder="0"></div>
+              <div><label for="c-prot">P / 100g</label><input type="number" id="c-prot" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="c-carbs">C / 100g</label><input type="number" id="c-carbs" min="0" step="0.01" placeholder="0"></div>
+            </div>
+            <div class="form-row-3">
+              <div><label for="c-fat">G / 100g</label><input type="number" id="c-fat" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="c-fiber">Fibre / 100g</label><input type="number" id="c-fiber" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="c-salt">Sare / 100g</label><input type="number" id="c-salt" min="0" step="0.01" placeholder="0"></div>
+            </div>
+            <label for="c-source">Sursă</label>
+            <select id="c-source">
+              <option value="manual">Introdus manual</option>
+              <option value="verificat">Verificat dintr-o sursă</option>
+              <option value="estimat">Estimare</option>
+            </select>
+            <button type="submit" class="btn btn-primary">+ Salvează în Catalog</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="form-row">
+            <input type="text" id="cat-search" placeholder="Caută în catalog...">
+            <select id="cat-sort">
+              <option value="newest">Recente</option>
+              <option value="prot-desc">Proteine/100g ↓</option>
+              <option value="kcal-asc">Calorii/100g ↑</option>
+              <option value="price-asc">Preț ↑</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalog-container"></div>
+      </div>
+
+      <div id="panel-cat-search" class="hidden">
+        <div class="card">
+          <div class="card-title"><span>Live Food Discovery</span></div>
+          <label for="off-query" style="margin-top:0;">Caută în limbaj natural (necesită internet)</label>
+          <input type="text" id="off-query" placeholder="ex: Iaurt grecesc Lidl, Piept de pui, Ton...">
+          <div class="form-row">
+            <button type="button" class="btn btn-primary" id="btn-off-search">Caută Open Food Facts</button>
+            <button type="button" class="btn btn-info" id="btn-google-search">Caută pe Google ↗</button>
+          </div>
+        </div>
+        <div id="off-results-container"></div>
+      </div>
+
+      <div id="panel-cat-recipe" class="hidden">
+        <div class="card">
+          <div class="card-title"><span>Constructor Preparat</span></div>
+          <p class="text-muted" style="font-size:0.82rem;">Disponibil în versiunea extinsă — folosește Catalog Personal pentru a adăuga produse gata preparate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JURNAL -->
+    <section id="screen-journal" class="screen">
+      <div class="card">
+        <div class="card-title">
+          <span>Jurnal alimentar</span>
+          <input type="date" id="j-date" style="width:auto; min-height:36px; padding:4px 8px;">
+        </div>
+        <div class="filter-row" style="margin-bottom:6px;">
+          <button type="button" class="chip active" id="j-mode-cat">Din Catalog</button>
+          <button type="button" class="chip" id="j-mode-man">Manual</button>
+        </div>
+
+        <form id="journal-form" novalidate>
+          <div id="j-panel-cat">
+            <label for="j-cat-select">Selectează aliment din catalog</label>
+            <select id="j-cat-select"></select>
+          </div>
+          <div id="j-panel-man" class="hidden">
+            <label for="j-man-name">Nume aliment *</label>
+            <input type="text" id="j-man-name" placeholder="ex: Măr proaspăt">
+            <div class="form-row-3">
+              <div><label for="j-man-kcal">kcal/100g</label><input type="number" id="j-man-kcal" min="0" step="0.1" placeholder="0"></div>
+              <div><label for="j-man-prot">P/100g</label><input type="number" id="j-man-prot" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="j-man-carbs">C/100g</label><input type="number" id="j-man-carbs" min="0" step="0.01" placeholder="0"></div>
+            </div>
+            <div class="form-row-3">
+              <div><label for="j-man-fat">G/100g</label><input type="number" id="j-man-fat" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="j-man-fiber">Fibre/100g</label><input type="number" id="j-man-fiber" min="0" step="0.01" placeholder="0"></div>
+              <div><label for="j-man-salt">Sare/100g</label><input type="number" id="j-man-salt" min="0" step="0.01" placeholder="0"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div><label for="j-qty">Cantitate *</label><input type="number" id="j-qty" min="0.01" step="0.01" value="100"></div>
+            <div>
+              <label for="j-unit">Unitate</label>
+              <select id="j-unit">
+                <option value="g">Grame (g)</option>
+                <option value="ml">Mililitri (ml)</option>
+                <option value="buc">Bucăți (buc)</option>
+              </select>
+            </div>
+          </div>
+          <div id="j-density-wrap" class="hidden">
+            <label for="j-density">Densitate (g/ml)</label>
+            <input type="number" id="j-density" min="0.01" step="0.01" placeholder="ex: 1.03">
+          </div>
+          <div id="j-piece-wrap" class="hidden">
+            <label for="j-piece-weight">Greutatea unei bucăți (g)</label>
+            <input type="number" id="j-piece-weight" min="0.01" step="0.1" placeholder="ex: 55">
+          </div>
+          <button type="submit" class="btn btn-primary">+ Adaugă în Jurnal</button>
+        </form>
+      </div>
+
+      <div id="journal-container"></div>
+    </section>
+
+    <!-- 5. AI & SETĂRI -->
+    <section id="screen-ai" class="screen">
+      <div class="card">
+        <div class="card-title">
+          <span>AI Assistant — Analiză Locală</span>
+          <span class="tag tag-ver">Offline</span>
+        </div>
+        <div id="ai-analysis-output" class="note-box" style="margin-bottom:0;"></div>
+        <button type="button" class="btn btn-secondary" id="btn-ai-refresh">↻ Recalculează analiza</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Obiective & Buget</span></div>
+        <form id="settings-form" novalidate>
+          <div class="form-row">
+            <div><label for="s-budget">Buget lunar (€)</label><input type="number" id="s-budget" min="1" step="1"></div>
+            <div><label for="s-kcal">Țintă kcal / zi</label><input type="number" id="s-kcal" min="800" step="50"></div>
+          </div>
+          <div class="form-row-3">
+            <div><label for="s-prot">Proteine (g)</label><input type="number" id="s-prot" min="20" step="5"></div>
+            <div><label for="s-fiber">Fibre (g)</label><input type="number" id="s-fiber" min="10" step="1"></div>
+            <div><label for="s-salt">Sare max (g)</label><input type="number" id="s-salt" min="1" step="0.5"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvează obiectivele</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Backup Manual (JSON)</span></div>
+        <button type="button" class="btn btn-secondary" id="btn-export">⬇ Exportă Backup JSON</button>
+        <input type="file" id="file-import" accept=".json,application/json" class="hidden">
+        <button type="button" class="btn btn-secondary" id="btn-import">⬆ Importă & Restaurează JSON</button>
+        <button type="button" class="btn btn-danger" id="btn-reset">Resetează toate datele locale</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SCHEMA_VERSION = '2.1';
+      const DB_NAME = 'MyFoodAssistantDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'appState';
+      const LEGACY_LS_KEY = 'mfa_data_v1';
+
+      const STORE_SEARCH_URLS = {
+        'Lidl NL': q => 'https://www.lidl.nl/q/search?q=' + encodeURIComponent(q),
+        'Jumbo NL': q => 'https://www.jumbo.com/zoeken?searchType=keyword&searchTerms=' + encodeURIComponent(q),
+        'Aldi NL': q => 'https://www.aldi.nl/zoeken.html?query=' + encodeURIComponent(q),
+        'Albert Heijn': q => 'https://www.ah.nl/zoeken?query=' + encodeURIComponent(q)
+      };
+
+      const NL_ZERO_COOK_DB = [
+        { id: 'nl-l1', name: 'Milbona Skyr Naturel 450g', brand: 'Milbona', store: 'Lidl NL', category: 'Lactate & Proteine', role: 'skyr', packG: 450, price: 1.79, kcal100: 62, p100: 11, c100: 4, f100: 0.2, fib100: 0, s100: 0.1 },
+        { id: 'nl-l2', name: 'Milbona High Protein Pudding 200g', brand: 'Milbona', store: 'Lidl NL', category: 'Lactate & Proteine', role: 'pudding', packG: 200, price: 0.99, kcal100: 76, p100: 10, c100: 5.5, f100: 1.5, fib100: 0.5, s100: 0.15 },
+        { id: 'nl-l3', name: 'Chef Select Maaltijdsalade 400g', brand: 'Chef Select', store: 'Lidl NL', category: 'Mese complete', role: 'salad', packG: 400, price: 3.49, kcal100: 135, p100: 6.5, c100: 11, f100: 7, fib100: 1.8, s100: 0.95 },
+        { id: 'nl-l4', name: 'Chef Select Wraps gata făcute 200g', brand: 'Chef Select', store: 'Lidl NL', category: 'Mese complete', role: 'wrap', packG: 200, price: 2.49, kcal100: 215, p100: 10, c100: 24, f100: 8.5, fib100: 2.2, s100: 1.1 },
+        { id: 'nl-l5', name: 'Nixe Ton în suc propriu pull-tab 140g', brand: 'Nixe', store: 'Lidl NL', category: 'Conserve', role: 'tuna', packG: 140, price: 1.29, kcal100: 108, p100: 25, c100: 0, f100: 0.8, fib100: 0, s100: 1.0 },
+        { id: 'nl-l6', name: 'Ouă fierte curățate (6 buc / 330g)', brand: 'Lidl', store: 'Lidl NL', category: 'Lactate & Proteine', role: 'eggs', packG: 330, price: 2.49, kcal100: 135, p100: 12.5, c100: 0.5, f100: 9, fib100: 0, s100: 0.35 },
+        { id: 'nl-l7', name: 'Banane (1 buc ~120g)', brand: 'Fresh', store: 'Lidl NL', category: 'Legume & Fructe', role: 'fruit', packG: 120, price: 0.25, kcal100: 89, p100: 1.1, c100: 23, f100: 0.3, fib100: 2.6, s100: 0 },
+        { id: 'nl-l8', name: 'Alesto Migdale naturale 200g', brand: 'Alesto', store: 'Lidl NL', category: 'Grăsimi & Nuci', role: 'nuts', packG: 200, price: 2.99, kcal100: 579, p100: 21, c100: 22, f100: 50, fib100: 12, s100: 0.01 },
+        { id: 'nl-l9', name: 'Roșii cherry gata spălate 250g', brand: 'Fresh', store: 'Lidl NL', category: 'Legume & Fructe', role: 'veg', packG: 250, price: 1.09, kcal100: 18, p100: 0.9, c100: 3.9, f100: 0.2, fib100: 1.2, s100: 0.01 },
+
+        { id: 'nl-j1', name: 'Jumbo Skyr Naturel 450g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Lactate & Proteine', role: 'skyr', packG: 450, price: 1.89, kcal100: 62, p100: 11, c100: 4, f100: 0.2, fib100: 0, s100: 0.1 },
+        { id: 'nl-j2', name: 'Jumbo High Protein Pudding 200g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Lactate & Proteine', role: 'pudding', packG: 200, price: 1.09, kcal100: 78, p100: 10, c100: 5.8, f100: 1.5, fib100: 0.5, s100: 0.15 },
+        { id: 'nl-j3', name: 'Jumbo Stoommaaltijd Kip Teriyaki 450g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Mese complete', role: 'salad', packG: 450, price: 4.49, kcal100: 125, p100: 9.2, c100: 15, f100: 3, fib100: 1.8, s100: 0.85 },
+        { id: 'nl-j4', name: 'Jumbo Wrap Kip 200g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Mese complete', role: 'wrap', packG: 200, price: 2.69, kcal100: 210, p100: 9.8, c100: 23, f100: 8.2, fib100: 2.0, s100: 1.05 },
+        { id: 'nl-j5', name: 'Ribeira Ton în apă 140g', brand: 'Ribeira', store: 'Jumbo NL', category: 'Conserve', role: 'tuna', packG: 140, price: 1.59, kcal100: 102, p100: 24, c100: 0, f100: 0.7, fib100: 0, s100: 1.1 },
+        { id: 'nl-j6', name: 'Ouă fierte curățate Jumbo (6 buc)', brand: 'Jumbo', store: 'Jumbo NL', category: 'Lactate & Proteine', role: 'eggs', packG: 330, price: 2.59, kcal100: 135, p100: 12.5, c100: 0.5, f100: 9, fib100: 0, s100: 0.35 },
+        { id: 'nl-j7', name: 'Banane Jumbo (1 buc ~120g)', brand: 'Fresh', store: 'Jumbo NL', category: 'Legume & Fructe', role: 'fruit', packG: 120, price: 0.29, kcal100: 89, p100: 1.1, c100: 23, f100: 0.3, fib100: 2.6, s100: 0 },
+        { id: 'nl-j8', name: 'Jumbo Migdale naturale 200g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Grăsimi & Nuci', role: 'nuts', packG: 200, price: 3.19, kcal100: 579, p100: 21, c100: 22, f100: 50, fib100: 12, s100: 0.01 },
+        { id: 'nl-j9', name: 'Mini-morcovi Jumbo 250g', brand: 'Jumbo', store: 'Jumbo NL', category: 'Legume & Fructe', role: 'veg', packG: 250, price: 0.99, kcal100: 41, p100: 0.9, c100: 10, f100: 0.2, fib100: 2.8, s100: 0.07 },
+
+        { id: 'nl-a1', name: 'Milsani Skyr Naturel 450g', brand: 'Milsani', store: 'Aldi NL', category: 'Lactate & Proteine', role: 'skyr', packG: 450, price: 1.75, kcal100: 62, p100: 11, c100: 4, f100: 0.2, fib100: 0, s100: 0.1 },
+        { id: 'nl-a2', name: 'Milsani High Protein Pudding 200g', brand: 'Milsani', store: 'Aldi NL', category: 'Lactate & Proteine', role: 'pudding', packG: 200, price: 0.95, kcal100: 76, p100: 10, c100: 5.5, f100: 1.5, fib100: 0.5, s100: 0.15 },
+        { id: 'nl-a3', name: 'Aldi Maaltijdsalade Kip 400g', brand: 'Aldi', store: 'Aldi NL', category: 'Mese complete', role: 'salad', packG: 400, price: 3.29, kcal100: 130, p100: 6.8, c100: 10.5, f100: 6.5, fib100: 1.7, s100: 0.9 },
+        { id: 'nl-a4', name: 'Aldi Wraps gata preparate 200g', brand: 'Aldi', store: 'Aldi NL', category: 'Mese complete', role: 'wrap', packG: 200, price: 2.39, kcal100: 212, p100: 9.5, c100: 24, f100: 8.5, fib100: 2.1, s100: 1.0 },
+        { id: 'nl-a5', name: 'Aldi Ton în apă 140g', brand: 'Aldi', store: 'Aldi NL', category: 'Conserve', role: 'tuna', packG: 140, price: 1.25, kcal100: 106, p100: 24.5, c100: 0, f100: 0.8, fib100: 0, s100: 1.0 },
+        { id: 'nl-a6', name: 'Ouă fierte Aldi (6 buc)', brand: 'Aldi', store: 'Aldi NL', category: 'Lactate & Proteine', role: 'eggs', packG: 330, price: 2.39, kcal100: 135, p100: 12.5, c100: 0.5, f100: 9, fib100: 0, s100: 0.35 },
+        { id: 'nl-a7', name: 'Banane Aldi (1 buc ~120g)', brand: 'Fresh', store: 'Aldi NL', category: 'Legume & Fructe', role: 'fruit', packG: 120, price: 0.24, kcal100: 89, p100: 1.1, c100: 23, f100: 0.3, fib100: 2.6, s100: 0 },
+        { id: 'nl-a8', name: 'Aldi Migdale naturale 200g', brand: 'Aldi', store: 'Aldi NL', category: 'Grăsimi & Nuci', role: 'nuts', packG: 200, price: 2.89, kcal100: 579, p100: 21, c100: 22, f100: 50, fib100: 12, s100: 0.01 },
+        { id: 'nl-a9', name: 'Roșii cherry Aldi 250g', brand: 'Fresh', store: 'Aldi NL', category: 'Legume & Fructe', role: 'veg', packG: 250, price: 0.99, kcal100: 18, p100: 0.9, c100: 3.9, f100: 0.2, fib100: 1.2, s100: 0.01 },
+
+        { id: 'nl-ah1', name: 'AH Skyr Naturel 450g', brand: 'AH', store: 'Albert Heijn', category: 'Lactate & Proteine', role: 'skyr', packG: 450, price: 2.09, kcal100: 63, p100: 11, c100: 4, f100: 0.2, fib100: 0, s100: 0.1 },
+        { id: 'nl-ah2', name: 'AH High Protein Pudding 200g', brand: 'AH', store: 'Albert Heijn', category: 'Lactate & Proteine', role: 'pudding', packG: 200, price: 1.19, kcal100: 78, p100: 10, c100: 5.5, f100: 1.5, fib100: 0.5, s100: 0.15 },
+        { id: 'nl-ah3', name: 'AH Maaltijdsalade Caesar 400g', brand: 'AH', store: 'Albert Heijn', category: 'Mese complete', role: 'salad', packG: 400, price: 4.19, kcal100: 138, p100: 7.2, c100: 11, f100: 7.2, fib100: 1.8, s100: 0.95 },
+        { id: 'nl-ah4', name: 'AH Wrap Kipfilet 200g', brand: 'AH', store: 'Albert Heijn', category: 'Mese complete', role: 'wrap', packG: 200, price: 2.99, kcal100: 214, p100: 10.2, c100: 23, f100: 8.5, fib100: 2.0, s100: 1.1 },
+        { id: 'nl-ah5', name: 'AH Tonijn in water 140g', brand: 'AH', store: 'Albert Heijn', category: 'Conserve', role: 'tuna', packG: 140, price: 1.69, kcal100: 105, p100: 24, c100: 0, f100: 0.8, fib100: 0, s100: 1.0 },
+        { id: 'nl-ah6', name: 'AH Gekookte eieren (6 buc)', brand: 'AH', store: 'Albert Heijn', category: 'Lactate & Proteine', role: 'eggs', packG: 330, price: 2.69, kcal100: 135, p100: 12.5, c100: 0.5, f100: 9, fib100: 0, s100: 0.35 },
+        { id: 'nl-ah7', name: 'AH Banane (1 buc ~120g)', brand: 'Fresh', store: 'Albert Heijn', category: 'Legume & Fructe', role: 'fruit', packG: 120, price: 0.31, kcal100: 89, p100: 1.1, c100: 23, f100: 0.3, fib100: 2.6, s100: 0 },
+        { id: 'nl-ah8', name: 'AH Migdale naturale 200g', brand: 'AH', store: 'Albert Heijn', category: 'Grăsimi & Nuci', role: 'nuts', packG: 200, price: 3.49, kcal100: 579, p100: 21, c100: 22, f100: 50, fib100: 12, s100: 0.01 },
+        { id: 'nl-ah9', name: 'AH Snoeptomaatjes 250g', brand: 'Fresh', store: 'Albert Heijn', category: 'Legume & Fructe', role: 'veg', packG: 250, price: 1.29, kcal100: 18, p100: 0.9, c100: 3.9, f100: 0.2, fib100: 1.2, s100: 0.01 }
+      ];
+
+      function packMacros(p) {
+        return { kcal: (p.kcal100 * p.packG) / 100, prot: (p.p100 * p.packG) / 100, price: p.price };
+      }
+
+      const NE = {
+        round2(v) { const n = Number(v); return Number.isFinite(n) ? Math.round((n + Number.EPSILON) * 100) / 100 : 0; },
+        fmt(v) { return this.round2(v).toString().replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, ''); },
+        toGrams(qty, unit, density, pieceWeight) {
+          const q = Number(qty);
+          if (!Number.isFinite(q) || q <= 0) return { error: 'Cantitatea trebuie să fie > 0.' };
+          if (unit === 'g') return { grams: q };
+          if (unit === 'ml') {
+            const d = Number(density);
+            if (!Number.isFinite(d) || d <= 0) return { error: 'Pentru ml, introdu densitatea (g/ml > 0).' };
+            return { grams: q * d };
+          }
+          if (unit === 'buc') {
+            const pw = Number(pieceWeight);
+            if (!Number.isFinite(pw) || pw <= 0) return { error: 'Pentru bucăți, introdu greutatea unei bucăți (g > 0).' };
+            return { grams: q * pw };
+          }
+          return { error: 'Unitate invalidă.' };
+        },
+        calc(per100, grams) {
+          const g = Number(grams);
+          return {
+            grams: this.round2(g),
+            kcal: this.round2(((Number(per100.kcal) || 0) * g) / 100),
+            protein: this.round2(((Number(per100.protein) || 0) * g) / 100),
+            carbs: this.round2(((Number(per100.carbs) || 0) * g) / 100),
+            fat: this.round2(((Number(per100.fat) || 0) * g) / 100),
+            fiber: this.round2(((Number(per100.fiber) || 0) * g) / 100),
+            salt: this.round2(((Number(per100.salt) || 0) * g) / 100)
+          };
+        }
+      };
+
+      const todayISO = () => new Date().toISOString().slice(0, 10);
+      const fmtEuro = v => '€' + (Number.isFinite(Number(v)) ? Number(v) : 0).toFixed(2).replace('.', ',');
+      const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 3200);
+      }
+
+      function defaultState() {
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: new Date().toISOString(),
+          profile: { monthlyBudget: 360, kcalTarget: 2300, proteinTarget: 135, fiberTarget: 30, saltMax: 6 },
+          catalog: [
+            { id: 'ex-1', name: 'Jumbo Skyr Naturel', brand: 'Jumbo', type: 'comercial', store: 'Jumbo NL', price: 1.89, kcal: 62, protein: 11, carbs: 4, fat: 0.2, fiber: 0, salt: 0.1, source: 'estimat', date: todayISO() },
+            { id: 'ex-2', name: 'Ou fiert', brand: 'Generic', type: 'generic', store: 'Orice magazin', price: 0, kcal: 128, protein: 12.3, carbs: 0, fat: 8.8, fiber: 0, salt: 0.37, source: 'estimat', date: todayISO() },
+            { id: 'ex-3', name: 'Ribeira Ton în apă', brand: 'Ribeira', type: 'comercial', store: 'Jumbo NL', price: 1.59, kcal: 102, protein: 24, carbs: 0, fat: 0.7, fiber: 0, salt: 1.1, source: 'estimat', date: todayISO() }
+          ],
+          shoppingList: [],
+          journal: {},
+          lastGeneratedPlan: null
+        };
+      }
+
+      let state = defaultState();
+      let listFilter = 'all';
+      let journalMode = 'cat';
+      let genMode = 'single';
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponibil'));
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveState() {
+        state.updatedAt = new Date().toISOString();
+        try { localStorage.setItem(LEGACY_LS_KEY, JSON.stringify(state)); } catch {}
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(state, 'main');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {}
+      }
+
+      async function initStorage() {
+        renderAll();
+        try {
+          const db = await openDB();
+          const existing = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const r = tx.objectStore(STORE_NAME).get('main');
+            r.onsuccess = () => resolve(r.result || null);
+            r.onerror = () => reject(r.error);
+          });
+          if (existing && typeof existing === 'object') {
+            state = Object.assign(defaultState(), existing, { profile: Object.assign(defaultState().profile, existing.profile || {}) });
+          } else {
+            const legacy = localStorage.getItem(LEGACY_LS_KEY);
+            if (legacy) {
+              const p = JSON.parse(legacy);
+              state = Object.assign(defaultState(), p, { profile: Object.assign(defaultState().profile, p.profile || {}) });
+            }
+          }
+        } catch {}
+        renderAll();
+        if (state.lastGeneratedPlan) renderGeneratedPlan(state.lastGeneratedPlan);
+      }
+
+      function pickByRole(role, mode, singleStore) {
+        const pool = mode === 'single'
+          ? NL_ZERO_COOK_DB.filter(p => p.role === role && p.store === singleStore)
+          : NL_ZERO_COOK_DB.filter(p => p.role === role).sort((a, b) => a.price - b.price);
+        return pool[0] || null;
+      }
+
+      function generateZeroCookingPlan() {
+        const days = parseInt(document.getElementById('gen-days').value, 10) || 7;
+        const budget = parseFloat(document.getElementById('gen-budget').value) || 50;
+        const kcalSel = document.getElementById('gen-kcal').value;
+        const protSel = document.getElementById('gen-prot').value;
+        const kcalTarget = kcalSel === 'custom' ? (parseInt(document.getElementById('gen-kcal-custom').value, 10) || 2000) : parseInt(kcalSel, 10);
+        const protTarget = protSel === 'custom' ? (parseInt(document.getElementById('gen-prot-custom').value, 10) || 135) : parseInt(protSel, 10);
+        const singleStore = document.getElementById('gen-store').value;
+
+        const skyr = pickByRole('skyr', genMode, singleStore);
+        const pudding = pickByRole('pudding', genMode, singleStore);
+        const salad = pickByRole('salad', genMode, singleStore);
+        const wrap = pickByRole('wrap', genMode, singleStore);
+        const tuna = pickByRole('tuna', genMode, singleStore);
+        const eggs = pickByRole('eggs', genMode, singleStore);
+        const fruit = pickByRole('fruit', genMode, singleStore);
+        const nuts = pickByRole('nuts', genMode, singleStore);
+        const veg = pickByRole('veg', genMode, singleStore);
+
+        const planDays = [];
+        const consolidated = {};
+        const addCons = (prod, qty) => {
+          if (!prod || qty <= 0) return;
+          if (!consolidated[prod.id]) consolidated[prod.id] = { prod, qty: 0 };
+          consolidated[prod.id].qty += qty;
+        };
+
+        let totalKcal = 0, totalProt = 0;
+
+        for (let d = 1; d <= days; d++) {
+          const isAlt = d % 2 === 0;
+          const bf = [skyr, fruit];
+          const ln = isAlt ? [wrap, veg] : [salad, tuna];
+          const dn = isAlt ? [salad, eggs] : [wrap, skyr];
+          const sn = [pudding, nuts];
+
+          const calcMeal = arr => arr.reduce((a, p) => {
+            if (!p) return a;
+            const m = packMacros(p);
+            const factor = p.role === 'eggs' ? 0.33 : p.role === 'nuts' ? 0.2 : p.role === 'skyr' ? 0.5 : 1;
+            a.items.push({ name: p.name, store: p.store, portion: factor === 1 ? '1 buc' : Math.round(p.packG * factor) + 'g', kcal: m.kcal * factor, prot: m.prot * factor, cost: m.price * factor });
+            a.kcal += m.kcal * factor; a.prot += m.prot * factor; a.cost += m.price * factor;
+            return a;
+          }, { items: [], kcal: 0, prot: 0, cost: 0 });
+
+          const mBf = calcMeal(bf), mLn = calcMeal(ln), mDn = calcMeal(dn), mSn = calcMeal(sn);
+          const dKcal = mBf.kcal + mLn.kcal + mDn.kcal + mSn.kcal;
+          const dProt = mBf.prot + mLn.prot + mDn.prot + mSn.prot;
+          const dCost = mBf.cost + mLn.cost + mDn.cost + mSn.cost;
+
+          planDays.push({ day: d, meals: { 'Mic dejun': mBf, 'Prânz': mLn, 'Cină': mDn, 'Gustări': mSn }, kcal: dKcal, prot: dProt, cost: dCost });
+          totalKcal += dKcal; totalProt += dProt;
+
+          addCons(skyr, 1); addCons(fruit, 1); addCons(pudding, 1);
+          if (d % 2 === 1) { addCons(salad, 1); addCons(tuna, 1); }
+          else { addCons(wrap, 1); addCons(veg, 1); }
+        }
+        addCons(eggs, Math.max(1, Math.ceil(days / 3)));
+        addCons(nuts, Math.max(1, Math.ceil(days / 5)));
+
+        const list = Object.values(consolidated).map(c => ({
+          id: c.prod.id,
+          name: c.prod.name,
+          store: c.prod.store,
+          category: c.prod.category,
+          qty: Math.ceil(c.qty),
+          price: c.prod.price,
+          lineTotal: Math.ceil(c.qty) * c.prod.price,
+          kcal: packMacros(c.prod).kcal * Math.ceil(c.qty),
+          prot: packMacros(c.prod).prot * Math.ceil(c.qty)
+        }));
+
+        const listCost = list.reduce((s, i) => s + i.lineTotal, 0);
+        const plan = {
+          createdAt: new Date().toISOString(),
+          mode: genMode,
+          store: genMode === 'single' ? singleStore : 'Comparare (Lidl / Jumbo / Aldi / AH)',
+          days, budget, kcalTarget, protTarget,
+          avgKcal: totalKcal / days,
+          avgProt: totalProt / days,
+          listCost, planDays, list
+        };
+
+        state.lastGeneratedPlan = plan;
+        saveState();
+        renderGeneratedPlan(plan);
+        showToast('Planul Zero Cooking a fost generat!');
+      }
+
+      function renderGeneratedPlan(plan) {
+        const out = document.getElementById('gen-output');
+        if (!out || !plan) return;
+        const overBudget = plan.listCost > plan.budget;
+        const statusHtml = overBudget
+          ? `<div class="warn-box">⚠️ Lista consolidată (${fmtEuro(plan.listCost)}) depășește bugetul țintă (${fmtEuro(plan.budget)}) cu ${fmtEuro(plan.listCost - plan.budget)}. Poți reduce zilele sau activa <strong>Comparare magazine</strong>.</div>`
+          : `<div class="note-box">✅ Plan în buget! Cost estimat: <strong>${fmtEuro(plan.listCost)}</strong> din ${fmtEuro(plan.budget)} (${plan.mode === 'single' ? '100% ' + esc(plan.store) : 'Multi-magazin optimizat'}).</div>`;
+
+        out.innerHTML = statusHtml +
+          `<div class="kpi-grid-3" style="margin-bottom:12px;">
+            <div class="kpi-compact"><div class="kpi-label">Cost listă</div><div class="kpi-value ${overBudget ? 'text-warn' : 'text-accent'}">${fmtEuro(plan.listCost)}</div></div>
+            <div class="kpi-compact"><div class="kpi-label">Medie kcal/zi</div><div class="kpi-value">${Math.round(plan.avgKcal)}</div></div>
+            <div class="kpi-compact"><div class="kpi-label">Medie P/zi</div><div class="kpi-value">${Math.round(plan.avgProt)}g</div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Listă consolidată (${plan.list.length} produse)</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-gen-load-list">ÎNCARCĂ ÎN LISTA MEA</button>
+            </div>
+            ${plan.list.map(i => `
+              <div class="item" style="padding:10px; margin-bottom:7px;">
+                <div class="item-top" style="align-items:center;">
+                  <div class="item-info">
+                    <div class="item-name">${esc(i.name)} <span class="tag tag-est">${esc(i.store)}</span></div>
+                    <div class="item-meta">${i.qty} buc × ${fmtEuro(i.price)} • ${Math.round(i.kcal)} kcal • ${Math.round(i.prot)}g P</div>
+                  </div>
+                  <strong class="text-accent">${fmtEuro(i.lineTotal)}</strong>
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Plan alimentar (${plan.days} zile • Zero Gătit)</span></div>
+            ${plan.planDays.map(d => `
+              <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+                <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem;">
+                  <span>Ziua ${d.day}</span>
+                  <span class="text-muted">${Math.round(d.kcal)} kcal • ${Math.round(d.prot)}g P • ${fmtEuro(d.cost)}</span>
+                </div>
+                ${Object.entries(d.meals).map(([mName, m]) => `
+                  <div class="meal-row">
+                    <div class="meal-title">${mName} (${Math.round(m.kcal)} kcal • ${Math.round(m.prot)}g P)</div>
+                    <div class="item-meta">${m.items.map(x => esc(x.name) + ' (' + x.portion + ')').join(' + ')}</div>
+                  </div>`).join('')}
+              </div>`).join('')}
+          </div>`;
+
+        document.getElementById('btn-gen-load-list').addEventListener('click', async () => {
+          plan.list.forEach(g => {
+            const existing = state.shoppingList.find(s => s.name.toLowerCase() === g.name.toLowerCase() && s.store === g.store);
+            if (existing) existing.qty += g.qty;
+            else state.shoppingList.unshift({ id: 'sl-' + Date.now() + Math.random().toString(16).slice(2, 6), name: g.name, store: g.store, category: g.category, qty: g.qty, price: g.price, checked: false });
+          });
+          await saveState();
+          renderAll();
+          document.getElementById('subtab-list-my').click();
+          showToast('Lista generată a fost încărcată în Lista Mea!');
+        });
+      }
+
+      function renderCompare() {
+        const box = document.getElementById('cmp-container');
+        if (!box) return;
+        const roles = [
+          { key: 'skyr', label: 'Skyr Naturel 450g' },
+          { key: 'pudding', label: 'High Protein Pudding 200g' },
+          { key: 'tuna', label: 'Ton în apă 140g' },
+          { key: 'salad', label: 'Maaltijdsalade / Ready Meal' }
+        ];
+        box.innerHTML = roles.map(r => {
+          const items = NL_ZERO_COOK_DB.filter(p => p.role === r.key).sort((a, b) => a.price - b.price);
+          const cheapest = items[0];
+          return `<div style="margin-bottom:14px;"><div style="font-weight:700;margin-bottom:6px;">${r.label}</div>` +
+            items.map((p, idx) => {
+              const pm = packMacros(p);
+              const c100 = pm.prot > 0 ? (p.price / pm.prot) * 100 : 0;
+              const sUrl = STORE_SEARCH_URLS[p.store] ? STORE_SEARCH_URLS[p.store](p.name) : '#';
+              return `<div class="item" style="padding:9px;margin-bottom:6px;"><div class="item-top" style="align-items:center;"><div class="item-info"><div class="item-name"><a href="${sUrl}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:none;">${esc(p.store)} ↗</a> ${idx === 0 ? '<span class="tag tag-ver">Cel mai ieftin</span>' : '<span class="tag tag-est">+' + fmtEuro(p.price - cheapest.price) + '</span>'}</div><div class="item-meta">${esc(p.name)} • ${fmtEuro(c100)} / 100g P</div></div><strong>${fmtEuro(p.price)}</strong></div></div>`;
+            }).join('') + `</div>`;
+        }).join('');
+      }
+
+      function getDayTotals(dateStr) {
+        return (state.journal[dateStr] || []).reduce((a, e) => ({
+          kcal: NE.round2(a.kcal + (e.kcal || 0)),
+          protein: NE.round2(a.protein + (e.protein || 0)),
+          carbs: NE.round2(a.carbs + (e.carbs || 0)),
+          fat: NE.round2(a.fat + (e.fat || 0)),
+          fiber: NE.round2(a.fiber + (e.fiber || 0)),
+          salt: NE.round2(a.salt + (e.salt || 0))
+        }), { kcal: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, salt: 0 });
+      }
+
+      function renderDashboard() {
+        const today = todayISO(), t = getDayTotals(today), p = state.profile;
+        document.getElementById('d-today-label').textContent = today;
+        document.getElementById('d-kcal-val').textContent = NE.fmt(t.kcal);
+        const rem = p.kcalTarget - t.kcal;
+        document.getElementById('d-kcal-rem').textContent = rem >= 0 ? 'Rămase: ' + NE.fmt(rem) + ' kcal' : 'Depășit: ' + NE.fmt(Math.abs(rem)) + ' kcal';
+        const setBar = (id, txtId, val, max, unit) => {
+          document.getElementById(txtId).textContent = max ? NE.fmt(val) + ' / ' + max + ' ' + unit : NE.fmt(val) + ' ' + unit;
+          document.getElementById(id).style.width = Math.min(100, (val / Math.max(1, max || 200)) * 100) + '%';
+        };
+        setBar('d-bar-kcal', 'd-bar-kcal-txt', t.kcal, p.kcalTarget, 'kcal');
+        setBar('d-bar-prot', 'd-bar-prot-txt', t.protein, p.proteinTarget, 'g');
+        setBar('d-bar-carbs', 'd-bar-carbs-txt', t.carbs, 0, 'g');
+        setBar('d-bar-fat', 'd-bar-fat-txt', t.fat, 0, 'g');
+        setBar('d-bar-fiber', 'd-bar-fiber-txt', t.fiber, p.fiberTarget, 'g');
+        setBar('d-bar-salt', 'd-bar-salt-txt', t.salt, p.saltMax, 'g');
+
+        let spent = 0, est = 0, done = 0;
+        state.shoppingList.forEach(i => { const line = (Number(i.qty) || 0) * (Number(i.price) || 0); est += line; if (i.checked) { spent += line; done++; } });
+        const bRem = p.monthlyBudget - spent, bPct = p.monthlyBudget > 0 ? Math.min(100, (spent / p.monthlyBudget) * 100) : 0;
+        document.getElementById('d-budget-rem').textContent = fmtEuro(bRem);
+        document.getElementById('d-budget-spent').textContent = 'Cheltuit: ' + fmtEuro(spent);
+        document.getElementById('d-budget-pct').textContent = bPct.toFixed(0) + '%';
+        document.getElementById('d-bar-budget').style.width = bPct + '%';
+        document.getElementById('d-list-count').textContent = state.shoppingList.length;
+        document.getElementById('d-list-done').textContent = done;
+        document.getElementById('d-list-est').textContent = fmtEuro(est);
+        document.getElementById('d-alerts').innerHTML = bRem < 0 ? '⚠️ Bugetul lunar este depășit cu ' + fmtEuro(Math.abs(bRem)) + '.' : '✅ Toți indicatorii sunt în limite normale.';
+      }
+
+      function renderList() {
+        const box = document.getElementById('list-container');
+        let items = state.shoppingList;
+        if (listFilter === 'todo') items = items.filter(i => !i.checked);
+        if (listFilter === 'done') items = items.filter(i => i.checked);
+        if (!items.length) { box.innerHTML = '<div class="card empty-state">Nu există produse aici. Apasă pe <strong>⚡ Zero Cooking Generator</strong> sus pentru o listă completă instant.</div>'; return; }
+        box.innerHTML = items.map(i =>
+          `<div class="item ${i.checked ? 'checked' : ''}" data-id="${esc(i.id)}">
+            <div class="item-top">
+              <button type="button" class="check-btn" data-act="toggle">${i.checked ? '✓' : ''}</button>
+              <div class="item-info"><div class="item-name">${esc(i.name)}</div><div class="item-meta">${esc(i.store)} • ${esc(i.category)} • ${fmtEuro(i.price)}/buc</div></div>
+              <button type="button" class="btn btn-secondary btn-sm" data-act="del">✕</button>
+            </div>
+            <div class="item-bottom">
+              <div style="display:flex;align-items:center;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" data-act="dec">−</button><strong>${i.qty}</strong><button type="button" class="btn btn-secondary btn-sm" data-act="inc">+</button></div>
+              <strong class="text-accent">${fmtEuro(i.qty * i.price)}</strong>
+            </div>
+          </div>`).join('');
+      }
+
+      function renderCatalog() {
+        const box = document.getElementById('catalog-container');
+        const q = (document.getElementById('cat-search').value || '').trim().toLowerCase();
+        const sort = document.getElementById('cat-sort').value;
+        let items = state.catalog.slice();
+        if (q) items = items.filter(c => (c.name + ' ' + (c.brand || '') + ' ' + (c.store || '')).toLowerCase().includes(q));
+        if (sort === 'prot-desc') items.sort((a, b) => (b.protein || 0) - (a.protein || 0));
+        if (sort === 'kcal-asc') items.sort((a, b) => (a.kcal || 0) - (b.kcal || 0));
+        if (sort === 'price-asc') items.sort((a, b) => (a.price || 9999) - (b.price || 9999));
+
+        box.innerHTML = items.length ? items.map(c =>
+          `<div class="item" data-id="${esc(c.id)}">
+            <div class="item-top"><div class="item-info"><div class="item-name">${esc(c.name)} <span class="tag ${c.source === 'verificat' ? 'tag-ver' : c.source === 'manual' ? 'tag-man' : 'tag-est'}">${esc(c.source || 'estimat')}</span></div><div class="item-meta">${esc(c.brand || '—')} • ${esc(c.store || '—')}</div><div class="macro-pills"><span class="macro-pill">${NE.fmt(c.kcal || 0)} kcal</span><span class="macro-pill">${NE.fmt(c.protein || 0)}g P</span><span class="macro-pill">${NE.fmt(c.carbs || 0)}g C</span><span class="macro-pill">${NE.fmt(c.fat || 0)}g G</span></div></div><button type="button" class="btn btn-secondary btn-sm" data-cact="del">✕</button></div>
+            <div class="item-bottom"><span class="text-muted" style="font-size:0.78rem;">${c.price > 0 ? fmtEuro(c.price) : 'Preț indisponibil'}</span><div style="display:flex;gap:6px;"><button type="button" class="btn btn-info btn-sm" data-cact="to-list">+ Listă</button><button type="button" class="btn btn-primary btn-sm" data-cact="to-journal">+ Jurnal</button></div></div>
+          </div>`).join('') : '<div class="card empty-state">Catalog gol.</div>';
+
+        const opts = state.catalog.map(c => `<option value="${esc(c.id)}">${esc(c.name)} (${NE.fmt(c.kcal)} kcal)</option>`).join('');
+        document.getElementById('j-cat-select').innerHTML = opts || '<option value="">(Catalog gol)</option>';
+      }
+
+      function renderJournal() {
+        const dateStr = document.getElementById('j-date').value || todayISO();
+        const entries = state.journal[dateStr] || [];
+        const box = document.getElementById('journal-container');
+        if (!entries.length) { box.innerHTML = `<div class="card empty-state">Nicio înregistrare pentru ${esc(dateStr)}.</div>`; return; }
+        const tot = getDayTotals(dateStr);
+        box.innerHTML = `<div class="note-box"><strong>Total ${esc(dateStr)}:</strong> ${NE.fmt(tot.kcal)} kcal • ${NE.fmt(tot.protein)}g P • ${NE.fmt(tot.salt)}g Sare</div>` +
+          entries.map(e => `<div class="item" data-id="${esc(e.id)}"><div class="item-top"><div class="item-info"><div class="item-name">${esc(e.name)}</div><div class="item-meta">${NE.fmt(e.grams)} g • ${NE.fmt(e.kcal)} kcal • ${NE.fmt(e.protein)}g P</div></div><button type="button" class="btn btn-secondary btn-sm" data-jact="del">✕</button></div></div>`).join('');
+      }
+
+      function renderAI() {
+        const t = getDayTotals(todayISO()), p = state.profile;
+        document.getElementById('ai-analysis-output').innerHTML = `<strong>Status caloric azi:</strong> ${NE.fmt(t.kcal)} / ${p.kcalTarget} kcal.<br><br><strong>Proteine:</strong> ${NE.fmt(t.protein)} / ${p.proteinTarget} g.`;
+      }
+
+      function renderSettings() {
+        document.getElementById('s-budget').value = state.profile.monthlyBudget;
+        document.getElementById('s-kcal').value = state.profile.kcalTarget;
+        document.getElementById('s-prot').value = state.profile.proteinTarget;
+        document.getElementById('s-fiber').value = state.profile.fiberTarget;
+        document.getElementById('s-salt').value = state.profile.saltMax;
+      }
+
+      function renderAll() {
+        renderDashboard(); renderList(); renderCatalog(); renderJournal(); renderAI(); renderSettings(); renderCompare();
+      }
+
+      document.getElementById('j-date').value = todayISO();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + btn.dataset.tab));
+          renderAll();
+        });
+      });
+
+      const switchListSub = m => { ['my', 'gen', 'cmp'].forEach(k => { document.getElementById('subtab-list-' + k).classList.toggle('active', k === m); document.getElementById('panel-list-' + k).classList.toggle('hidden', k !== m); }); };
+      document.getElementById('subtab-list-my').addEventListener('click', () => switchListSub('my'));
+      document.getElementById('subtab-list-gen').addEventListener('click', () => switchListSub('gen'));
+      document.getElementById('subtab-list-cmp').addEventListener('click', () => { switchListSub('cmp'); renderCompare(); });
+
+      document.getElementById('gen-mode-single').addEventListener('click', () => { genMode = 'single'; document.getElementById('gen-mode-single').classList.add('active'); document.getElementById('gen-mode-multi').classList.remove('active'); document.getElementById('gen-single-store-wrap').classList.remove('hidden'); });
+      document.getElementById('gen-mode-multi').addEventListener('click', () => { genMode = 'multi'; document.getElementById('gen-mode-multi').classList.add('active'); document.getElementById('gen-mode-single').classList.remove('active'); document.getElementById('gen-single-store-wrap').classList.add('hidden'); });
+      document.querySelectorAll('[data-gbud]').forEach(ch => ch.addEventListener('click', () => { document.getElementById('gen-budget').value = ch.dataset.gbud; }));
+      document.getElementById('gen-kcal').addEventListener('change', e => document.getElementById('gen-kcal-custom').classList.toggle('hidden', e.target.value !== 'custom'));
+      document.getElementById('gen-prot').addEventListener('change', e => document.getElementById('gen-prot-custom').classList.toggle('hidden', e.target.value !== 'custom'));
+      document.getElementById('btn-gen-run').addEventListener('click', generateZeroCookingPlan);
+
+      document.getElementById('list-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('l-name').value.trim(); if (!name) return showToast('Introdu numele produsului.');
+        state.shoppingList.unshift({ id: 'sl-' + Date.now(), name, store: document.getElementById('l-store').value, category: document.getElementById('l-cat').value, qty: Math.max(1, parseInt(document.getElementById('l-qty').value, 10) || 1), price: Math.max(0, parseFloat(document.getElementById('l-price').value) || 0), checked: false });
+        await saveState(); e.target.reset(); document.getElementById('l-qty').value = 1; renderAll(); showToast('Adăugat în listă.');
+      });
+      document.querySelectorAll('#list-filters .chip').forEach(ch => ch.addEventListener('click', () => { listFilter = ch.dataset.f; document.querySelectorAll('#list-filters .chip').forEach(c => c.classList.toggle('active', c === ch)); renderList(); }));
+      document.getElementById('list-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-act]'); if (!btn) return;
+        const id = btn.closest('.item').dataset.id, it = state.shoppingList.find(x => x.id === id); if (!it) return;
+        if (btn.dataset.act === 'toggle') it.checked = !it.checked;
+        if (btn.dataset.act === 'inc') it.qty++;
+        if (btn.dataset.act === 'dec' && it.qty > 1) it.qty--;
+        if (btn.dataset.act === 'del') state.shoppingList = state.shoppingList.filter(x => x.id !== id);
+        await saveState(); renderAll();
+      });
+
+      const switchCatSub = m => { ['list', 'search', 'recipe'].forEach(k => { document.getElementById('subtab-cat-' + k).classList.toggle('active', k === m); document.getElementById('panel-cat-' + k).classList.toggle('hidden', k !== m); }); };
+      document.getElementById('subtab-cat-list').addEventListener('click', () => switchCatSub('list'));
+      document.getElementById('subtab-cat-search').addEventListener('click', () => switchCatSub('search'));
+      document.getElementById('subtab-cat-recipe').addEventListener('click', () => switchCatSub('recipe'));
+
+      document.getElementById('cat-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim(); if (!name) return showToast('Introdu denumirea.');
+        state.catalog.unshift({ id: 'cat-' + Date.now(), name, brand: document.getElementById('c-brand').value.trim() || 'Generic', type: document.getElementById('c-type').value, store: document.getElementById('c-store').value.trim() || '—', price: parseFloat(document.getElementById('c-price').value) || 0, kcal: parseFloat(document.getElementById('c-kcal').value) || 0, protein: parseFloat(document.getElementById('c-prot').value) || 0, carbs: parseFloat(document.getElementById('c-carbs').value) || 0, fat: parseFloat(document.getElementById('c-fat').value) || 0, fiber: parseFloat(document.getElementById('c-fiber').value) || 0, salt: parseFloat(document.getElementById('c-salt').value) || 0, source: document.getElementById('c-source').value, date: todayISO() });
+        await saveState(); e.target.reset(); renderAll(); showToast('Salvat în Catalog.');
+      });
+      document.getElementById('cat-search').addEventListener('input', renderCatalog);
+      document.getElementById('cat-sort').addEventListener('change', renderCatalog);
+      document.getElementById('catalog-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-cact]'); if (!btn) return;
+        const c = state.catalog.find(x => x.id === btn.closest('.item').dataset.id); if (!c) return;
+        if (btn.dataset.cact === 'del') { state.catalog = state.catalog.filter(x => x.id !== c.id); await saveState(); renderAll(); }
+        if (btn.dataset.cact === 'to-list') { state.shoppingList.unshift({ id: 'sl-' + Date.now(), name: c.name, store: c.store || 'Altul', category: 'Altele', qty: 1, price: c.price || 0, checked: false }); await saveState(); renderAll(); showToast('Adăugat în listă.'); }
+        if (btn.dataset.cact === 'to-journal') { document.getElementById('j-cat-select').value = c.id; document.querySelector('.nav-btn[data-tab="journal"]').click(); }
+      });
+
+      document.getElementById('btn-google-search').addEventListener('click', () => { const q = document.getElementById('off-query').value.trim() || 'valori nutritionale'; window.open('https://www.google.com/search?q=' + encodeURIComponent(q + ' valori nutritionale'), '_blank', 'noopener'); });
+      document.getElementById('btn-off-search').addEventListener('click', async () => {
+        const q = document.getElementById('off-query').value.trim(), box = document.getElementById('off-results-container');
+        if (!q) return showToast('Introdu un termen de căutare.');
+        box.innerHTML = '<div class="card empty-state">Se caută în Open Food Facts...</div>';
+        try {
+          const res = await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms=' + encodeURIComponent(q) + '&search_simple=1&action=process&json=1&page_size=8');
+          const data = await res.json();
+          const prods = (data.products || []).filter(p => p.product_name);
+          box.innerHTML = prods.length ? prods.map(p => {
+            const n = p.nutriments || {}, item = { name: p.product_name, brand: p.brands || '—', image: p.image_small_url || '', kcal: Number(n['energy-kcal_100g'] || 0), protein: Number(n.proteins_100g || 0), carbs: Number(n.carbohydrates_100g || 0), fat: Number(n.fat_100g || 0), fiber: Number(n.fiber_100g || 0), salt: Number(n.salt_100g || 0) };
+            return `<div class="item"><div class="item-top">${item.image ? `<img class="item-thumb" src="${esc(item.image)}" alt="">` : ''}<div class="item-info"><div class="item-name">${esc(item.name)} <span class="tag tag-ver">OFF</span></div><div class="item-meta">${esc(item.brand)} • Preț indisponibil</div></div></div><div class="item-bottom"><span class="text-muted" style="font-size:0.75rem;">${NE.fmt(item.kcal)} kcal • ${NE.fmt(item.protein)}g P</span><button type="button" class="btn btn-primary btn-sm" data-off-save='${esc(JSON.stringify(item))}'>+ Salvează</button></div></div>`;
+          }).join('') : '<div class="card empty-state">Niciun rezultat.</div>';
+        } catch { box.innerHTML = '<div class="card empty-state">Eroare rețea Open Food Facts.</div>'; }
+      });
+      document.getElementById('off-results-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-off-save]'); if (!btn) return;
+        const item = JSON.parse(btn.dataset.offSave);
+        state.catalog.unshift(Object.assign({ id: 'off-' + Date.now(), type: 'comercial', store: 'Online', price: 0, source: 'verificat', date: todayISO() }, item));
+        await saveState(); renderAll(); showToast('Salvat în Catalog!');
+      });
+
+      document.getElementById('j-mode-cat').addEventListener('click', () => { journalMode = 'cat'; document.getElementById('j-mode-cat').classList.add('active'); document.getElementById('j-mode-man').classList.remove('active'); document.getElementById('j-panel-cat').classList.remove('hidden'); document.getElementById('j-panel-man').classList.add('hidden'); });
+      document.getElementById('j-mode-man').addEventListener('click', () => { journalMode = 'man'; document.getElementById('j-mode-man').classList.add('active'); document.getElementById('j-mode-cat').classList.remove('active'); document.getElementById('j-panel-man').classList.remove('hidden'); document.getElementById('j-panel-cat').classList.add('hidden'); });
+      document.getElementById('j-unit').addEventListener('change', e => { document.getElementById('j-density-wrap').classList.toggle('hidden', e.target.value !== 'ml'); document.getElementById('j-piece-wrap').classList.toggle('hidden', e.target.value !== 'buc'); });
+      document.getElementById('j-date').addEventListener('change', renderJournal);
+      document.getElementById('journal-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const conv = NE.toGrams(document.getElementById('j-qty').value, document.getElementById('j-unit').value, document.getElementById('j-density').value, document.getElementById('j-piece-weight').value);
+        if (conv.error) return showToast(conv.error);
+        let name, per100;
+        if (journalMode === 'cat') {
+          const c = state.catalog.find(x => x.id === document.getElementById('j-cat-select').value);
+          if (!c) return showToast('Selectează un produs.');
+          name = c.name; per100 = c;
+        } else {
+          name = document.getElementById('j-man-name').value.trim(); if (!name) return showToast('Introdu numele.');
+          per100 = { kcal: parseFloat(document.getElementById('j-man-kcal').value) || 0, protein: parseFloat(document.getElementById('j-man-prot').value) || 0, carbs: parseFloat(document.getElementById('j-man-carbs').value) || 0, fat: parseFloat(document.getElementById('j-man-fat').value) || 0, fiber: parseFloat(document.getElementById('j-man-fiber').value) || 0, salt: parseFloat(document.getElementById('j-man-salt').value) || 0 };
+        }
+        const dateStr = document.getElementById('j-date').value || todayISO();
+        if (!state.journal[dateStr]) state.journal[dateStr] = [];
+        state.journal[dateStr].unshift(Object.assign({ id: 'j-' + Date.now(), name }, NE.calc(per100, conv.grams)));
+        await saveState(); renderAll(); showToast('Adăugat în jurnal!');
+      });
+      document.getElementById('journal-container').addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-jact="del"]'); if (!btn) return;
+        const dateStr = document.getElementById('j-date').value || todayISO();
+        state.journal[dateStr] = (state.journal[dateStr] || []).filter(x => x.id !== btn.closest('.item').dataset.id);
+        await saveState(); renderAll();
+      });
+
+      document.getElementById('btn-ai-refresh').addEventListener('click', renderAI);
+      document.getElementById('settings-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        state.profile = { monthlyBudget: parseFloat(document.getElementById('s-budget').value) || 360, kcalTarget: parseInt(document.getElementById('s-kcal').value, 10) || 2300, proteinTarget: parseInt(document.getElementById('s-prot').value, 10) || 135, fiberTarget: parseInt(document.getElementById('s-fiber').value, 10) || 30, saltMax: parseFloat(document.getElementById('s-salt').value) || 6 };
+        await saveState(); renderAll(); showToast('Obiective salvate.');
+      });
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(Object.assign({}, state, { exportedAt: new Date().toISOString() }), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-food-assistant-backup-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href); showToast('Backup JSON descărcat.');
+      });
+      const fileImp = document.getElementById('file-import');
+      document.getElementById('btn-import').addEventListener('click', () => fileImp.click());
+      fileImp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = async ev => {
+          try {
+            const d = JSON.parse(ev.target.result);
+            if (!d || !Array.isArray(d.catalog) || !Array.isArray(d.shoppingList)) throw new Error('Structură invalidă.');
+            if (!confirm('Restaurezi backup-ul? Datele actuale vor fi înlocuite.')) return;
+            state = Object.assign(defaultState(), d); await saveState(); renderAll(); showToast('Backup restaurat!');
+          } catch (err) { showToast('Eroare: ' + err.message); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('btn-reset').addEventListener('click', async () => { if (!confirm('Sigur ștergi TOATE datele locale?')) return; state = defaultState(); await saveState(); renderAll(); showToast('Date resetate.'); });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      }
+
+      initStorage();
+    })();
+  </script>
+</body>
+</html>
