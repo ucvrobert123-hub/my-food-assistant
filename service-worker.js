@@ -1,0 +1,67 @@
+/* My Assistant PWA service worker. */
+const CACHE_NAME = 'my-assistant-shell-v10';
+const SHELL_FILES = ['./', './index.html', './manifest.json', './assistant.css', './assistant-core.js', './assistant-ui.js'];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(SHELL_FILES.map(async path => {
+      try { await cache.add(new Request(new URL(path, self.registration.scope), { cache: 'reload' })); }
+      catch (error) { /* A later navigation/fetch can populate this resource. */ }
+    }));
+    self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key !== CACHE_NAME && (key.startsWith('my-assistant-shell-') || key.startsWith('my-assistant-v')))
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(new URL('./index.html', self.registration.scope), response.clone());
+          } catch (cacheError) {}
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request) || await caches.match(new URL('./index.html', self.registration.scope));
+        return cached || Response.error();
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        } catch (cacheError) {}
+      }
+      return response;
+    } catch (error) {
+      return Response.error();
+    }
+  })());
+});
